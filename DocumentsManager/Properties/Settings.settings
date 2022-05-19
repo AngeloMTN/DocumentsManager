@@ -1,0 +1,15 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="DocumentsManager.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="RutaFotoActivoFijo" Type="System.String" Scope="User">
+      <Value Profile="(Default)">\\SISTEMAS-LP\CarpetaPublica\DIGITALIZACION\FotosAF\</Value>
+    </Setting>
+    <Setting Name="RutaDocumentoDigitalizado" Type="System.String" Scope="User">
+      <Value Profile="(Default)">\\SISTEMAS-LP\CarpetaPublica\DIGITALIZACION\</Value>
+    </Setting>
+    <Setting Name="DocumentsManagerConnectionString" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Server=localhost;Port=5432;User Id=postgres;Password=admin;Database=DocumentsManager</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>
