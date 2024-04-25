@@ -3,10 +3,10 @@
   <Profiles />
   <Settings>
     <Setting Name="RutaFotoActivoFijo" Type="System.String" Scope="User">
-      <Value Profile="(Default)">\\SISTEMAS-LP\CarpetaPublica\DIGITALIZACION\FotosAF\</Value>
+      <Value Profile="(Default)">DATA\FotosAF\</Value>
     </Setting>
     <Setting Name="RutaDocumentoDigitalizado" Type="System.String" Scope="User">
-      <Value Profile="(Default)">\\SISTEMAS-LP\CarpetaPublica\DIGITALIZACION\</Value>
+      <Value Profile="(Default)">DATA\</Value>
     </Setting>
     <Setting Name="DocumentsManagerConnectionString" Type="System.String" Scope="User">
       <Value Profile="(Default)">Server=localhost;Port=5432;User Id=postgres;Password=admin;Database=DocumentsManager</Value>

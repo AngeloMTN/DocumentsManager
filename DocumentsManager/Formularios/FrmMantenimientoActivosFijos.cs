@@ -8,6 +8,7 @@ using System.Diagnostics;
 using System.IO;
 using Microsoft.VisualBasic.Devices;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 
 namespace DocumentsManager.Formularios
 {
@@ -46,6 +47,18 @@ namespace DocumentsManager.Formularios
             CmbEmpresas.DataSource = ClsQueryActivosFijos.CargarComboBoxEmpresas();
             CmbEmpresas.DisplayMember = "empNombre";
             CmbEmpresas.ValueMember = "empId";
+
+            //Aumento 2023-05-15
+            CmbFiltroEstado.DisplayMember = "Text";
+            CmbFiltroEstado.ValueMember = "Value";
+            CmbFiltroEstado.Items.Add(new { Text = "<< TODOS >>", Value = 0 });
+            CmbFiltroEstado.Items.Add(new { Text = "ACTIVO", Value = 1 });
+            CmbFiltroEstado.Items.Add(new { Text = "INACTIVO", Value = 2 });
+            CmbFiltroEstado.Items.Add(new { Text = "BAJA", Value = 3 });
+            CmbFiltroEstado.SelectedIndex = 1;
+
+            BtnFiltroBuscar.PerformClick();
+
         }
 
         private void FrmMantenimientoActivosFijos_Load(object sender, EventArgs e)
@@ -76,6 +89,7 @@ namespace DocumentsManager.Formularios
             DtpFechaCorteDepre.Value = DateTime.Today;
             CmbDepreciable.SelectedIndex = 0;
             CmbEstado.SelectedIndex = 0;
+            CmbFiltroEstado.SelectedIndex = 1;
 
             BtnCancelar.Enabled = false;
             //BtnEliminar.Enabled = false;
@@ -83,6 +97,8 @@ namespace DocumentsManager.Formularios
             //BtnModificar.Enabled = false;
             //BtnVisualizar.Enabled = false;
             BtnRecalcularDepre.Enabled = false;
+
+            BtnFiltroBuscar.PerformClick();
         }
 
         private void DgvActivosFijos_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -709,73 +725,94 @@ namespace DocumentsManager.Formularios
 
         private void BtnReportes_Click(object sender, EventArgs e)
         {
-        //    FrmReporteActivosFijos rpt = new FrmReporteActivosFijos();
+            FrmReporteActivosFijos rpt = new FrmReporteActivosFijos();
 
-        //    for (int i = 0; i < DgvActivosFijos.Rows.Count - 1; i++)
-        //    {
-        //        ClsDatosActivosFijos data = new ClsDatosActivosFijos
-        //        {
-        //            ActId = Convert.ToInt32(DgvActivosFijos.Rows[i].Cells[1].Value),
-        //            ActCodBarra = Convert.ToString(DgvActivosFijos.Rows[i].Cells[2].Value),
-        //            ActArchivo = Convert.ToString(DgvActivosFijos.Rows[i].Cells[3].Value),
-        //            ActNombre = Convert.ToString(DgvActivosFijos.Rows[i].Cells[4].Value),
-        //            ActReferencia = Convert.ToString(DgvActivosFijos.Rows[i].Cells[5].Value),
-        //            ActObservaciones = Convert.ToString(DgvActivosFijos.Rows[i].Cells[6].Value),
-        //            AreId = Convert.ToInt32(DgvActivosFijos.Rows[i].Cells[7].Value),
-        //            AreNombre = Convert.ToString(DgvActivosFijos.Rows[i].Cells[8].Value),
-        //            PctCuenta = Convert.ToString(DgvActivosFijos.Rows[i].Cells[9].Value),
-        //            PctNombre = Convert.ToString(DgvActivosFijos.Rows[i].Cells[10].Value),
-        //            EplCedula = Convert.ToString(DgvActivosFijos.Rows[i].Cells[11].Value),
-        //            EplNombre = Convert.ToString(DgvActivosFijos.Rows[i].Cells[12].Value),
-        //            ActFactura = Convert.ToString(DgvActivosFijos.Rows[i].Cells[13].Value),
-        //            ActFechaCompra = Convert.ToString(DgvActivosFijos.Rows[i].Cells[14].Value),
-        //            ProRuc = Convert.ToString(DgvActivosFijos.Rows[i].Cells[15].Value),
-        //            ProNombre = Convert.ToString(DgvActivosFijos.Rows[i].Cells[16].Value),
-        //            ActValorBase0 = Convert.ToDouble(DgvActivosFijos.Rows[i].Cells[17].Value),
-        //            ActValorBaseIva = Convert.ToDouble(DgvActivosFijos.Rows[i].Cells[18].Value),
-        //            ActPctjeIva = Convert.ToDouble(DgvActivosFijos.Rows[i].Cells[19].Value),
-        //            ActValorIva = Convert.ToDouble(DgvActivosFijos.Rows[i].Cells[20].Value),
-        //            ActValorTotal = Convert.ToDouble(DgvActivosFijos.Rows[i].Cells[21].Value),
-        //            ActDepreDiaria = Convert.ToDouble(DgvActivosFijos.Rows[i].Cells[22].Value),
-        //            ActDepreAcumulada = Convert.ToDouble(DgvActivosFijos.Rows[i].Cells[23].Value),
-        //            ActValorActual = Convert.ToDouble(DgvActivosFijos.Rows[i].Cells[24].Value),
-        //            ActFinVidaUtil = Convert.ToString(DgvActivosFijos.Rows[i].Cells[25].Value),
-        //            ActFechaCorteDepre = Convert.ToString(DgvActivosFijos.Rows[i].Cells[26].Value),
-        //            ActDepreciable = Convert.ToString(DgvActivosFijos.Rows[i].Cells[27].Value),
-        //            ActEstado = Convert.ToString(DgvActivosFijos.Rows[i].Cells[28].Value),
-        //            EmpId = Convert.ToInt32(DgvActivosFijos.Rows[i].Cells[29].Value),
-        //            EmpNombre = Convert.ToString(DgvActivosFijos.Rows[i].Cells[30].Value)
-        //        };
-        //        rpt.DatosAF.Add(data);
-        //    }
-        //    rpt.ShowDialog();
+            List<ClsDatosActivosFijos> Datos = new List<ClsDatosActivosFijos>();
+
+            for (int i = 0; i < DgvActivosFijos.Rows.Count - 1; i++)
+            {
+                ClsDatosActivosFijos data = new ClsDatosActivosFijos
+                {
+                    ActId = Convert.ToInt32(DgvActivosFijos.Rows[i].Cells[1].Value),
+                    ActCodBarra = Convert.ToString(DgvActivosFijos.Rows[i].Cells[2].Value),
+                    ActArchivo = Convert.ToString(DgvActivosFijos.Rows[i].Cells[3].Value),
+                    ActNombre = Convert.ToString(DgvActivosFijos.Rows[i].Cells[4].Value),
+                    ActReferencia = Convert.ToString(DgvActivosFijos.Rows[i].Cells[5].Value),
+                    ActObservaciones = Convert.ToString(DgvActivosFijos.Rows[i].Cells[6].Value),
+                    AreId = Convert.ToInt32(DgvActivosFijos.Rows[i].Cells[7].Value),
+                    AreNombre = Convert.ToString(DgvActivosFijos.Rows[i].Cells[8].Value),
+                    PctCuenta = Convert.ToString(DgvActivosFijos.Rows[i].Cells[9].Value),
+                    PctNombre = Convert.ToString(DgvActivosFijos.Rows[i].Cells[10].Value),
+                    EplCedula = Convert.ToString(DgvActivosFijos.Rows[i].Cells[11].Value),
+                    EplNombre = Convert.ToString(DgvActivosFijos.Rows[i].Cells[12].Value),
+                    ActFactura = Convert.ToString(DgvActivosFijos.Rows[i].Cells[13].Value),
+                    ActFechaCompra = Convert.ToString(DgvActivosFijos.Rows[i].Cells[14].Value),
+                    ProRuc = Convert.ToString(DgvActivosFijos.Rows[i].Cells[15].Value),
+                    ProNombre = Convert.ToString(DgvActivosFijos.Rows[i].Cells[16].Value),
+                    ActValorBase0 = Convert.ToDouble(DgvActivosFijos.Rows[i].Cells[17].Value),
+                    ActValorBaseIva = Convert.ToDouble(DgvActivosFijos.Rows[i].Cells[18].Value),
+                    ActPctjeIva = Convert.ToDouble(DgvActivosFijos.Rows[i].Cells[19].Value),
+                    ActValorIva = Convert.ToDouble(DgvActivosFijos.Rows[i].Cells[20].Value),
+                    ActValorTotal = Convert.ToDouble(DgvActivosFijos.Rows[i].Cells[21].Value),
+                    ActDepreDiaria = Convert.ToDouble(DgvActivosFijos.Rows[i].Cells[22].Value),
+                    ActDepreAcumulada = Convert.ToDouble(DgvActivosFijos.Rows[i].Cells[23].Value),
+                    ActValorActual = Convert.ToDouble(DgvActivosFijos.Rows[i].Cells[24].Value),
+                    ActFinVidaUtil = Convert.ToString(DgvActivosFijos.Rows[i].Cells[25].Value),
+                    ActFechaCorteDepre = Convert.ToString(DgvActivosFijos.Rows[i].Cells[26].Value),
+                    ActDepreciable = Convert.ToString(DgvActivosFijos.Rows[i].Cells[27].Value),
+                    ActEstado = Convert.ToString(DgvActivosFijos.Rows[i].Cells[28].Value),
+                    EmpId = Convert.ToInt32(DgvActivosFijos.Rows[i].Cells[29].Value),
+                    EmpNombre = Convert.ToString(DgvActivosFijos.Rows[i].Cells[30].Value)
+                };
+                //rpt.Datos.Add(data);
+            }
+            rpt.ShowDialog();
         }
 
         private void BtnFiltroBuscar_Click(object sender, EventArgs e)
         {
             string filtroNivel1 = CmbFiltroArea.Text.Substring(0, CmbFiltroArea.Text.IndexOf("-") - 1).Trim();
-            if (TxtFiltroNombre.Text != "" && filtroNivel1 != "0")
+            string filtroNivel2 = CmbFiltroEstado.SelectedIndex.ToString();
+            switch (Convert.ToString(filtroNivel2))
             {
-                DgvActivosFijos.DataSource = sql.Buscar(TxtFiltroNombre.Text, filtroNivel1);
+                case "0":
+                    filtroNivel2 = "<<< TODOS >>>";
+                    break;
+                case "1":
+                    filtroNivel2 = "ACTIVO";
+                    break;
+                case "2":
+                    filtroNivel2 = "INACTIVO";
+                    break;
+                case "3":
+                    filtroNivel2 = "BAJA";
+                    break;
             }
-            else
-            {
-                if (TxtFiltroNombre.Text != "" || filtroNivel1 == "0")
-                {
-                    DgvActivosFijos.DataSource = sql.Buscar(TxtFiltroNombre.Text, filtroNivel1);
-                }
-                else
-                {
-                    if (TxtFiltroNombre.Text == "" || filtroNivel1 != "0")
-                    {
-                        DgvActivosFijos.DataSource = sql.Buscar(TxtFiltroNombre.Text, filtroNivel1);
-                    }
-                    else
-                    {
-                        DgvActivosFijos.DataSource = sql.MostrarDatos();
-                    }
-                }
-            }
+
+            DgvActivosFijos.DataSource = sql.Buscar(TxtFiltroNombre.Text, filtroNivel1, filtroNivel2);
+
+            //if (TxtFiltroNombre.Text != "" && filtroNivel1 != "0" && filtroNivel2 != "<<< TODOS >>>")
+            //{
+            //    DgvActivosFijos.DataSource = sql.Buscar(TxtFiltroNombre.Text, filtroNivel1, filtroNivel2);
+            //}
+            //else
+            //{
+            //    if (TxtFiltroNombre.Text != "" || filtroNivel1 == "0" && filtroNivel2 != "<<< TODOS >>>")
+            //    {
+            //        DgvActivosFijos.DataSource = sql.Buscar(TxtFiltroNombre.Text, filtroNivel1, filtroNivel2);
+            //    }
+            //    else
+            //    {
+            //        if (TxtFiltroNombre.Text == "" || filtroNivel1 != "0" && filtroNivel2 != "<<< TODOS >>>")
+            //        {
+            //            DgvActivosFijos.DataSource = sql.Buscar(TxtFiltroNombre.Text, filtroNivel1, filtroNivel2);
+            //        }
+            //        else
+            //        {
+            //            DgvActivosFijos.DataSource = sql.MostrarDatos();
+            //        }
+            //    }
+            //}
         }
 
         private void BtnRecalcularDepre_Click(object sender, EventArgs e)

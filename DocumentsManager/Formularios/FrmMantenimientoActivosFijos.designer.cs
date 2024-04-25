@@ -30,10 +30,10 @@ namespace DocumentsManager.Formularios
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmMantenimientoActivosFijos));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.TpgListado = new System.Windows.Forms.TabPage();
             this.BtnReportes = new Bunifu.Framework.UI.BunifuThinButton2();
@@ -115,6 +115,8 @@ namespace DocumentsManager.Formularios
             this.TxtTotalDepreAcumulada = new System.Windows.Forms.TextBox();
             this.LblTotalDepreDiaria = new System.Windows.Forms.Label();
             this.TxtTotalDepreDiaria = new System.Windows.Forms.TextBox();
+            this.CmbFiltroEstado = new System.Windows.Forms.ComboBox();
+            this.LblFiltroEstado = new System.Windows.Forms.Label();
             this.tabControl1.SuspendLayout();
             this.TpgListado.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -133,11 +135,11 @@ namespace DocumentsManager.Formularios
             this.tabControl1.Controls.Add(this.TpgValores);
             this.tabControl1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tabControl1.ItemSize = new System.Drawing.Size(56, 30);
-            this.tabControl1.Location = new System.Drawing.Point(7, 6);
-            this.tabControl1.Margin = new System.Windows.Forms.Padding(2);
+            this.tabControl1.Location = new System.Drawing.Point(9, 7);
+            this.tabControl1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(966, 574);
+            this.tabControl1.Size = new System.Drawing.Size(1288, 706);
             this.tabControl1.TabIndex = 23;
             // 
             // TpgListado
@@ -147,10 +149,10 @@ namespace DocumentsManager.Formularios
             this.TpgListado.Controls.Add(this.groupBox2);
             this.TpgListado.Controls.Add(this.DgvActivosFijos);
             this.TpgListado.Location = new System.Drawing.Point(4, 34);
-            this.TpgListado.Margin = new System.Windows.Forms.Padding(2);
+            this.TpgListado.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.TpgListado.Name = "TpgListado";
-            this.TpgListado.Padding = new System.Windows.Forms.Padding(2);
-            this.TpgListado.Size = new System.Drawing.Size(958, 536);
+            this.TpgListado.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.TpgListado.Size = new System.Drawing.Size(1280, 668);
             this.TpgListado.TabIndex = 0;
             this.TpgListado.Text = "Listado";
             // 
@@ -172,27 +174,29 @@ namespace DocumentsManager.Formularios
             this.BtnReportes.IdleFillColor = System.Drawing.Color.Black;
             this.BtnReportes.IdleForecolor = System.Drawing.Color.DarkKhaki;
             this.BtnReportes.IdleLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnReportes.Location = new System.Drawing.Point(821, 15);
-            this.BtnReportes.Margin = new System.Windows.Forms.Padding(4);
+            this.BtnReportes.Location = new System.Drawing.Point(1095, 18);
+            this.BtnReportes.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
             this.BtnReportes.Name = "BtnReportes";
-            this.BtnReportes.Size = new System.Drawing.Size(128, 57);
+            this.BtnReportes.Size = new System.Drawing.Size(171, 70);
             this.BtnReportes.TabIndex = 44;
             this.BtnReportes.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.BtnReportes.Click += new System.EventHandler(this.BtnReportes_Click);
             // 
             // groupBox2
             // 
+            this.groupBox2.Controls.Add(this.CmbFiltroEstado);
+            this.groupBox2.Controls.Add(this.LblFiltroEstado);
             this.groupBox2.Controls.Add(this.BtnFiltroBuscar);
             this.groupBox2.Controls.Add(this.CmbFiltroArea);
             this.groupBox2.Controls.Add(this.TxtFiltroNombre);
             this.groupBox2.Controls.Add(this.LblFiltroArea);
             this.groupBox2.Controls.Add(this.LblFiltroNombre);
             this.groupBox2.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox2.Location = new System.Drawing.Point(6, 4);
-            this.groupBox2.Margin = new System.Windows.Forms.Padding(2);
+            this.groupBox2.Location = new System.Drawing.Point(8, 5);
+            this.groupBox2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Padding = new System.Windows.Forms.Padding(2);
-            this.groupBox2.Size = new System.Drawing.Size(577, 76);
+            this.groupBox2.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.groupBox2.Size = new System.Drawing.Size(1079, 94);
             this.groupBox2.TabIndex = 23;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Filtros:";
@@ -200,10 +204,10 @@ namespace DocumentsManager.Formularios
             // BtnFiltroBuscar
             // 
             this.BtnFiltroBuscar.BackColor = System.Drawing.Color.SteelBlue;
-            this.BtnFiltroBuscar.Location = new System.Drawing.Point(488, 20);
-            this.BtnFiltroBuscar.Margin = new System.Windows.Forms.Padding(2);
+            this.BtnFiltroBuscar.Location = new System.Drawing.Point(963, 22);
+            this.BtnFiltroBuscar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.BtnFiltroBuscar.Name = "BtnFiltroBuscar";
-            this.BtnFiltroBuscar.Size = new System.Drawing.Size(76, 41);
+            this.BtnFiltroBuscar.Size = new System.Drawing.Size(101, 50);
             this.BtnFiltroBuscar.TabIndex = 3;
             this.BtnFiltroBuscar.Text = "Buscar...";
             this.BtnFiltroBuscar.UseVisualStyleBackColor = false;
@@ -213,39 +217,37 @@ namespace DocumentsManager.Formularios
             // 
             this.CmbFiltroArea.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.CmbFiltroArea.FormattingEnabled = true;
-            this.CmbFiltroArea.Location = new System.Drawing.Point(62, 43);
-            this.CmbFiltroArea.Margin = new System.Windows.Forms.Padding(2);
+            this.CmbFiltroArea.Location = new System.Drawing.Point(83, 53);
+            this.CmbFiltroArea.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.CmbFiltroArea.Name = "CmbFiltroArea";
-            this.CmbFiltroArea.Size = new System.Drawing.Size(408, 25);
+            this.CmbFiltroArea.Size = new System.Drawing.Size(471, 28);
             this.CmbFiltroArea.TabIndex = 2;
             // 
             // TxtFiltroNombre
             // 
             this.TxtFiltroNombre.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtFiltroNombre.Location = new System.Drawing.Point(62, 15);
-            this.TxtFiltroNombre.Margin = new System.Windows.Forms.Padding(2);
+            this.TxtFiltroNombre.Location = new System.Drawing.Point(83, 18);
+            this.TxtFiltroNombre.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.TxtFiltroNombre.Name = "TxtFiltroNombre";
-            this.TxtFiltroNombre.Size = new System.Drawing.Size(408, 23);
+            this.TxtFiltroNombre.Size = new System.Drawing.Size(471, 27);
             this.TxtFiltroNombre.TabIndex = 1;
             this.TxtFiltroNombre.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TxtFiltroNombre_KeyPress);
             // 
             // LblFiltroArea
             // 
             this.LblFiltroArea.AutoSize = true;
-            this.LblFiltroArea.Location = new System.Drawing.Point(22, 47);
-            this.LblFiltroArea.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblFiltroArea.Location = new System.Drawing.Point(29, 58);
             this.LblFiltroArea.Name = "LblFiltroArea";
-            this.LblFiltroArea.Size = new System.Drawing.Size(40, 17);
+            this.LblFiltroArea.Size = new System.Drawing.Size(49, 20);
             this.LblFiltroArea.TabIndex = 1;
             this.LblFiltroArea.Text = "Area:";
             // 
             // LblFiltroNombre
             // 
             this.LblFiltroNombre.AutoSize = true;
-            this.LblFiltroNombre.Location = new System.Drawing.Point(4, 18);
-            this.LblFiltroNombre.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblFiltroNombre.Location = new System.Drawing.Point(5, 22);
             this.LblFiltroNombre.Name = "LblFiltroNombre";
-            this.LblFiltroNombre.Size = new System.Drawing.Size(59, 17);
+            this.LblFiltroNombre.Size = new System.Drawing.Size(72, 20);
             this.LblFiltroNombre.TabIndex = 0;
             this.LblFiltroNombre.Text = "Nombre:";
             // 
@@ -257,48 +259,48 @@ namespace DocumentsManager.Formularios
             this.DgvActivosFijos.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(66)))), ((int)(((byte)(91)))));
             this.DgvActivosFijos.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.DgvActivosFijos.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.Navy;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.DgvActivosFijos.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = System.Drawing.Color.Navy;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.DgvActivosFijos.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             this.DgvActivosFijos.ColumnHeadersHeight = 30;
             this.DgvActivosFijos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.DgvActivosFijos.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.DgvActivosFijos.DefaultCellStyle = dataGridViewCellStyle6;
             this.DgvActivosFijos.EnableHeadersVisualStyles = false;
             this.DgvActivosFijos.GridColor = System.Drawing.Color.SteelBlue;
-            this.DgvActivosFijos.Location = new System.Drawing.Point(4, 91);
-            this.DgvActivosFijos.Margin = new System.Windows.Forms.Padding(2);
+            this.DgvActivosFijos.Location = new System.Drawing.Point(5, 112);
+            this.DgvActivosFijos.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.DgvActivosFijos.Name = "DgvActivosFijos";
             this.DgvActivosFijos.ReadOnly = true;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(66)))), ((int)(((byte)(91)))));
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.SteelBlue;
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.DgvActivosFijos.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(66)))), ((int)(((byte)(91)))));
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle7.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.SteelBlue;
+            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.DgvActivosFijos.RowHeadersDefaultCellStyle = dataGridViewCellStyle7;
             this.DgvActivosFijos.RowHeadersWidth = 51;
-            dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(66)))), ((int)(((byte)(91)))));
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Tahoma", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.SteelBlue;
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.White;
-            this.DgvActivosFijos.RowsDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(66)))), ((int)(((byte)(91)))));
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Tahoma", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle8.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.Color.SteelBlue;
+            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.Color.White;
+            this.DgvActivosFijos.RowsDefaultCellStyle = dataGridViewCellStyle8;
             this.DgvActivosFijos.RowTemplate.Height = 24;
             this.DgvActivosFijos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.DgvActivosFijos.Size = new System.Drawing.Size(945, 439);
+            this.DgvActivosFijos.Size = new System.Drawing.Size(1260, 540);
             this.DgvActivosFijos.TabIndex = 22;
             this.DgvActivosFijos.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DgvActivosFijos_CellClick);
             // 
@@ -312,10 +314,10 @@ namespace DocumentsManager.Formularios
             this.TpgMantenimiento.Controls.Add(this.BtnNuevo);
             this.TpgMantenimiento.Controls.Add(this.groupBox1);
             this.TpgMantenimiento.Location = new System.Drawing.Point(4, 34);
-            this.TpgMantenimiento.Margin = new System.Windows.Forms.Padding(2);
+            this.TpgMantenimiento.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.TpgMantenimiento.Name = "TpgMantenimiento";
-            this.TpgMantenimiento.Padding = new System.Windows.Forms.Padding(2);
-            this.TpgMantenimiento.Size = new System.Drawing.Size(958, 536);
+            this.TpgMantenimiento.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.TpgMantenimiento.Size = new System.Drawing.Size(1280, 668);
             this.TpgMantenimiento.TabIndex = 1;
             this.TpgMantenimiento.Text = "Mantenimiento";
             // 
@@ -337,10 +339,10 @@ namespace DocumentsManager.Formularios
             this.BtnCancelar.IdleFillColor = System.Drawing.Color.Black;
             this.BtnCancelar.IdleForecolor = System.Drawing.Color.DarkKhaki;
             this.BtnCancelar.IdleLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnCancelar.Location = new System.Drawing.Point(555, 476);
-            this.BtnCancelar.Margin = new System.Windows.Forms.Padding(4);
+            this.BtnCancelar.Location = new System.Drawing.Point(740, 586);
+            this.BtnCancelar.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
             this.BtnCancelar.Name = "BtnCancelar";
-            this.BtnCancelar.Size = new System.Drawing.Size(120, 57);
+            this.BtnCancelar.Size = new System.Drawing.Size(160, 70);
             this.BtnCancelar.TabIndex = 23;
             this.BtnCancelar.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.BtnCancelar.Click += new System.EventHandler(this.BtnCancelar_Click);
@@ -363,10 +365,10 @@ namespace DocumentsManager.Formularios
             this.BtnGrabar.IdleFillColor = System.Drawing.Color.Black;
             this.BtnGrabar.IdleForecolor = System.Drawing.Color.DarkKhaki;
             this.BtnGrabar.IdleLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnGrabar.Location = new System.Drawing.Point(416, 476);
-            this.BtnGrabar.Margin = new System.Windows.Forms.Padding(4);
+            this.BtnGrabar.Location = new System.Drawing.Point(555, 586);
+            this.BtnGrabar.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
             this.BtnGrabar.Name = "BtnGrabar";
-            this.BtnGrabar.Size = new System.Drawing.Size(120, 57);
+            this.BtnGrabar.Size = new System.Drawing.Size(160, 70);
             this.BtnGrabar.TabIndex = 22;
             this.BtnGrabar.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.BtnGrabar.Click += new System.EventHandler(this.BtnGrabar_Click);
@@ -389,10 +391,10 @@ namespace DocumentsManager.Formularios
             this.BtnEliminar.IdleFillColor = System.Drawing.Color.Black;
             this.BtnEliminar.IdleForecolor = System.Drawing.Color.DarkKhaki;
             this.BtnEliminar.IdleLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnEliminar.Location = new System.Drawing.Point(281, 476);
-            this.BtnEliminar.Margin = new System.Windows.Forms.Padding(4);
+            this.BtnEliminar.Location = new System.Drawing.Point(375, 586);
+            this.BtnEliminar.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
             this.BtnEliminar.Name = "BtnEliminar";
-            this.BtnEliminar.Size = new System.Drawing.Size(120, 57);
+            this.BtnEliminar.Size = new System.Drawing.Size(160, 70);
             this.BtnEliminar.TabIndex = 21;
             this.BtnEliminar.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.BtnEliminar.Click += new System.EventHandler(this.BtnEliminar_Click);
@@ -415,10 +417,10 @@ namespace DocumentsManager.Formularios
             this.BtnModificar.IdleFillColor = System.Drawing.Color.Black;
             this.BtnModificar.IdleForecolor = System.Drawing.Color.DarkKhaki;
             this.BtnModificar.IdleLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnModificar.Location = new System.Drawing.Point(145, 476);
-            this.BtnModificar.Margin = new System.Windows.Forms.Padding(4);
+            this.BtnModificar.Location = new System.Drawing.Point(193, 586);
+            this.BtnModificar.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
             this.BtnModificar.Name = "BtnModificar";
-            this.BtnModificar.Size = new System.Drawing.Size(120, 57);
+            this.BtnModificar.Size = new System.Drawing.Size(160, 70);
             this.BtnModificar.TabIndex = 20;
             this.BtnModificar.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.BtnModificar.Click += new System.EventHandler(this.BtnModificar_Click);
@@ -441,10 +443,10 @@ namespace DocumentsManager.Formularios
             this.BtnNuevo.IdleFillColor = System.Drawing.Color.Black;
             this.BtnNuevo.IdleForecolor = System.Drawing.Color.DarkKhaki;
             this.BtnNuevo.IdleLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnNuevo.Location = new System.Drawing.Point(9, 476);
-            this.BtnNuevo.Margin = new System.Windows.Forms.Padding(4);
+            this.BtnNuevo.Location = new System.Drawing.Point(12, 586);
+            this.BtnNuevo.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
             this.BtnNuevo.Name = "BtnNuevo";
-            this.BtnNuevo.Size = new System.Drawing.Size(120, 57);
+            this.BtnNuevo.Size = new System.Drawing.Size(160, 70);
             this.BtnNuevo.TabIndex = 19;
             this.BtnNuevo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.BtnNuevo.Click += new System.EventHandler(this.BtnNuevo_Click);
@@ -500,11 +502,11 @@ namespace DocumentsManager.Formularios
             this.groupBox1.Controls.Add(this.LblArea);
             this.groupBox1.Controls.Add(this.LblNombre);
             this.groupBox1.Controls.Add(this.LblId);
-            this.groupBox1.Location = new System.Drawing.Point(8, 2);
-            this.groupBox1.Margin = new System.Windows.Forms.Padding(2);
+            this.groupBox1.Location = new System.Drawing.Point(11, 2);
+            this.groupBox1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Padding = new System.Windows.Forms.Padding(2);
-            this.groupBox1.Size = new System.Drawing.Size(940, 471);
+            this.groupBox1.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.groupBox1.Size = new System.Drawing.Size(1253, 580);
             this.groupBox1.TabIndex = 2;
             this.groupBox1.TabStop = false;
             // 
@@ -512,21 +514,20 @@ namespace DocumentsManager.Formularios
             // 
             this.TxtReferencia.Enabled = false;
             this.TxtReferencia.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtReferencia.Location = new System.Drawing.Point(186, 95);
-            this.TxtReferencia.Margin = new System.Windows.Forms.Padding(2);
+            this.TxtReferencia.Location = new System.Drawing.Point(248, 117);
+            this.TxtReferencia.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.TxtReferencia.MaxLength = 100;
             this.TxtReferencia.Name = "TxtReferencia";
-            this.TxtReferencia.Size = new System.Drawing.Size(700, 24);
+            this.TxtReferencia.Size = new System.Drawing.Size(932, 28);
             this.TxtReferencia.TabIndex = 47;
             // 
             // LblReferencia
             // 
             this.LblReferencia.AutoSize = true;
             this.LblReferencia.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.LblReferencia.Location = new System.Drawing.Point(95, 99);
-            this.LblReferencia.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblReferencia.Location = new System.Drawing.Point(127, 122);
             this.LblReferencia.Name = "LblReferencia";
-            this.LblReferencia.Size = new System.Drawing.Size(76, 17);
+            this.LblReferencia.Size = new System.Drawing.Size(94, 20);
             this.LblReferencia.TabIndex = 46;
             this.LblReferencia.Text = "Referencia:";
             // 
@@ -535,10 +536,9 @@ namespace DocumentsManager.Formularios
             this.LblFinVidaUtilContable.AutoSize = true;
             this.LblFinVidaUtilContable.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblFinVidaUtilContable.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblFinVidaUtilContable.Location = new System.Drawing.Point(15, 414);
-            this.LblFinVidaUtilContable.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblFinVidaUtilContable.Location = new System.Drawing.Point(20, 510);
             this.LblFinVidaUtilContable.Name = "LblFinVidaUtilContable";
-            this.LblFinVidaUtilContable.Size = new System.Drawing.Size(166, 17);
+            this.LblFinVidaUtilContable.Size = new System.Drawing.Size(201, 20);
             this.LblFinVidaUtilContable.TabIndex = 45;
             this.LblFinVidaUtilContable.Text = "Finaliza Vida Util Contable:";
             // 
@@ -548,10 +548,10 @@ namespace DocumentsManager.Formularios
             this.DtpFinVidaUtilContable.Enabled = false;
             this.DtpFinVidaUtilContable.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.DtpFinVidaUtilContable.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.DtpFinVidaUtilContable.Location = new System.Drawing.Point(186, 410);
-            this.DtpFinVidaUtilContable.Margin = new System.Windows.Forms.Padding(2);
+            this.DtpFinVidaUtilContable.Location = new System.Drawing.Point(248, 505);
+            this.DtpFinVidaUtilContable.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.DtpFinVidaUtilContable.Name = "DtpFinVidaUtilContable";
-            this.DtpFinVidaUtilContable.Size = new System.Drawing.Size(104, 23);
+            this.DtpFinVidaUtilContable.Size = new System.Drawing.Size(137, 27);
             this.DtpFinVidaUtilContable.TabIndex = 44;
             this.DtpFinVidaUtilContable.Value = new System.DateTime(2020, 4, 13, 16, 3, 15, 0);
             // 
@@ -560,10 +560,9 @@ namespace DocumentsManager.Formularios
             this.LblDepreciable.AutoSize = true;
             this.LblDepreciable.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblDepreciable.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblDepreciable.Location = new System.Drawing.Point(74, 441);
-            this.LblDepreciable.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblDepreciable.Location = new System.Drawing.Point(99, 543);
             this.LblDepreciable.Name = "LblDepreciable";
-            this.LblDepreciable.Size = new System.Drawing.Size(100, 17);
+            this.LblDepreciable.Size = new System.Drawing.Size(123, 20);
             this.LblDepreciable.TabIndex = 41;
             this.LblDepreciable.Text = "Es Depreciable:";
             // 
@@ -575,10 +574,10 @@ namespace DocumentsManager.Formularios
             this.CmbDepreciable.Items.AddRange(new object[] {
             "SI",
             "NO"});
-            this.CmbDepreciable.Location = new System.Drawing.Point(186, 437);
-            this.CmbDepreciable.Margin = new System.Windows.Forms.Padding(2);
+            this.CmbDepreciable.Location = new System.Drawing.Point(248, 538);
+            this.CmbDepreciable.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.CmbDepreciable.Name = "CmbDepreciable";
-            this.CmbDepreciable.Size = new System.Drawing.Size(52, 25);
+            this.CmbDepreciable.Size = new System.Drawing.Size(68, 28);
             this.CmbDepreciable.TabIndex = 28;
             // 
             // LblCedulaCustodio
@@ -586,10 +585,9 @@ namespace DocumentsManager.Formularios
             this.LblCedulaCustodio.AutoSize = true;
             this.LblCedulaCustodio.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblCedulaCustodio.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblCedulaCustodio.Location = new System.Drawing.Point(370, 300);
-            this.LblCedulaCustodio.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblCedulaCustodio.Location = new System.Drawing.Point(493, 369);
             this.LblCedulaCustodio.Name = "LblCedulaCustodio";
-            this.LblCedulaCustodio.Size = new System.Drawing.Size(110, 17);
+            this.LblCedulaCustodio.Size = new System.Drawing.Size(136, 20);
             this.LblCedulaCustodio.TabIndex = 38;
             this.LblCedulaCustodio.Text = "Cedula Custodio:";
             // 
@@ -598,10 +596,10 @@ namespace DocumentsManager.Formularios
             this.CmbCedulaCustodio.Enabled = false;
             this.CmbCedulaCustodio.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.CmbCedulaCustodio.FormattingEnabled = true;
-            this.CmbCedulaCustodio.Location = new System.Drawing.Point(496, 296);
-            this.CmbCedulaCustodio.Margin = new System.Windows.Forms.Padding(2);
+            this.CmbCedulaCustodio.Location = new System.Drawing.Point(661, 364);
+            this.CmbCedulaCustodio.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.CmbCedulaCustodio.Name = "CmbCedulaCustodio";
-            this.CmbCedulaCustodio.Size = new System.Drawing.Size(402, 25);
+            this.CmbCedulaCustodio.Size = new System.Drawing.Size(535, 28);
             this.CmbCedulaCustodio.TabIndex = 26;
             // 
             // LblRucProveedor
@@ -609,10 +607,9 @@ namespace DocumentsManager.Formularios
             this.LblRucProveedor.AutoSize = true;
             this.LblRucProveedor.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblRucProveedor.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblRucProveedor.Location = new System.Drawing.Point(380, 271);
-            this.LblRucProveedor.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblRucProveedor.Location = new System.Drawing.Point(507, 334);
             this.LblRucProveedor.Name = "LblRucProveedor";
-            this.LblRucProveedor.Size = new System.Drawing.Size(99, 17);
+            this.LblRucProveedor.Size = new System.Drawing.Size(124, 20);
             this.LblRucProveedor.TabIndex = 36;
             this.LblRucProveedor.Text = "Ruc Proveedor:";
             // 
@@ -621,10 +618,10 @@ namespace DocumentsManager.Formularios
             this.CmbRucProveedor.Enabled = false;
             this.CmbRucProveedor.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.CmbRucProveedor.FormattingEnabled = true;
-            this.CmbRucProveedor.Location = new System.Drawing.Point(496, 267);
-            this.CmbRucProveedor.Margin = new System.Windows.Forms.Padding(2);
+            this.CmbRucProveedor.Location = new System.Drawing.Point(661, 329);
+            this.CmbRucProveedor.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.CmbRucProveedor.Name = "CmbRucProveedor";
-            this.CmbRucProveedor.Size = new System.Drawing.Size(402, 25);
+            this.CmbRucProveedor.Size = new System.Drawing.Size(535, 28);
             this.CmbRucProveedor.TabIndex = 25;
             // 
             // LblCtaContable
@@ -632,10 +629,9 @@ namespace DocumentsManager.Formularios
             this.LblCtaContable.AutoSize = true;
             this.LblCtaContable.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblCtaContable.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblCtaContable.Location = new System.Drawing.Point(367, 242);
-            this.LblCtaContable.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblCtaContable.Location = new System.Drawing.Point(489, 298);
             this.LblCtaContable.Name = "LblCtaContable";
-            this.LblCtaContable.Size = new System.Drawing.Size(114, 17);
+            this.LblCtaContable.Size = new System.Drawing.Size(141, 20);
             this.LblCtaContable.TabIndex = 34;
             this.LblCtaContable.Text = "Cuenta Contable:";
             // 
@@ -644,10 +640,10 @@ namespace DocumentsManager.Formularios
             this.CmbCtaContable.Enabled = false;
             this.CmbCtaContable.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.CmbCtaContable.FormattingEnabled = true;
-            this.CmbCtaContable.Location = new System.Drawing.Point(496, 239);
-            this.CmbCtaContable.Margin = new System.Windows.Forms.Padding(2);
+            this.CmbCtaContable.Location = new System.Drawing.Point(661, 294);
+            this.CmbCtaContable.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.CmbCtaContable.Name = "CmbCtaContable";
-            this.CmbCtaContable.Size = new System.Drawing.Size(402, 25);
+            this.CmbCtaContable.Size = new System.Drawing.Size(535, 28);
             this.CmbCtaContable.TabIndex = 24;
             // 
             // LblFactura
@@ -655,10 +651,9 @@ namespace DocumentsManager.Formularios
             this.LblFactura.AutoSize = true;
             this.LblFactura.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblFactura.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblFactura.Location = new System.Drawing.Point(410, 186);
-            this.LblFactura.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblFactura.Location = new System.Drawing.Point(547, 229);
             this.LblFactura.Name = "LblFactura";
-            this.LblFactura.Size = new System.Drawing.Size(69, 17);
+            this.LblFactura.Size = new System.Drawing.Size(84, 20);
             this.LblFactura.TabIndex = 32;
             this.LblFactura.Text = "Factura #:";
             // 
@@ -666,10 +661,10 @@ namespace DocumentsManager.Formularios
             // 
             this.TxtFactura.Enabled = false;
             this.TxtFactura.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtFactura.Location = new System.Drawing.Point(496, 182);
-            this.TxtFactura.Margin = new System.Windows.Forms.Padding(2);
+            this.TxtFactura.Location = new System.Drawing.Point(661, 224);
+            this.TxtFactura.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.TxtFactura.Name = "TxtFactura";
-            this.TxtFactura.Size = new System.Drawing.Size(156, 24);
+            this.TxtFactura.Size = new System.Drawing.Size(207, 28);
             this.TxtFactura.TabIndex = 22;
             // 
             // LblValorActual
@@ -677,10 +672,9 @@ namespace DocumentsManager.Formularios
             this.LblValorActual.AutoSize = true;
             this.LblValorActual.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblValorActual.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblValorActual.Location = new System.Drawing.Point(88, 386);
-            this.LblValorActual.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblValorActual.Location = new System.Drawing.Point(117, 475);
             this.LblValorActual.Name = "LblValorActual";
-            this.LblValorActual.Size = new System.Drawing.Size(86, 17);
+            this.LblValorActual.Size = new System.Drawing.Size(104, 20);
             this.LblValorActual.TabIndex = 30;
             this.LblValorActual.Text = "Valor Actual:";
             // 
@@ -688,10 +682,10 @@ namespace DocumentsManager.Formularios
             // 
             this.TxtValorActual.Enabled = false;
             this.TxtValorActual.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtValorActual.Location = new System.Drawing.Point(186, 381);
-            this.TxtValorActual.Margin = new System.Windows.Forms.Padding(2);
+            this.TxtValorActual.Location = new System.Drawing.Point(248, 469);
+            this.TxtValorActual.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.TxtValorActual.Name = "TxtValorActual";
-            this.TxtValorActual.Size = new System.Drawing.Size(128, 24);
+            this.TxtValorActual.Size = new System.Drawing.Size(169, 28);
             this.TxtValorActual.TabIndex = 0;
             this.TxtValorActual.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
@@ -700,10 +694,9 @@ namespace DocumentsManager.Formularios
             this.LblDepreAcumulada.AutoSize = true;
             this.LblDepreAcumulada.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblDepreAcumulada.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblDepreAcumulada.Location = new System.Drawing.Point(14, 357);
-            this.LblDepreAcumulada.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblDepreAcumulada.Location = new System.Drawing.Point(19, 439);
             this.LblDepreAcumulada.Name = "LblDepreAcumulada";
-            this.LblDepreAcumulada.Size = new System.Drawing.Size(165, 17);
+            this.LblDepreAcumulada.Size = new System.Drawing.Size(203, 20);
             this.LblDepreAcumulada.TabIndex = 28;
             this.LblDepreAcumulada.Text = "Depreciacion Acumulada:";
             // 
@@ -711,10 +704,10 @@ namespace DocumentsManager.Formularios
             // 
             this.TxtDepreAcumulada.Enabled = false;
             this.TxtDepreAcumulada.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtDepreAcumulada.Location = new System.Drawing.Point(186, 353);
-            this.TxtDepreAcumulada.Margin = new System.Windows.Forms.Padding(2);
+            this.TxtDepreAcumulada.Location = new System.Drawing.Point(248, 434);
+            this.TxtDepreAcumulada.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.TxtDepreAcumulada.Name = "TxtDepreAcumulada";
-            this.TxtDepreAcumulada.Size = new System.Drawing.Size(128, 24);
+            this.TxtDepreAcumulada.Size = new System.Drawing.Size(169, 28);
             this.TxtDepreAcumulada.TabIndex = 0;
             this.TxtDepreAcumulada.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
@@ -723,10 +716,9 @@ namespace DocumentsManager.Formularios
             this.LblDepreDiaria.AutoSize = true;
             this.LblDepreDiaria.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblDepreDiaria.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblDepreDiaria.Location = new System.Drawing.Point(46, 329);
-            this.LblDepreDiaria.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblDepreDiaria.Location = new System.Drawing.Point(61, 405);
             this.LblDepreDiaria.Name = "LblDepreDiaria";
-            this.LblDepreDiaria.Size = new System.Drawing.Size(131, 17);
+            this.LblDepreDiaria.Size = new System.Drawing.Size(160, 20);
             this.LblDepreDiaria.TabIndex = 26;
             this.LblDepreDiaria.Text = "Depreciacion Diaria:";
             // 
@@ -734,10 +726,10 @@ namespace DocumentsManager.Formularios
             // 
             this.TxtDepreDiaria.Enabled = false;
             this.TxtDepreDiaria.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtDepreDiaria.Location = new System.Drawing.Point(186, 324);
-            this.TxtDepreDiaria.Margin = new System.Windows.Forms.Padding(2);
+            this.TxtDepreDiaria.Location = new System.Drawing.Point(248, 399);
+            this.TxtDepreDiaria.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.TxtDepreDiaria.Name = "TxtDepreDiaria";
-            this.TxtDepreDiaria.Size = new System.Drawing.Size(128, 24);
+            this.TxtDepreDiaria.Size = new System.Drawing.Size(169, 28);
             this.TxtDepreDiaria.TabIndex = 0;
             this.TxtDepreDiaria.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
@@ -746,10 +738,9 @@ namespace DocumentsManager.Formularios
             this.LblCodBarra.AutoSize = true;
             this.LblCodBarra.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblCodBarra.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblCodBarra.Location = new System.Drawing.Point(254, 23);
-            this.LblCodBarra.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblCodBarra.Location = new System.Drawing.Point(339, 28);
             this.LblCodBarra.Name = "LblCodBarra";
-            this.LblCodBarra.Size = new System.Drawing.Size(86, 17);
+            this.LblCodBarra.Size = new System.Drawing.Size(107, 20);
             this.LblCodBarra.TabIndex = 24;
             this.LblCodBarra.Text = "CodigoBarra:";
             // 
@@ -757,11 +748,11 @@ namespace DocumentsManager.Formularios
             // 
             this.TxtCodBarra.Enabled = false;
             this.TxtCodBarra.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtCodBarra.Location = new System.Drawing.Point(348, 19);
-            this.TxtCodBarra.Margin = new System.Windows.Forms.Padding(2);
+            this.TxtCodBarra.Location = new System.Drawing.Point(464, 23);
+            this.TxtCodBarra.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.TxtCodBarra.MaxLength = 10;
             this.TxtCodBarra.Name = "TxtCodBarra";
-            this.TxtCodBarra.Size = new System.Drawing.Size(102, 24);
+            this.TxtCodBarra.Size = new System.Drawing.Size(135, 28);
             this.TxtCodBarra.TabIndex = 0;
             // 
             // LblEstado
@@ -769,10 +760,9 @@ namespace DocumentsManager.Formularios
             this.LblEstado.AutoSize = true;
             this.LblEstado.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblEstado.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblEstado.Location = new System.Drawing.Point(426, 358);
-            this.LblEstado.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblEstado.Location = new System.Drawing.Point(568, 441);
             this.LblEstado.Name = "LblEstado";
-            this.LblEstado.Size = new System.Drawing.Size(51, 17);
+            this.LblEstado.Size = new System.Drawing.Size(62, 20);
             this.LblEstado.TabIndex = 22;
             this.LblEstado.Text = "Estado:";
             // 
@@ -785,10 +775,10 @@ namespace DocumentsManager.Formularios
             "ACTIVO",
             "INACTIVO",
             "BAJA"});
-            this.CmbEstado.Location = new System.Drawing.Point(496, 353);
-            this.CmbEstado.Margin = new System.Windows.Forms.Padding(2);
+            this.CmbEstado.Location = new System.Drawing.Point(661, 434);
+            this.CmbEstado.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.CmbEstado.Name = "CmbEstado";
-            this.CmbEstado.Size = new System.Drawing.Size(104, 25);
+            this.CmbEstado.Size = new System.Drawing.Size(137, 28);
             this.CmbEstado.TabIndex = 29;
             // 
             // label1
@@ -796,10 +786,9 @@ namespace DocumentsManager.Formularios
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.label1.Location = new System.Drawing.Point(244, 244);
-            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label1.Location = new System.Drawing.Point(325, 300);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(18, 15);
+            this.label1.Size = new System.Drawing.Size(21, 18);
             this.label1.TabIndex = 0;
             this.label1.Text = "%";
             // 
@@ -807,10 +796,10 @@ namespace DocumentsManager.Formularios
             // 
             this.TxtPctjeIva.Enabled = false;
             this.TxtPctjeIva.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtPctjeIva.Location = new System.Drawing.Point(186, 239);
-            this.TxtPctjeIva.Margin = new System.Windows.Forms.Padding(2);
+            this.TxtPctjeIva.Location = new System.Drawing.Point(248, 294);
+            this.TxtPctjeIva.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.TxtPctjeIva.Name = "TxtPctjeIva";
-            this.TxtPctjeIva.Size = new System.Drawing.Size(52, 24);
+            this.TxtPctjeIva.Size = new System.Drawing.Size(68, 28);
             this.TxtPctjeIva.TabIndex = 19;
             this.TxtPctjeIva.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             this.TxtPctjeIva.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TxtPctjeIva_KeyPress);
@@ -821,10 +810,9 @@ namespace DocumentsManager.Formularios
             this.LblPctjeIva.AutoSize = true;
             this.LblPctjeIva.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblPctjeIva.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblPctjeIva.Location = new System.Drawing.Point(137, 242);
-            this.LblPctjeIva.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblPctjeIva.Location = new System.Drawing.Point(183, 298);
             this.LblPctjeIva.Name = "LblPctjeIva";
-            this.LblPctjeIva.Size = new System.Drawing.Size(30, 17);
+            this.LblPctjeIva.Size = new System.Drawing.Size(38, 20);
             this.LblPctjeIva.TabIndex = 0;
             this.LblPctjeIva.Text = "Iva:";
             // 
@@ -833,10 +821,10 @@ namespace DocumentsManager.Formularios
             this.CmbEmpresas.Enabled = false;
             this.CmbEmpresas.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.CmbEmpresas.FormattingEnabled = true;
-            this.CmbEmpresas.Location = new System.Drawing.Point(496, 324);
-            this.CmbEmpresas.Margin = new System.Windows.Forms.Padding(2);
+            this.CmbEmpresas.Location = new System.Drawing.Point(661, 399);
+            this.CmbEmpresas.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.CmbEmpresas.Name = "CmbEmpresas";
-            this.CmbEmpresas.Size = new System.Drawing.Size(402, 25);
+            this.CmbEmpresas.Size = new System.Drawing.Size(535, 28);
             this.CmbEmpresas.TabIndex = 27;
             // 
             // LblEmpresa
@@ -844,10 +832,9 @@ namespace DocumentsManager.Formularios
             this.LblEmpresa.AutoSize = true;
             this.LblEmpresa.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblEmpresa.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblEmpresa.Location = new System.Drawing.Point(416, 329);
-            this.LblEmpresa.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblEmpresa.Location = new System.Drawing.Point(555, 405);
             this.LblEmpresa.Name = "LblEmpresa";
-            this.LblEmpresa.Size = new System.Drawing.Size(61, 17);
+            this.LblEmpresa.Size = new System.Drawing.Size(75, 20);
             this.LblEmpresa.TabIndex = 0;
             this.LblEmpresa.Text = "Empresa:";
             // 
@@ -857,10 +844,10 @@ namespace DocumentsManager.Formularios
             this.DtpFechaCompra.Enabled = false;
             this.DtpFechaCompra.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.DtpFechaCompra.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.DtpFechaCompra.Location = new System.Drawing.Point(496, 210);
-            this.DtpFechaCompra.Margin = new System.Windows.Forms.Padding(2);
+            this.DtpFechaCompra.Location = new System.Drawing.Point(661, 258);
+            this.DtpFechaCompra.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.DtpFechaCompra.Name = "DtpFechaCompra";
-            this.DtpFechaCompra.Size = new System.Drawing.Size(104, 23);
+            this.DtpFechaCompra.Size = new System.Drawing.Size(137, 27);
             this.DtpFechaCompra.TabIndex = 23;
             this.DtpFechaCompra.Value = new System.DateTime(2020, 4, 13, 16, 3, 15, 0);
             // 
@@ -868,10 +855,10 @@ namespace DocumentsManager.Formularios
             // 
             this.TxtValorTotal.Enabled = false;
             this.TxtValorTotal.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtValorTotal.Location = new System.Drawing.Point(186, 296);
-            this.TxtValorTotal.Margin = new System.Windows.Forms.Padding(2);
+            this.TxtValorTotal.Location = new System.Drawing.Point(248, 364);
+            this.TxtValorTotal.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.TxtValorTotal.Name = "TxtValorTotal";
-            this.TxtValorTotal.Size = new System.Drawing.Size(128, 24);
+            this.TxtValorTotal.Size = new System.Drawing.Size(169, 28);
             this.TxtValorTotal.TabIndex = 21;
             this.TxtValorTotal.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             this.TxtValorTotal.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TxtValorTotal_KeyPress);
@@ -880,10 +867,10 @@ namespace DocumentsManager.Formularios
             // 
             this.TxtValorIva.Enabled = false;
             this.TxtValorIva.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtValorIva.Location = new System.Drawing.Point(185, 267);
-            this.TxtValorIva.Margin = new System.Windows.Forms.Padding(2);
+            this.TxtValorIva.Location = new System.Drawing.Point(247, 329);
+            this.TxtValorIva.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.TxtValorIva.Name = "TxtValorIva";
-            this.TxtValorIva.Size = new System.Drawing.Size(128, 24);
+            this.TxtValorIva.Size = new System.Drawing.Size(169, 28);
             this.TxtValorIva.TabIndex = 20;
             this.TxtValorIva.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             this.TxtValorIva.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TxtValorIva_KeyPress);
@@ -892,10 +879,10 @@ namespace DocumentsManager.Formularios
             // 
             this.TxtValorBaseIva.Enabled = false;
             this.TxtValorBaseIva.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtValorBaseIva.Location = new System.Drawing.Point(186, 210);
-            this.TxtValorBaseIva.Margin = new System.Windows.Forms.Padding(2);
+            this.TxtValorBaseIva.Location = new System.Drawing.Point(248, 258);
+            this.TxtValorBaseIva.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.TxtValorBaseIva.Name = "TxtValorBaseIva";
-            this.TxtValorBaseIva.Size = new System.Drawing.Size(128, 24);
+            this.TxtValorBaseIva.Size = new System.Drawing.Size(169, 28);
             this.TxtValorBaseIva.TabIndex = 18;
             this.TxtValorBaseIva.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             this.TxtValorBaseIva.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TxtValorBaseIva_KeyPress);
@@ -905,10 +892,10 @@ namespace DocumentsManager.Formularios
             // 
             this.TxtValorBase0.Enabled = false;
             this.TxtValorBase0.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtValorBase0.Location = new System.Drawing.Point(186, 182);
-            this.TxtValorBase0.Margin = new System.Windows.Forms.Padding(2);
+            this.TxtValorBase0.Location = new System.Drawing.Point(248, 224);
+            this.TxtValorBase0.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.TxtValorBase0.Name = "TxtValorBase0";
-            this.TxtValorBase0.Size = new System.Drawing.Size(128, 24);
+            this.TxtValorBase0.Size = new System.Drawing.Size(169, 28);
             this.TxtValorBase0.TabIndex = 17;
             this.TxtValorBase0.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             this.TxtValorBase0.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TxtValorBase0_KeyPress);
@@ -919,10 +906,9 @@ namespace DocumentsManager.Formularios
             this.LblFechaCompra.AutoSize = true;
             this.LblFechaCompra.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblFechaCompra.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblFechaCompra.Location = new System.Drawing.Point(362, 215);
-            this.LblFechaCompra.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblFechaCompra.Location = new System.Drawing.Point(483, 265);
             this.LblFechaCompra.Name = "LblFechaCompra";
-            this.LblFechaCompra.Size = new System.Drawing.Size(118, 17);
+            this.LblFechaCompra.Size = new System.Drawing.Size(147, 20);
             this.LblFechaCompra.TabIndex = 0;
             this.LblFechaCompra.Text = "Fecha de Compra:";
             // 
@@ -931,10 +917,9 @@ namespace DocumentsManager.Formularios
             this.LblValorTotal.AutoSize = true;
             this.LblValorTotal.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblValorTotal.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblValorTotal.Location = new System.Drawing.Point(99, 300);
-            this.LblValorTotal.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblValorTotal.Location = new System.Drawing.Point(132, 369);
             this.LblValorTotal.Name = "LblValorTotal";
-            this.LblValorTotal.Size = new System.Drawing.Size(75, 17);
+            this.LblValorTotal.Size = new System.Drawing.Size(89, 20);
             this.LblValorTotal.TabIndex = 0;
             this.LblValorTotal.Text = "Valor Total:";
             // 
@@ -943,10 +928,9 @@ namespace DocumentsManager.Formularios
             this.LblIva.AutoSize = true;
             this.LblIva.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblIva.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblIva.Location = new System.Drawing.Point(105, 271);
-            this.LblIva.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblIva.Location = new System.Drawing.Point(140, 334);
             this.LblIva.Name = "LblIva";
-            this.LblIva.Size = new System.Drawing.Size(65, 17);
+            this.LblIva.Size = new System.Drawing.Size(81, 20);
             this.LblIva.TabIndex = 0;
             this.LblIva.Text = "Valor Iva:";
             // 
@@ -955,10 +939,9 @@ namespace DocumentsManager.Formularios
             this.LblBaseIva.AutoSize = true;
             this.LblBaseIva.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblBaseIva.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblBaseIva.Location = new System.Drawing.Point(76, 215);
-            this.LblBaseIva.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblBaseIva.Location = new System.Drawing.Point(101, 265);
             this.LblBaseIva.Name = "LblBaseIva";
-            this.LblBaseIva.Size = new System.Drawing.Size(96, 17);
+            this.LblBaseIva.Size = new System.Drawing.Size(120, 20);
             this.LblBaseIva.TabIndex = 0;
             this.LblBaseIva.Text = "Valor Base Iva:";
             // 
@@ -967,10 +950,9 @@ namespace DocumentsManager.Formularios
             this.LblBase0.AutoSize = true;
             this.LblBase0.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblBase0.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblBase0.Location = new System.Drawing.Point(88, 186);
-            this.LblBase0.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblBase0.Location = new System.Drawing.Point(117, 229);
             this.LblBase0.Name = "LblBase0";
-            this.LblBase0.Size = new System.Drawing.Size(84, 17);
+            this.LblBase0.Size = new System.Drawing.Size(103, 20);
             this.LblBase0.TabIndex = 0;
             this.LblBase0.Text = "Valor Base 0:";
             // 
@@ -978,11 +960,11 @@ namespace DocumentsManager.Formularios
             // 
             this.TxtObservaciones.Enabled = false;
             this.TxtObservaciones.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtObservaciones.Location = new System.Drawing.Point(186, 124);
-            this.TxtObservaciones.Margin = new System.Windows.Forms.Padding(2);
+            this.TxtObservaciones.Location = new System.Drawing.Point(248, 153);
+            this.TxtObservaciones.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.TxtObservaciones.MaxLength = 100;
             this.TxtObservaciones.Name = "TxtObservaciones";
-            this.TxtObservaciones.Size = new System.Drawing.Size(700, 24);
+            this.TxtObservaciones.Size = new System.Drawing.Size(932, 28);
             this.TxtObservaciones.TabIndex = 15;
             this.TxtObservaciones.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TxtObservaciones_KeyPress);
             // 
@@ -990,10 +972,9 @@ namespace DocumentsManager.Formularios
             // 
             this.LblObservaciones.AutoSize = true;
             this.LblObservaciones.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.LblObservaciones.Location = new System.Drawing.Point(72, 128);
-            this.LblObservaciones.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblObservaciones.Location = new System.Drawing.Point(96, 158);
             this.LblObservaciones.Name = "LblObservaciones";
-            this.LblObservaciones.Size = new System.Drawing.Size(101, 17);
+            this.LblObservaciones.Size = new System.Drawing.Size(125, 20);
             this.LblObservaciones.TabIndex = 0;
             this.LblObservaciones.Text = "Observaciones:";
             // 
@@ -1001,11 +982,11 @@ namespace DocumentsManager.Formularios
             // 
             this.TxtArchivo.Enabled = false;
             this.TxtArchivo.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtArchivo.Location = new System.Drawing.Point(535, 19);
-            this.TxtArchivo.Margin = new System.Windows.Forms.Padding(2);
+            this.TxtArchivo.Location = new System.Drawing.Point(713, 23);
+            this.TxtArchivo.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.TxtArchivo.MaxLength = 5;
             this.TxtArchivo.Name = "TxtArchivo";
-            this.TxtArchivo.Size = new System.Drawing.Size(111, 24);
+            this.TxtArchivo.Size = new System.Drawing.Size(147, 28);
             this.TxtArchivo.TabIndex = 0;
             this.TxtArchivo.Validated += new System.EventHandler(this.TxtArchivo_Validated);
             // 
@@ -1014,10 +995,9 @@ namespace DocumentsManager.Formularios
             this.LblArchivo.AutoSize = true;
             this.LblArchivo.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblArchivo.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblArchivo.Location = new System.Drawing.Point(471, 23);
-            this.LblArchivo.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblArchivo.Location = new System.Drawing.Point(628, 28);
             this.LblArchivo.Name = "LblArchivo";
-            this.LblArchivo.Size = new System.Drawing.Size(58, 17);
+            this.LblArchivo.Size = new System.Drawing.Size(71, 20);
             this.LblArchivo.TabIndex = 0;
             this.LblArchivo.Text = "Archivo:";
             // 
@@ -1026,33 +1006,33 @@ namespace DocumentsManager.Formularios
             this.CmbArea.Enabled = false;
             this.CmbArea.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.CmbArea.FormattingEnabled = true;
-            this.CmbArea.Location = new System.Drawing.Point(186, 152);
-            this.CmbArea.Margin = new System.Windows.Forms.Padding(2);
+            this.CmbArea.Location = new System.Drawing.Point(248, 187);
+            this.CmbArea.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.CmbArea.Name = "CmbArea";
-            this.CmbArea.Size = new System.Drawing.Size(454, 25);
+            this.CmbArea.Size = new System.Drawing.Size(604, 30);
             this.CmbArea.TabIndex = 16;
             // 
             // TxtNombre
             // 
             this.TxtNombre.Enabled = false;
             this.TxtNombre.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtNombre.Location = new System.Drawing.Point(186, 47);
-            this.TxtNombre.Margin = new System.Windows.Forms.Padding(2);
+            this.TxtNombre.Location = new System.Drawing.Point(248, 58);
+            this.TxtNombre.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.TxtNombre.MaxLength = 150;
             this.TxtNombre.Multiline = true;
             this.TxtNombre.Name = "TxtNombre";
-            this.TxtNombre.Size = new System.Drawing.Size(700, 43);
+            this.TxtNombre.Size = new System.Drawing.Size(932, 52);
             this.TxtNombre.TabIndex = 14;
             // 
             // TxtId
             // 
             this.TxtId.Enabled = false;
             this.TxtId.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtId.Location = new System.Drawing.Point(186, 19);
-            this.TxtId.Margin = new System.Windows.Forms.Padding(2);
+            this.TxtId.Location = new System.Drawing.Point(248, 23);
+            this.TxtId.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.TxtId.MaxLength = 10;
             this.TxtId.Name = "TxtId";
-            this.TxtId.Size = new System.Drawing.Size(52, 24);
+            this.TxtId.Size = new System.Drawing.Size(68, 28);
             this.TxtId.TabIndex = 0;
             // 
             // LblArea
@@ -1060,10 +1040,9 @@ namespace DocumentsManager.Formularios
             this.LblArea.AutoSize = true;
             this.LblArea.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblArea.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblArea.Location = new System.Drawing.Point(129, 158);
-            this.LblArea.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblArea.Location = new System.Drawing.Point(172, 194);
             this.LblArea.Name = "LblArea";
-            this.LblArea.Size = new System.Drawing.Size(40, 17);
+            this.LblArea.Size = new System.Drawing.Size(49, 20);
             this.LblArea.TabIndex = 0;
             this.LblArea.Text = "Area:";
             // 
@@ -1072,10 +1051,9 @@ namespace DocumentsManager.Formularios
             this.LblNombre.AutoSize = true;
             this.LblNombre.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblNombre.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblNombre.Location = new System.Drawing.Point(112, 51);
-            this.LblNombre.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblNombre.Location = new System.Drawing.Point(149, 63);
             this.LblNombre.Name = "LblNombre";
-            this.LblNombre.Size = new System.Drawing.Size(59, 17);
+            this.LblNombre.Size = new System.Drawing.Size(72, 20);
             this.LblNombre.TabIndex = 0;
             this.LblNombre.Text = "Nombre:";
             // 
@@ -1084,10 +1062,9 @@ namespace DocumentsManager.Formularios
             this.LblId.AutoSize = true;
             this.LblId.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblId.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblId.Location = new System.Drawing.Point(145, 23);
-            this.LblId.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblId.Location = new System.Drawing.Point(193, 28);
             this.LblId.Name = "LblId";
-            this.LblId.Size = new System.Drawing.Size(22, 17);
+            this.LblId.Size = new System.Drawing.Size(28, 20);
             this.LblId.TabIndex = 0;
             this.LblId.Text = "Id:";
             // 
@@ -1096,9 +1073,9 @@ namespace DocumentsManager.Formularios
             this.TpgValores.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.TpgValores.Controls.Add(this.groupBox3);
             this.TpgValores.Location = new System.Drawing.Point(4, 34);
-            this.TpgValores.Margin = new System.Windows.Forms.Padding(2);
+            this.TpgValores.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.TpgValores.Name = "TpgValores";
-            this.TpgValores.Size = new System.Drawing.Size(958, 536);
+            this.TpgValores.Size = new System.Drawing.Size(1280, 668);
             this.TpgValores.TabIndex = 2;
             this.TpgValores.Text = "Valores";
             // 
@@ -1117,11 +1094,11 @@ namespace DocumentsManager.Formularios
             this.groupBox3.Controls.Add(this.TxtTotalDepreAcumulada);
             this.groupBox3.Controls.Add(this.LblTotalDepreDiaria);
             this.groupBox3.Controls.Add(this.TxtTotalDepreDiaria);
-            this.groupBox3.Location = new System.Drawing.Point(10, 2);
-            this.groupBox3.Margin = new System.Windows.Forms.Padding(2);
+            this.groupBox3.Location = new System.Drawing.Point(13, 2);
+            this.groupBox3.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Padding = new System.Windows.Forms.Padding(2);
-            this.groupBox3.Size = new System.Drawing.Size(922, 523);
+            this.groupBox3.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.groupBox3.Size = new System.Drawing.Size(1229, 644);
             this.groupBox3.TabIndex = 0;
             this.groupBox3.TabStop = false;
             // 
@@ -1129,10 +1106,10 @@ namespace DocumentsManager.Formularios
             // 
             this.TxtTotalValorActivos.Enabled = false;
             this.TxtTotalValorActivos.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtTotalValorActivos.Location = new System.Drawing.Point(248, 72);
-            this.TxtTotalValorActivos.Margin = new System.Windows.Forms.Padding(2);
+            this.TxtTotalValorActivos.Location = new System.Drawing.Point(331, 89);
+            this.TxtTotalValorActivos.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.TxtTotalValorActivos.Name = "TxtTotalValorActivos";
-            this.TxtTotalValorActivos.Size = new System.Drawing.Size(128, 24);
+            this.TxtTotalValorActivos.Size = new System.Drawing.Size(169, 28);
             this.TxtTotalValorActivos.TabIndex = 48;
             this.TxtTotalValorActivos.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
@@ -1141,20 +1118,19 @@ namespace DocumentsManager.Formularios
             this.LblTotalValorActivos.AutoSize = true;
             this.LblTotalValorActivos.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblTotalValorActivos.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblTotalValorActivos.Location = new System.Drawing.Point(111, 75);
-            this.LblTotalValorActivos.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblTotalValorActivos.Location = new System.Drawing.Point(148, 92);
             this.LblTotalValorActivos.Name = "LblTotalValorActivos";
-            this.LblTotalValorActivos.Size = new System.Drawing.Size(124, 17);
+            this.LblTotalValorActivos.Size = new System.Drawing.Size(148, 20);
             this.LblTotalValorActivos.TabIndex = 47;
             this.LblTotalValorActivos.Text = "Total Valor Activos:";
             // 
             // BtnRecalcularDepre
             // 
             this.BtnRecalcularDepre.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
-            this.BtnRecalcularDepre.Location = new System.Drawing.Point(397, 18);
-            this.BtnRecalcularDepre.Margin = new System.Windows.Forms.Padding(2);
+            this.BtnRecalcularDepre.Location = new System.Drawing.Point(529, 22);
+            this.BtnRecalcularDepre.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.BtnRecalcularDepre.Name = "BtnRecalcularDepre";
-            this.BtnRecalcularDepre.Size = new System.Drawing.Size(119, 32);
+            this.BtnRecalcularDepre.Size = new System.Drawing.Size(159, 39);
             this.BtnRecalcularDepre.TabIndex = 45;
             this.BtnRecalcularDepre.Text = "Re-Calcular";
             this.BtnRecalcularDepre.UseVisualStyleBackColor = false;
@@ -1165,10 +1141,9 @@ namespace DocumentsManager.Formularios
             this.LblFechaCorteDepre.AutoSize = true;
             this.LblFechaCorteDepre.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblFechaCorteDepre.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblFechaCorteDepre.Location = new System.Drawing.Point(64, 24);
-            this.LblFechaCorteDepre.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblFechaCorteDepre.Location = new System.Drawing.Point(85, 30);
             this.LblFechaCorteDepre.Name = "LblFechaCorteDepre";
-            this.LblFechaCorteDepre.Size = new System.Drawing.Size(170, 17);
+            this.LblFechaCorteDepre.Size = new System.Drawing.Size(210, 20);
             this.LblFechaCorteDepre.TabIndex = 46;
             this.LblFechaCorteDepre.Text = "Fecha Corte Depreciacion:";
             // 
@@ -1178,10 +1153,10 @@ namespace DocumentsManager.Formularios
             this.DtpFechaCorteDepre.Enabled = false;
             this.DtpFechaCorteDepre.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.DtpFechaCorteDepre.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.DtpFechaCorteDepre.Location = new System.Drawing.Point(248, 23);
-            this.DtpFechaCorteDepre.Margin = new System.Windows.Forms.Padding(2);
+            this.DtpFechaCorteDepre.Location = new System.Drawing.Point(331, 28);
+            this.DtpFechaCorteDepre.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.DtpFechaCorteDepre.Name = "DtpFechaCorteDepre";
-            this.DtpFechaCorteDepre.Size = new System.Drawing.Size(128, 23);
+            this.DtpFechaCorteDepre.Size = new System.Drawing.Size(169, 27);
             this.DtpFechaCorteDepre.TabIndex = 44;
             this.DtpFechaCorteDepre.Value = new System.DateTime(2020, 4, 13, 16, 3, 5, 0);
             // 
@@ -1189,10 +1164,10 @@ namespace DocumentsManager.Formularios
             // 
             this.TxtTotalValorADepreciar.Enabled = false;
             this.TxtTotalValorADepreciar.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtTotalValorADepreciar.Location = new System.Drawing.Point(248, 100);
-            this.TxtTotalValorADepreciar.Margin = new System.Windows.Forms.Padding(2);
+            this.TxtTotalValorADepreciar.Location = new System.Drawing.Point(331, 123);
+            this.TxtTotalValorADepreciar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.TxtTotalValorADepreciar.Name = "TxtTotalValorADepreciar";
-            this.TxtTotalValorADepreciar.Size = new System.Drawing.Size(128, 24);
+            this.TxtTotalValorADepreciar.Size = new System.Drawing.Size(169, 28);
             this.TxtTotalValorADepreciar.TabIndex = 38;
             this.TxtTotalValorADepreciar.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
@@ -1201,10 +1176,9 @@ namespace DocumentsManager.Formularios
             this.LblTotalValorADepreciar.AutoSize = true;
             this.LblTotalValorADepreciar.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblTotalValorADepreciar.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblTotalValorADepreciar.Location = new System.Drawing.Point(86, 104);
-            this.LblTotalValorADepreciar.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblTotalValorADepreciar.Location = new System.Drawing.Point(115, 128);
             this.LblTotalValorADepreciar.Name = "LblTotalValorADepreciar";
-            this.LblTotalValorADepreciar.Size = new System.Drawing.Size(149, 17);
+            this.LblTotalValorADepreciar.Size = new System.Drawing.Size(181, 20);
             this.LblTotalValorADepreciar.TabIndex = 37;
             this.LblTotalValorADepreciar.Text = "Total Valor a Depreciar:";
             // 
@@ -1213,10 +1187,9 @@ namespace DocumentsManager.Formularios
             this.LblTotalValorActual.AutoSize = true;
             this.LblTotalValorActual.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblTotalValorActual.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblTotalValorActual.Location = new System.Drawing.Point(116, 190);
-            this.LblTotalValorActual.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblTotalValorActual.Location = new System.Drawing.Point(155, 234);
             this.LblTotalValorActual.Name = "LblTotalValorActual";
-            this.LblTotalValorActual.Size = new System.Drawing.Size(118, 17);
+            this.LblTotalValorActual.Size = new System.Drawing.Size(141, 20);
             this.LblTotalValorActual.TabIndex = 36;
             this.LblTotalValorActual.Text = "Total Valor Actual:";
             // 
@@ -1224,10 +1197,10 @@ namespace DocumentsManager.Formularios
             // 
             this.TxtTotalValorActual.Enabled = false;
             this.TxtTotalValorActual.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtTotalValorActual.Location = new System.Drawing.Point(248, 185);
-            this.TxtTotalValorActual.Margin = new System.Windows.Forms.Padding(2);
+            this.TxtTotalValorActual.Location = new System.Drawing.Point(331, 228);
+            this.TxtTotalValorActual.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.TxtTotalValorActual.Name = "TxtTotalValorActual";
-            this.TxtTotalValorActual.Size = new System.Drawing.Size(128, 24);
+            this.TxtTotalValorActual.Size = new System.Drawing.Size(169, 28);
             this.TxtTotalValorActual.TabIndex = 31;
             this.TxtTotalValorActual.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
@@ -1236,10 +1209,9 @@ namespace DocumentsManager.Formularios
             this.LblTotalDepreAcumulada.AutoSize = true;
             this.LblTotalDepreAcumulada.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblTotalDepreAcumulada.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblTotalDepreAcumulada.Location = new System.Drawing.Point(42, 161);
-            this.LblTotalDepreAcumulada.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblTotalDepreAcumulada.Location = new System.Drawing.Point(56, 198);
             this.LblTotalDepreAcumulada.Name = "LblTotalDepreAcumulada";
-            this.LblTotalDepreAcumulada.Size = new System.Drawing.Size(197, 17);
+            this.LblTotalDepreAcumulada.Size = new System.Drawing.Size(240, 20);
             this.LblTotalDepreAcumulada.TabIndex = 35;
             this.LblTotalDepreAcumulada.Text = "Total Depreciacion Acumulada:";
             // 
@@ -1247,10 +1219,10 @@ namespace DocumentsManager.Formularios
             // 
             this.TxtTotalDepreAcumulada.Enabled = false;
             this.TxtTotalDepreAcumulada.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtTotalDepreAcumulada.Location = new System.Drawing.Point(248, 157);
-            this.TxtTotalDepreAcumulada.Margin = new System.Windows.Forms.Padding(2);
+            this.TxtTotalDepreAcumulada.Location = new System.Drawing.Point(331, 193);
+            this.TxtTotalDepreAcumulada.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.TxtTotalDepreAcumulada.Name = "TxtTotalDepreAcumulada";
-            this.TxtTotalDepreAcumulada.Size = new System.Drawing.Size(128, 24);
+            this.TxtTotalDepreAcumulada.Size = new System.Drawing.Size(169, 28);
             this.TxtTotalDepreAcumulada.TabIndex = 32;
             this.TxtTotalDepreAcumulada.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
@@ -1259,10 +1231,9 @@ namespace DocumentsManager.Formularios
             this.LblTotalDepreDiaria.AutoSize = true;
             this.LblTotalDepreDiaria.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblTotalDepreDiaria.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.LblTotalDepreDiaria.Location = new System.Drawing.Point(74, 133);
-            this.LblTotalDepreDiaria.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblTotalDepreDiaria.Location = new System.Drawing.Point(99, 164);
             this.LblTotalDepreDiaria.Name = "LblTotalDepreDiaria";
-            this.LblTotalDepreDiaria.Size = new System.Drawing.Size(163, 17);
+            this.LblTotalDepreDiaria.Size = new System.Drawing.Size(197, 20);
             this.LblTotalDepreDiaria.TabIndex = 34;
             this.LblTotalDepreDiaria.Text = "Total Depreciacion Diaria:";
             // 
@@ -1270,22 +1241,41 @@ namespace DocumentsManager.Formularios
             // 
             this.TxtTotalDepreDiaria.Enabled = false;
             this.TxtTotalDepreDiaria.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtTotalDepreDiaria.Location = new System.Drawing.Point(248, 128);
-            this.TxtTotalDepreDiaria.Margin = new System.Windows.Forms.Padding(2);
+            this.TxtTotalDepreDiaria.Location = new System.Drawing.Point(331, 158);
+            this.TxtTotalDepreDiaria.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.TxtTotalDepreDiaria.Name = "TxtTotalDepreDiaria";
-            this.TxtTotalDepreDiaria.Size = new System.Drawing.Size(128, 24);
+            this.TxtTotalDepreDiaria.Size = new System.Drawing.Size(169, 28);
             this.TxtTotalDepreDiaria.TabIndex = 33;
             this.TxtTotalDepreDiaria.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
+            // CmbFiltroEstado
+            // 
+            this.CmbFiltroEstado.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.CmbFiltroEstado.FormattingEnabled = true;
+            this.CmbFiltroEstado.Location = new System.Drawing.Point(654, 17);
+            this.CmbFiltroEstado.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.CmbFiltroEstado.Name = "CmbFiltroEstado";
+            this.CmbFiltroEstado.Size = new System.Drawing.Size(279, 28);
+            this.CmbFiltroEstado.TabIndex = 9;
+            // 
+            // LblFiltroEstado
+            // 
+            this.LblFiltroEstado.AutoSize = true;
+            this.LblFiltroEstado.Location = new System.Drawing.Point(577, 21);
+            this.LblFiltroEstado.Name = "LblFiltroEstado";
+            this.LblFiltroEstado.Size = new System.Drawing.Size(62, 20);
+            this.LblFiltroEstado.TabIndex = 8;
+            this.LblFiltroEstado.Text = "Estado:";
+            // 
             // FrmMantenimientoActivosFijos
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.ClientSize = new System.Drawing.Size(984, 586);
+            this.ClientSize = new System.Drawing.Size(1312, 721);
             this.Controls.Add(this.tabControl1);
-            this.Margin = new System.Windows.Forms.Padding(2);
+            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "FrmMantenimientoActivosFijos";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Mantenimiento Activos Fijos";
@@ -1388,5 +1378,7 @@ namespace DocumentsManager.Formularios
         private System.Windows.Forms.TextBox TxtTotalDepreDiaria;
         private System.Windows.Forms.TextBox TxtTotalValorActivos;
         private System.Windows.Forms.Label LblTotalValorActivos;
+        private System.Windows.Forms.ComboBox CmbFiltroEstado;
+        private System.Windows.Forms.Label LblFiltroEstado;
     }
 }

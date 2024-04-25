@@ -235,27 +235,46 @@ namespace DocumentsManager.Clases
             return lista;
         }
 
-        public DataTable Buscar(string nombre, string area)
+        public DataTable Buscar(string nombre, string area, string estado)
         {
             conexion.Open();
             string cadenaSql = ConsultaSql();
-            if (nombre != "" && area != "0")
-            {
-                cadenaSql += "WHERE \"ActivosFijos\".\"actNombre\" ILIKE '%{0}%' AND \"ActivosFijos\".\"areId\" = '{1}' ";
-            }
+
+            if (nombre != "" && area != "0" && estado != "<<< TODOS >>>")
+                cadenaSql += "WHERE \"ActivosFijos\".\"actNombre\" LIKE '%{0}%' AND \"Areas\".\"areId\" = '{1}' AND \"ActivosFijos\".\"actEstado\" LIKE '{2}%' ";
             else
             {
-                if (nombre == "" && area != "0")
-                {
-                    cadenaSql += "WHERE \"ActivosFijos\".\"areId\" = '{1}' ";
-                }
+                if (nombre != "" && area != "0" && estado == "<<< TODOS >>>")
+                    cadenaSql += "WHERE \"ActivosFijos\".\"actNombre\" LIKE '%{0}%' AND \"Areas\".\"areId\" = '{2}' ";
                 else
                 {
-                    cadenaSql += "WHERE \"ActivosFijos\".\"actNombre\" ILIKE '%{0}%' ";
+                    if (nombre != "" && area == "0" && estado == "<<< TODOS >>>")
+                        cadenaSql += "WHERE \"ActivosFijos\".\"actNombre\" LIKE '%{0}%' ";
+                    else
+                    {
+                        if (nombre != "" && area == "0" && estado != "<<< TODOS >>>")
+                            cadenaSql += "WHERE \"ActivosFijos\".\"actNombre\" LIKE '%{0}%' AND \"ActivosFijos\".\"actEstado\" LIKE '{2}%' ";
+                        else
+                        {
+                            if (nombre == "" && area != "0" && estado != "<<< TODOS >>>")
+                                cadenaSql += "WHERE \"Areas\".\"areId\" = '{1}' AND \"ActivosFijos\".\"actEstado\" LIKE '{2}%' ";
+                            else
+                            {
+                                if (nombre == "" && area != "0" && estado == "<<< TODOS >>>")
+                                    cadenaSql += "WHERE \"Areas\".\"areId\" = '{1}' ";
+                                else
+                                {
+                                    if (nombre == "" && area == "0" && estado != "<<< TODOS >>>")
+                                        cadenaSql += "WHERE \"ActivosFijos\".\"actEstado\" LIKE '{2}%' ";
+                                }
+                            }
+                        }
+                    }
                 }
             }
+
             cadenaSql += "ORDER BY \"ActivosFijos\".\"actNombre\" ";
-            NpgsqlCommand cmd = new NpgsqlCommand(string.Format(cadenaSql, nombre, area), conexion);
+            NpgsqlCommand cmd = new NpgsqlCommand(string.Format(cadenaSql, nombre, area, estado), conexion);
             NpgsqlDataAdapter da = new NpgsqlDataAdapter(cmd);
             ds = new DataSet();
             da.Fill(ds, "tabla");

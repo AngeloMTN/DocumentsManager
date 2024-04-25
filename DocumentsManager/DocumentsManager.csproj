@@ -8,12 +8,13 @@
     <OutputType>WinExe</OutputType>
     <RootNamespace>DocumentsManager</RootNamespace>
     <AssemblyName>DocumentsManager</AssemblyName>
-    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
     <NuGetPackageImportStamp>
     </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -322,6 +323,12 @@
     <Compile Include="Formularios\FrmProcesoCarga.designer.cs">
       <DependentUpon>FrmProcesoCarga.cs</DependentUpon>
     </Compile>
+    <Compile Include="Formularios\FrmReporteActivosFijos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\FrmReporteActivosFijos.Designer.cs">
+      <DependentUpon>FrmReporteActivosFijos.cs</DependentUpon>
+    </Compile>
     <Compile Include="Formularios\FrmReporteVacacionesSolicitud.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -376,6 +383,9 @@
     <EmbeddedResource Include="Formularios\FrmProcesoCarga.resx">
       <DependentUpon>FrmProcesoCarga.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\FrmReporteActivosFijos.resx">
+      <DependentUpon>FrmReporteActivosFijos.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Formularios\FrmReporteVacacionesSolicitud.resx">
       <DependentUpon>FrmReporteVacacionesSolicitud.cs</DependentUpon>
     </EmbeddedResource>
@@ -387,8 +397,10 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
     <None Include="packages.config" />
+    <None Include="Properties\DataSources\DocumentsManager.Clases.ClsDatosActivosFijos.datasource" />
     <None Include="Properties\DataSources\DocumentsManager.Clases.ClsDatosVacacionesSolicitud.datasource" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -399,10 +411,10 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
-    <None Include="Reportes\RptActivosFijos.rdlc" />
     <None Include="Reportes\RptDocumentos.rdlc" />
     <None Include="Reportes\RptMovimientos.rdlc" />
     <None Include="Reportes\RptVacacionesDetalle.rdlc" />
+    <EmbeddedResource Include="Reportes\RptActivosFijos.rdlc" />
     <EmbeddedResource Include="Reportes\RptVacacionesSolicitud.rdlc" />
   </ItemGroup>
   <ItemGroup>
