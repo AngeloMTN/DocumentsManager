@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace DocumentsManager.Clases
 {
-    class ClsDatosActivosFijos
+    public class ClsDatosActivosFijos
     {
         public Int32 ActId { get; set; }
         public string ActCodBarra { get; set; }

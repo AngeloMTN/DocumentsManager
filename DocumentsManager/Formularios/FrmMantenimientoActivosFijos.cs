@@ -727,8 +727,6 @@ namespace DocumentsManager.Formularios
         {
             FrmReporteActivosFijos rpt = new FrmReporteActivosFijos();
 
-            List<ClsDatosActivosFijos> Datos = new List<ClsDatosActivosFijos>();
-
             for (int i = 0; i < DgvActivosFijos.Rows.Count - 1; i++)
             {
                 ClsDatosActivosFijos data = new ClsDatosActivosFijos
@@ -764,7 +762,7 @@ namespace DocumentsManager.Formularios
                     EmpId = Convert.ToInt32(DgvActivosFijos.Rows[i].Cells[29].Value),
                     EmpNombre = Convert.ToString(DgvActivosFijos.Rows[i].Cells[30].Value)
                 };
-                //rpt.Datos.Add(data);
+                rpt.Datos.Add(data);
             }
             rpt.ShowDialog();
         }
