@@ -241,19 +241,19 @@ namespace DocumentsManager.Clases
             string cadenaSql = ConsultaSql();
 
             if (nombre != "" && area != "0" && estado != "<<< TODOS >>>")
-                cadenaSql += "WHERE \"ActivosFijos\".\"actNombre\" LIKE '%{0}%' AND \"Areas\".\"areId\" = '{1}' AND \"ActivosFijos\".\"actEstado\" LIKE '{2}%' ";
+                cadenaSql += "WHERE UPPER(\"ActivosFijos\".\"actNombre\") LIKE '%{0}%' AND \"Areas\".\"areId\" = '{1}' AND \"ActivosFijos\".\"actEstado\" LIKE '{2}%' ";
             else
             {
                 if (nombre != "" && area != "0" && estado == "<<< TODOS >>>")
-                    cadenaSql += "WHERE \"ActivosFijos\".\"actNombre\" LIKE '%{0}%' AND \"Areas\".\"areId\" = '{2}' ";
+                    cadenaSql += "WHERE UPPER(\"ActivosFijos\".\"actNombre\") LIKE '%{0}%' AND \"Areas\".\"areId\" = '{2}' ";
                 else
                 {
                     if (nombre != "" && area == "0" && estado == "<<< TODOS >>>")
-                        cadenaSql += "WHERE \"ActivosFijos\".\"actNombre\" LIKE '%{0}%' ";
+                        cadenaSql += "WHERE UPPER(\"ActivosFijos\".\"actNombre\") LIKE '%{0}%' ";
                     else
                     {
                         if (nombre != "" && area == "0" && estado != "<<< TODOS >>>")
-                            cadenaSql += "WHERE \"ActivosFijos\".\"actNombre\" LIKE '%{0}%' AND \"ActivosFijos\".\"actEstado\" LIKE '{2}%' ";
+                            cadenaSql += "WHERE UPPER(\"ActivosFijos\".\"actNombre\") LIKE UPPER('%{0}%') AND \"ActivosFijos\".\"actEstado\" LIKE '{2}%' ";
                         else
                         {
                             if (nombre == "" && area != "0" && estado != "<<< TODOS >>>")

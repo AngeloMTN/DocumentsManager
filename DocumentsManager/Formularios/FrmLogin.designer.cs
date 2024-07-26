@@ -37,7 +37,7 @@
             this.LblRheagerCode = new System.Windows.Forms.Label();
             this.TxtUserName = new System.Windows.Forms.TextBox();
             this.TxtPassword = new System.Windows.Forms.TextBox();
-            this.BtnAcceder = new Bunifu.Framework.UI.BunifuThinButton2();
+            this.BtnAcceder = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.PbxSalir)).BeginInit();
             this.SuspendLayout();
@@ -73,7 +73,7 @@
             this.LblLogin.ForeColor = System.Drawing.Color.DarkGray;
             this.LblLogin.Location = new System.Drawing.Point(109, 9);
             this.LblLogin.Name = "LblLogin";
-            this.LblLogin.Size = new System.Drawing.Size(90, 30);
+            this.LblLogin.Size = new System.Drawing.Size(86, 27);
             this.LblLogin.TabIndex = 0;
             this.LblLogin.Text = "LOGIN";
             // 
@@ -108,7 +108,7 @@
             this.LblRheagerCode.Location = new System.Drawing.Point(51, 179);
             this.LblRheagerCode.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.LblRheagerCode.Name = "LblRheagerCode";
-            this.LblRheagerCode.Size = new System.Drawing.Size(212, 22);
+            this.LblRheagerCode.Size = new System.Drawing.Size(205, 21);
             this.LblRheagerCode.TabIndex = 0;
             this.LblRheagerCode.Text = "E S V A L H O L D I N G";
             // 
@@ -142,28 +142,17 @@
             // 
             // BtnAcceder
             // 
-            this.BtnAcceder.ActiveBorderThickness = 1;
-            this.BtnAcceder.ActiveCornerRadius = 20;
-            this.BtnAcceder.ActiveFillColor = System.Drawing.Color.SeaGreen;
-            this.BtnAcceder.ActiveForecolor = System.Drawing.Color.White;
-            this.BtnAcceder.ActiveLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnAcceder.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(38)))), ((int)(((byte)(70)))));
-            this.BtnAcceder.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("BtnAcceder.BackgroundImage")));
-            this.BtnAcceder.ButtonText = "ACCEDER";
-            this.BtnAcceder.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.BtnAcceder.AutoSize = true;
+            this.BtnAcceder.BackColor = System.Drawing.Color.Black;
+            this.BtnAcceder.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.BtnAcceder.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BtnAcceder.ForeColor = System.Drawing.Color.DarkGray;
-            this.BtnAcceder.IdleBorderThickness = 1;
-            this.BtnAcceder.IdleCornerRadius = 20;
-            this.BtnAcceder.IdleFillColor = System.Drawing.Color.Black;
-            this.BtnAcceder.IdleForecolor = System.Drawing.Color.DarkKhaki;
-            this.BtnAcceder.IdleLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnAcceder.Location = new System.Drawing.Point(46, 401);
-            this.BtnAcceder.Margin = new System.Windows.Forms.Padding(5);
+            this.BtnAcceder.ForeColor = System.Drawing.Color.DarkSeaGreen;
+            this.BtnAcceder.Location = new System.Drawing.Point(46, 402);
             this.BtnAcceder.Name = "BtnAcceder";
-            this.BtnAcceder.Size = new System.Drawing.Size(229, 64);
-            this.BtnAcceder.TabIndex = 1;
-            this.BtnAcceder.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.BtnAcceder.Size = new System.Drawing.Size(229, 67);
+            this.BtnAcceder.TabIndex = 4;
+            this.BtnAcceder.Text = "ACCEDER";
+            this.BtnAcceder.UseVisualStyleBackColor = false;
             this.BtnAcceder.Click += new System.EventHandler(this.BtnAcceder_Click);
             // 
             // FrmLogin
@@ -202,6 +191,7 @@
         private System.Windows.Forms.TextBox TxtUserName;
         private System.Windows.Forms.TextBox TxtPassword;
         private System.Windows.Forms.PictureBox PbxSalir;
-        private Bunifu.Framework.UI.BunifuThinButton2 BtnAcceder;
+        private System.Windows.Forms.Button BtnAcceder;
+        ////private Bunifu.Framework.UI.BunifuThinButton2 BtnAcceder;
     }
 }

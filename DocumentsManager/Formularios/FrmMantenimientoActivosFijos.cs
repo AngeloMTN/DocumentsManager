@@ -787,30 +787,8 @@ namespace DocumentsManager.Formularios
                     break;
             }
 
-            DgvActivosFijos.DataSource = sql.Buscar(TxtFiltroNombre.Text, filtroNivel1, filtroNivel2);
+            DgvActivosFijos.DataSource = sql.Buscar(TxtFiltroNombre.Text.ToUpper(), filtroNivel1, filtroNivel2);
 
-            //if (TxtFiltroNombre.Text != "" && filtroNivel1 != "0" && filtroNivel2 != "<<< TODOS >>>")
-            //{
-            //    DgvActivosFijos.DataSource = sql.Buscar(TxtFiltroNombre.Text, filtroNivel1, filtroNivel2);
-            //}
-            //else
-            //{
-            //    if (TxtFiltroNombre.Text != "" || filtroNivel1 == "0" && filtroNivel2 != "<<< TODOS >>>")
-            //    {
-            //        DgvActivosFijos.DataSource = sql.Buscar(TxtFiltroNombre.Text, filtroNivel1, filtroNivel2);
-            //    }
-            //    else
-            //    {
-            //        if (TxtFiltroNombre.Text == "" || filtroNivel1 != "0" && filtroNivel2 != "<<< TODOS >>>")
-            //        {
-            //            DgvActivosFijos.DataSource = sql.Buscar(TxtFiltroNombre.Text, filtroNivel1, filtroNivel2);
-            //        }
-            //        else
-            //        {
-            //            DgvActivosFijos.DataSource = sql.MostrarDatos();
-            //        }
-            //    }
-            //}
         }
 
         private void BtnRecalcularDepre_Click(object sender, EventArgs e)

@@ -586,8 +586,6 @@
         private System.Windows.Forms.GroupBox groupBox4;
         private System.Windows.Forms.TextBox TxtTotalRegistros;
         private System.Windows.Forms.TextBox TxtTotalValores;
-        private Bunifu.Framework.UI.BunifuThinButton2 BtnCargar;
-        private Bunifu.Framework.UI.BunifuThinButton2 BtnGrabar;
         private System.Windows.Forms.DataGridViewTextBoxColumn movFecha;
         private System.Windows.Forms.DataGridViewTextBoxColumn movBanco;
         private System.Windows.Forms.DataGridViewTextBoxColumn movCuenta;
