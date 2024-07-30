@@ -1147,21 +1147,21 @@
                 </TablixCell>
                 <TablixCell>
                   <CellContents>
-                    <Textbox Name="ActFechaCompra">
+                    <Textbox Name="AreId">
                       <CanGrow>true</CanGrow>
                       <KeepTogether>true</KeepTogether>
                       <Paragraphs>
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=Fields!ActFechaCompra.Value</Value>
+                              <Value>=Fields!AreId.Value</Value>
                               <Style />
                             </TextRun>
                           </TextRuns>
                           <Style />
                         </Paragraph>
                       </Paragraphs>
-                      <rd:DefaultName>ActFechaCompra</rd:DefaultName>
+                      <rd:DefaultName>AreId</rd:DefaultName>
                       <Style>
                         <Border>
                           <Color>LightGrey</Color>
