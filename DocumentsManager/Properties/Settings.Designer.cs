@@ -12,7 +12,7 @@ namespace DocumentsManager.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "17.10.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "17.11.0.0")]
     internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase {
         
         private static Settings defaultInstance = ((Settings)(global::System.Configuration.ApplicationSettingsBase.Synchronized(new Settings())));
@@ -25,7 +25,7 @@ namespace DocumentsManager.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("DATA\\FotosAF\\")]
+        [global::System.Configuration.DefaultSettingValueAttribute("D:\\CarpetaPublica\\DIGITALIZACION\\FotosAF\\")]
         public string RutaFotoActivoFijo {
             get {
                 return ((string)(this["RutaFotoActivoFijo"]));
@@ -37,7 +37,7 @@ namespace DocumentsManager.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("DATA\\")]
+        [global::System.Configuration.DefaultSettingValueAttribute("D:\\CarpetaPublica\\DIGITALIZACION\\")]
         public string RutaDocumentoDigitalizado {
             get {
                 return ((string)(this["RutaDocumentoDigitalizado"]));

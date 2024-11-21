@@ -11,6 +11,7 @@ namespace DocumentsManager.Clases
         public Int32 ActId { get; set; }
         public string ActCodBarra { get; set; }
         public string ActArchivo { get; set; }
+        public Int32 ActCantidad { get; set; }
         public string ActNombre { get; set; }
         public string ActReferencia { get; set; }
         public string ActObservaciones { get; set; }

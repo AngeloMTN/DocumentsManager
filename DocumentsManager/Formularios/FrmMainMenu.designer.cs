@@ -36,7 +36,9 @@
             this.LblDashBoard = new System.Windows.Forms.Label();
             this.PbxMenuSidebar = new System.Windows.Forms.PictureBox();
             this.PnlSidebarWraper = new System.Windows.Forms.Panel();
+            this.BtnVacaciones = new System.Windows.Forms.Button();
             this.PnlTablasSubMenu = new System.Windows.Forms.Panel();
+            this.BtnAreas = new System.Windows.Forms.Button();
             this.BtnProveedores = new System.Windows.Forms.Button();
             this.BtnEmpleados = new System.Windows.Forms.Button();
             this.BtnPlanCuentas = new System.Windows.Forms.Button();
@@ -68,19 +70,17 @@
             this.PnlMenuTop.Controls.Add(this.PbxMenuSidebar);
             this.PnlMenuTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.PnlMenuTop.Location = new System.Drawing.Point(0, 0);
-            this.PnlMenuTop.Margin = new System.Windows.Forms.Padding(4);
             this.PnlMenuTop.Name = "PnlMenuTop";
-            this.PnlMenuTop.Size = new System.Drawing.Size(1593, 60);
+            this.PnlMenuTop.Size = new System.Drawing.Size(1200, 49);
             this.PnlMenuTop.TabIndex = 0;
             // 
             // PbxMinimizar
             // 
             this.PbxMinimizar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.PbxMinimizar.Image = ((System.Drawing.Image)(resources.GetObject("PbxMinimizar.Image")));
-            this.PbxMinimizar.Location = new System.Drawing.Point(1481, 12);
-            this.PbxMinimizar.Margin = new System.Windows.Forms.Padding(4);
+            this.PbxMinimizar.Location = new System.Drawing.Point(1116, 10);
             this.PbxMinimizar.Name = "PbxMinimizar";
-            this.PbxMinimizar.Size = new System.Drawing.Size(40, 34);
+            this.PbxMinimizar.Size = new System.Drawing.Size(30, 28);
             this.PbxMinimizar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.PbxMinimizar.TabIndex = 4;
             this.PbxMinimizar.TabStop = false;
@@ -90,10 +90,9 @@
             // 
             this.PbxSalir.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.PbxSalir.Image = ((System.Drawing.Image)(resources.GetObject("PbxSalir.Image")));
-            this.PbxSalir.Location = new System.Drawing.Point(1541, 14);
-            this.PbxSalir.Margin = new System.Windows.Forms.Padding(4);
+            this.PbxSalir.Location = new System.Drawing.Point(1161, 11);
             this.PbxSalir.Name = "PbxSalir";
-            this.PbxSalir.Size = new System.Drawing.Size(40, 34);
+            this.PbxSalir.Size = new System.Drawing.Size(30, 28);
             this.PbxSalir.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.PbxSalir.TabIndex = 2;
             this.PbxSalir.TabStop = false;
@@ -104,20 +103,18 @@
             this.LblDashBoard.AutoSize = true;
             this.LblDashBoard.Font = new System.Drawing.Font("Century Gothic", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblDashBoard.ForeColor = System.Drawing.Color.White;
-            this.LblDashBoard.Location = new System.Drawing.Point(91, 20);
-            this.LblDashBoard.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LblDashBoard.Location = new System.Drawing.Point(68, 16);
             this.LblDashBoard.Name = "LblDashBoard";
-            this.LblDashBoard.Size = new System.Drawing.Size(319, 21);
+            this.LblDashBoard.Size = new System.Drawing.Size(123, 19);
             this.LblDashBoard.TabIndex = 1;
-            this.LblDashBoard.Text = "ADMINISTRACION de DOCUMENTOS";
+            this.LblDashBoard.Text = "ADMINISTRACION";
             // 
             // PbxMenuSidebar
             // 
             this.PbxMenuSidebar.Image = ((System.Drawing.Image)(resources.GetObject("PbxMenuSidebar.Image")));
-            this.PbxMenuSidebar.Location = new System.Drawing.Point(9, 6);
-            this.PbxMenuSidebar.Margin = new System.Windows.Forms.Padding(4);
+            this.PbxMenuSidebar.Location = new System.Drawing.Point(7, 5);
             this.PbxMenuSidebar.Name = "PbxMenuSidebar";
-            this.PbxMenuSidebar.Size = new System.Drawing.Size(76, 48);
+            this.PbxMenuSidebar.Size = new System.Drawing.Size(57, 39);
             this.PbxMenuSidebar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.PbxMenuSidebar.TabIndex = 0;
             this.PbxMenuSidebar.TabStop = false;
@@ -126,6 +123,7 @@
             // PnlSidebarWraper
             // 
             this.PnlSidebarWraper.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(38)))), ((int)(((byte)(70)))));
+            this.PnlSidebarWraper.Controls.Add(this.BtnVacaciones);
             this.PnlSidebarWraper.Controls.Add(this.PnlTablasSubMenu);
             this.PnlSidebarWraper.Controls.Add(this.BtnTablas);
             this.PnlSidebarWraper.Controls.Add(this.BtnActivosFijos);
@@ -133,21 +131,55 @@
             this.PnlSidebarWraper.Controls.Add(this.LblNombreEmpresa);
             this.PnlSidebarWraper.Controls.Add(this.LblLogoEmpresa);
             this.PnlSidebarWraper.Dock = System.Windows.Forms.DockStyle.Left;
-            this.PnlSidebarWraper.Location = new System.Drawing.Point(0, 60);
-            this.PnlSidebarWraper.Margin = new System.Windows.Forms.Padding(4);
+            this.PnlSidebarWraper.Location = new System.Drawing.Point(0, 49);
             this.PnlSidebarWraper.Name = "PnlSidebarWraper";
-            this.PnlSidebarWraper.Size = new System.Drawing.Size(259, 777);
+            this.PnlSidebarWraper.Size = new System.Drawing.Size(144, 621);
             this.PnlSidebarWraper.TabIndex = 1;
+            // 
+            // BtnVacaciones
+            // 
+            this.BtnVacaciones.AutoSize = true;
+            this.BtnVacaciones.BackColor = System.Drawing.Color.Transparent;
+            this.BtnVacaciones.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.BtnVacaciones.Font = new System.Drawing.Font("Century Gothic", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnVacaciones.ForeColor = System.Drawing.Color.White;
+            this.BtnVacaciones.Location = new System.Drawing.Point(0, 120);
+            this.BtnVacaciones.Margin = new System.Windows.Forms.Padding(2);
+            this.BtnVacaciones.Name = "BtnVacaciones";
+            this.BtnVacaciones.Size = new System.Drawing.Size(141, 41);
+            this.BtnVacaciones.TabIndex = 13;
+            this.BtnVacaciones.Text = "VACACIONES";
+            this.BtnVacaciones.UseVisualStyleBackColor = false;
+            this.BtnVacaciones.Click += new System.EventHandler(this.BtnVacaciones_Click);
             // 
             // PnlTablasSubMenu
             // 
+            this.PnlTablasSubMenu.Controls.Add(this.BtnAreas);
             this.PnlTablasSubMenu.Controls.Add(this.BtnProveedores);
             this.PnlTablasSubMenu.Controls.Add(this.BtnEmpleados);
             this.PnlTablasSubMenu.Controls.Add(this.BtnPlanCuentas);
-            this.PnlTablasSubMenu.Location = new System.Drawing.Point(43, 178);
+            this.PnlTablasSubMenu.Location = new System.Drawing.Point(6, 200);
+            this.PnlTablasSubMenu.Margin = new System.Windows.Forms.Padding(2);
             this.PnlTablasSubMenu.Name = "PnlTablasSubMenu";
-            this.PnlTablasSubMenu.Size = new System.Drawing.Size(213, 160);
+            this.PnlTablasSubMenu.Size = new System.Drawing.Size(136, 130);
             this.PnlTablasSubMenu.TabIndex = 12;
+            // 
+            // BtnAreas
+            // 
+            this.BtnAreas.AutoSize = true;
+            this.BtnAreas.BackColor = System.Drawing.Color.Transparent;
+            this.BtnAreas.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.BtnAreas.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnAreas.ForeColor = System.Drawing.Color.White;
+            this.BtnAreas.Location = new System.Drawing.Point(8, 90);
+            this.BtnAreas.Margin = new System.Windows.Forms.Padding(2);
+            this.BtnAreas.Name = "BtnAreas";
+            this.BtnAreas.Size = new System.Drawing.Size(127, 31);
+            this.BtnAreas.TabIndex = 15;
+            this.BtnAreas.Text = "■  Areas";
+            this.BtnAreas.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.BtnAreas.UseVisualStyleBackColor = false;
+            this.BtnAreas.Click += new System.EventHandler(this.BtnAreas_Click_1);
             // 
             // BtnProveedores
             // 
@@ -156,9 +188,10 @@
             this.BtnProveedores.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.BtnProveedores.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnProveedores.ForeColor = System.Drawing.Color.White;
-            this.BtnProveedores.Location = new System.Drawing.Point(10, 74);
+            this.BtnProveedores.Location = new System.Drawing.Point(8, 60);
+            this.BtnProveedores.Margin = new System.Windows.Forms.Padding(2);
             this.BtnProveedores.Name = "BtnProveedores";
-            this.BtnProveedores.Size = new System.Drawing.Size(206, 38);
+            this.BtnProveedores.Size = new System.Drawing.Size(127, 31);
             this.BtnProveedores.TabIndex = 14;
             this.BtnProveedores.Text = "■  Proveedores";
             this.BtnProveedores.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -172,9 +205,10 @@
             this.BtnEmpleados.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.BtnEmpleados.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnEmpleados.ForeColor = System.Drawing.Color.White;
-            this.BtnEmpleados.Location = new System.Drawing.Point(10, 37);
+            this.BtnEmpleados.Location = new System.Drawing.Point(8, 30);
+            this.BtnEmpleados.Margin = new System.Windows.Forms.Padding(2);
             this.BtnEmpleados.Name = "BtnEmpleados";
-            this.BtnEmpleados.Size = new System.Drawing.Size(206, 38);
+            this.BtnEmpleados.Size = new System.Drawing.Size(127, 31);
             this.BtnEmpleados.TabIndex = 13;
             this.BtnEmpleados.Text = "■  Empleados";
             this.BtnEmpleados.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -188,9 +222,10 @@
             this.BtnPlanCuentas.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.BtnPlanCuentas.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnPlanCuentas.ForeColor = System.Drawing.Color.White;
-            this.BtnPlanCuentas.Location = new System.Drawing.Point(10, 0);
+            this.BtnPlanCuentas.Location = new System.Drawing.Point(8, 0);
+            this.BtnPlanCuentas.Margin = new System.Windows.Forms.Padding(2);
             this.BtnPlanCuentas.Name = "BtnPlanCuentas";
-            this.BtnPlanCuentas.Size = new System.Drawing.Size(206, 38);
+            this.BtnPlanCuentas.Size = new System.Drawing.Size(127, 31);
             this.BtnPlanCuentas.TabIndex = 12;
             this.BtnPlanCuentas.Text = "■  Plan de Cuentas";
             this.BtnPlanCuentas.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -202,13 +237,14 @@
             this.BtnTablas.AutoSize = true;
             this.BtnTablas.BackColor = System.Drawing.Color.Transparent;
             this.BtnTablas.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.BtnTablas.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnTablas.Font = new System.Drawing.Font("Century Gothic", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnTablas.ForeColor = System.Drawing.Color.White;
-            this.BtnTablas.Location = new System.Drawing.Point(-2, 129);
+            this.BtnTablas.Location = new System.Drawing.Point(-2, 160);
+            this.BtnTablas.Margin = new System.Windows.Forms.Padding(2);
             this.BtnTablas.Name = "BtnTablas";
-            this.BtnTablas.Size = new System.Drawing.Size(261, 50);
+            this.BtnTablas.Size = new System.Drawing.Size(143, 41);
             this.BtnTablas.TabIndex = 11;
-            this.BtnTablas.Text = "         TABLAS";
+            this.BtnTablas.Text = "   TABLAS";
             this.BtnTablas.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.BtnTablas.UseVisualStyleBackColor = false;
             this.BtnTablas.Click += new System.EventHandler(this.BtnTablas_Click);
@@ -218,11 +254,12 @@
             this.BtnActivosFijos.AutoSize = true;
             this.BtnActivosFijos.BackColor = System.Drawing.Color.Transparent;
             this.BtnActivosFijos.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.BtnActivosFijos.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnActivosFijos.Font = new System.Drawing.Font("Century Gothic", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnActivosFijos.ForeColor = System.Drawing.Color.White;
             this.BtnActivosFijos.Location = new System.Drawing.Point(0, 80);
+            this.BtnActivosFijos.Margin = new System.Windows.Forms.Padding(2);
             this.BtnActivosFijos.Name = "BtnActivosFijos";
-            this.BtnActivosFijos.Size = new System.Drawing.Size(258, 50);
+            this.BtnActivosFijos.Size = new System.Drawing.Size(141, 41);
             this.BtnActivosFijos.TabIndex = 10;
             this.BtnActivosFijos.Text = "ACTIVOS FIJOS";
             this.BtnActivosFijos.UseVisualStyleBackColor = false;
@@ -230,9 +267,11 @@
             // 
             // groupBox1
             // 
-            this.groupBox1.Location = new System.Drawing.Point(0, 68);
+            this.groupBox1.Location = new System.Drawing.Point(-21, 70);
+            this.groupBox1.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(258, 12);
+            this.groupBox1.Padding = new System.Windows.Forms.Padding(2);
+            this.groupBox1.Size = new System.Drawing.Size(165, 10);
             this.groupBox1.TabIndex = 9;
             this.groupBox1.TabStop = false;
             // 
@@ -242,10 +281,9 @@
             this.LblNombreEmpresa.BackColor = System.Drawing.Color.Transparent;
             this.LblNombreEmpresa.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblNombreEmpresa.ForeColor = System.Drawing.Color.Olive;
-            this.LblNombreEmpresa.Location = new System.Drawing.Point(96, 32);
-            this.LblNombreEmpresa.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LblNombreEmpresa.Location = new System.Drawing.Point(17, 53);
             this.LblNombreEmpresa.Name = "LblNombreEmpresa";
-            this.LblNombreEmpresa.Size = new System.Drawing.Size(155, 24);
+            this.LblNombreEmpresa.Size = new System.Drawing.Size(122, 18);
             this.LblNombreEmpresa.TabIndex = 7;
             this.LblNombreEmpresa.Text = "ESVALHOLDING";
             // 
@@ -255,10 +293,9 @@
             this.LblLogoEmpresa.BackColor = System.Drawing.Color.Transparent;
             this.LblLogoEmpresa.Font = new System.Drawing.Font("Broadway", 36F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblLogoEmpresa.ForeColor = System.Drawing.Color.Olive;
-            this.LblLogoEmpresa.Location = new System.Drawing.Point(-5, 4);
-            this.LblLogoEmpresa.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.LblLogoEmpresa.Location = new System.Drawing.Point(33, 3);
             this.LblLogoEmpresa.Name = "LblLogoEmpresa";
-            this.LblLogoEmpresa.Size = new System.Drawing.Size(116, 68);
+            this.LblLogoEmpresa.Size = new System.Drawing.Size(94, 55);
             this.LblLogoEmpresa.TabIndex = 8;
             this.LblLogoEmpresa.Text = "EV";
             // 
@@ -289,23 +326,21 @@
             this.PnlWraper.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("PnlWraper.BackgroundImage")));
             this.PnlWraper.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.PnlWraper.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.PnlWraper.Location = new System.Drawing.Point(259, 60);
-            this.PnlWraper.Margin = new System.Windows.Forms.Padding(4);
+            this.PnlWraper.Location = new System.Drawing.Point(144, 49);
             this.PnlWraper.Name = "PnlWraper";
-            this.PnlWraper.Size = new System.Drawing.Size(1334, 777);
+            this.PnlWraper.Size = new System.Drawing.Size(1056, 621);
             this.PnlWraper.TabIndex = 2;
             // 
             // FrmMainMenu
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(30)))), ((int)(((byte)(46)))));
-            this.ClientSize = new System.Drawing.Size(1593, 837);
+            this.ClientSize = new System.Drawing.Size(1200, 670);
             this.Controls.Add(this.PnlWraper);
             this.Controls.Add(this.PnlSidebarWraper);
             this.Controls.Add(this.PnlMenuTop);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "FrmMainMenu";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FrmMainMenu";
@@ -365,6 +400,8 @@
         private System.Windows.Forms.Button BtnEmpleados;
         private System.Windows.Forms.Button BtnPlanCuentas;
         private System.Windows.Forms.Button BtnProveedores;
+        private System.Windows.Forms.Button BtnAreas;
+        private System.Windows.Forms.Button BtnVacaciones;
         ////private Bunifu.Framework.UI.BunifuFlatButton BtnCargarArchivo;
         ////private Bunifu.Framework.UI.BunifuFlatButton BtnMovimientos;
         ////private Bunifu.Framework.UI.BunifuFlatButton BtnBancos;

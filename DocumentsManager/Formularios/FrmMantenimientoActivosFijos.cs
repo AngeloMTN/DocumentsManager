@@ -9,6 +9,7 @@ using System.IO;
 using Microsoft.VisualBasic.Devices;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Diagnostics.Eventing.Reader;
 
 namespace DocumentsManager.Formularios
 {
@@ -64,12 +65,18 @@ namespace DocumentsManager.Formularios
         private void FrmMantenimientoActivosFijos_Load(object sender, EventArgs e)
         {
             string valores = sql.Calcular();
-            string[] tot = valores.Split('|');
-            TxtTotalValorActivos.Text = Convert.ToDouble(tot[0]).ToString("#,###.00");
-            TxtTotalValorADepreciar.Text = Convert.ToDouble(tot[1]).ToString("#,###.00");
-            TxtTotalDepreDiaria.Text = Convert.ToDouble(tot[2]).ToString("#,###.00");
-            TxtTotalDepreAcumulada.Text = Convert.ToDouble(tot[3]).ToString("#,###.00");
-            TxtTotalValorActual.Text = Convert.ToDouble(tot[4]).ToString("#,###.00");
+
+            if (valores  == "")
+            { }
+                else 
+            {
+                string[] tot = valores.Split('|');
+                TxtTotalValorActivos.Text = Convert.ToDouble(tot[0]).ToString("#,###.00");
+                TxtTotalValorADepreciar.Text = Convert.ToDouble(tot[1]).ToString("#,###.00");
+                TxtTotalDepreDiaria.Text = Convert.ToDouble(tot[2]).ToString("#,###.00");
+                TxtTotalDepreAcumulada.Text = Convert.ToDouble(tot[3]).ToString("#,###.00");
+                TxtTotalValorActual.Text = Convert.ToDouble(tot[4]).ToString("#,###.00");
+            }
 
             //Corregido 2020-10-01
             DataGridViewButtonColumn botonVerFoto = new DataGridViewButtonColumn
@@ -161,9 +168,11 @@ namespace DocumentsManager.Formularios
                             break;
                     }
                     CmbEmpresas.SelectedValue = Convert.ToInt32(fila.Cells[29].Value);
+                    TxtCantidad.Text = Convert.ToString(fila.Cells[31].Value).Trim();
 
                     TxtCodBarra.Enabled = false;
                     TxtArchivo.Enabled = false;
+                    TxtCantidad.Enabled = false;
                     CmbArea.Enabled = false;
                     TxtNombre.Enabled = false;
                     TxtObservaciones.Enabled = false;
@@ -306,6 +315,7 @@ namespace DocumentsManager.Formularios
 
             TxtCodBarra.Enabled = false;
             TxtArchivo.Enabled = false;
+            TxtCantidad.Enabled = true;
             TxtNombre.Enabled = true;
             TxtReferencia.Enabled = true;
             TxtObservaciones.Enabled = true;
@@ -332,7 +342,7 @@ namespace DocumentsManager.Formularios
             TxtCodBarra.Text = "";
             string archivo = sql.SecuenciaArchivo();
             TxtArchivo.Text = archivo;
-
+            TxtCantidad.Text = "1";
             TxtNombre.Text = "";
             TxtReferencia.Text = "";
             TxtObservaciones.Text = "";
@@ -355,6 +365,7 @@ namespace DocumentsManager.Formularios
             CmbDepreciable.SelectedIndex = 0;
             CmbEstado.SelectedIndex = 0;
             CmbEmpresas.SelectedIndex = 0;
+            TxtCantidad.Text = "";
         }
 
         private void BtnModificar_Click(object sender, EventArgs e)
@@ -377,6 +388,7 @@ namespace DocumentsManager.Formularios
 
                 CmbArea.Enabled = true;
                 TxtArchivo.Enabled = true;
+                TxtCantidad.Enabled = true;
                 TxtNombre.Enabled = true;
                 TxtReferencia.Enabled = true;
                 TxtObservaciones.Enabled = true;
@@ -492,6 +504,7 @@ namespace DocumentsManager.Formularios
                     if (sql.Insertar(secNew.ToString(),
                                      cbarra,
                                      archivo,
+                                     TxtCantidad.Text,
                                      TxtNombre.Text,
                                      TxtReferencia.Text,
                                      TxtObservaciones.Text,
@@ -590,6 +603,7 @@ namespace DocumentsManager.Formularios
 
                 if (sql.Actualizar(TxtId.Text,
                                    TxtArchivo.Text,
+                                   TxtCantidad.Text,
                                    TxtNombre.Text,
                                    TxtReferencia.Text,
                                    TxtObservaciones.Text,
@@ -668,6 +682,7 @@ namespace DocumentsManager.Formularios
 
             TxtCodBarra.Enabled = false;
             TxtArchivo.Enabled = false;
+            TxtCantidad.Enabled = false;
             CmbArea.Enabled = false;
             TxtNombre.Enabled = false;
             TxtReferencia.Enabled = false;
@@ -703,6 +718,7 @@ namespace DocumentsManager.Formularios
 
             TxtCodBarra.Enabled = false;
             TxtArchivo.Enabled = false;
+            TxtCantidad.Enabled = false;
             CmbArea.Enabled = false;
             TxtNombre.Enabled = false;
             TxtReferencia.Enabled = false;
@@ -760,7 +776,8 @@ namespace DocumentsManager.Formularios
                     ActDepreciable = Convert.ToString(DgvActivosFijos.Rows[i].Cells[27].Value),
                     ActEstado = Convert.ToString(DgvActivosFijos.Rows[i].Cells[28].Value),
                     EmpId = Convert.ToInt32(DgvActivosFijos.Rows[i].Cells[29].Value),
-                    EmpNombre = Convert.ToString(DgvActivosFijos.Rows[i].Cells[30].Value)
+                    EmpNombre = Convert.ToString(DgvActivosFijos.Rows[i].Cells[30].Value),
+                    ActCantidad = Convert.ToInt32(DgvActivosFijos.Rows[i].Cells[31].Value)
                 };
                 rpt.Datos.Add(data);
             }

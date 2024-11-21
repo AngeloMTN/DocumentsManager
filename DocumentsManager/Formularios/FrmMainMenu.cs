@@ -117,12 +117,6 @@ namespace DocumentsManager.Formularios
         ////    OcultarSubMenu();
         ////}
 
-        ////private void BtnVacaciones_Click(object sender, EventArgs e)
-        ////{
-        ////    AbrirFormularioHijo(new FrmMantenimientoVacaciones());
-        ////    OcultarSubMenu();
-        ////}
-
         private void BtnTablas_Click(object sender, EventArgs e)
         {
             MostrarSubMenu(PnlTablasSubMenu);
@@ -137,12 +131,6 @@ namespace DocumentsManager.Formularios
         ////private void BtnCodigoCuentas_Click(object sender, EventArgs e)
         ////{
         ////    AbrirFormularioHijo(new FrmMantenimientoCodigoCuentas());
-        ////    OcultarSubMenu();
-        ////}
-
-        ////private void BtnAreas_Click(object sender, EventArgs e)
-        ////{
-        ////    AbrirFormularioHijo(new FrmMantenimientoAreas());
         ////    OcultarSubMenu();
         ////}
 
@@ -168,6 +156,20 @@ namespace DocumentsManager.Formularios
         {
             AbrirFormularioHijo(new FrmMantenimientoProveedores());
             OcultarSubMenu();
+        }
+
+        private void BtnAreas_Click_1(object sender, EventArgs e)
+        {
+            AbrirFormularioHijo(new FrmMantenimientoAreas());
+            OcultarSubMenu();
+
+        }
+
+        private void BtnVacaciones_Click(object sender, EventArgs e)
+        {
+            AbrirFormularioHijo(new FrmMantenimientoVacaciones());
+            OcultarSubMenu();
+
         }
 
         ////private void BtnUsuarios_Click(object sender, EventArgs e)

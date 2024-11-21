@@ -80,7 +80,8 @@ namespace DocumentsManager.Clases
             cadenaSql += "\"ActivosFijos\".\"actDepreciable\" AS Depreciable, ";
             cadenaSql += "\"ActivosFijos\".\"actEstado\" AS Estado, ";
             cadenaSql += "\"ActivosFijos\".\"empId\" AS PropId, ";
-            cadenaSql += "TRIM(\"Empresas\".\"empNombre\") AS Empresa ";
+            cadenaSql += "TRIM(\"Empresas\".\"empNombre\") AS Empresa, ";
+            cadenaSql += "\"ActivosFijos\".\"actCantidad\" AS Cantidad ";
             cadenaSql += "FROM \"ActivosFijos\" ";
             cadenaSql += "INNER JOIN \"Areas\" ON \"ActivosFijos\".\"areId\" = \"Areas\".\"areId\" ";
             cadenaSql += "INNER JOIN \"Empresas\" ON \"ActivosFijos\".\"empId\" = \"Empresas\".\"empId\" ";
@@ -318,6 +319,7 @@ namespace DocumentsManager.Clases
         public bool Insertar(string actId,
                              string actCodBarra,
                              string actArchivo,
+                             string actCantidad,
                              string actNombre,
                              string actReferencia,
                              string actObservaciones,
@@ -348,6 +350,7 @@ namespace DocumentsManager.Clases
             cadenaSql += "\"actId\", ";
             cadenaSql += "\"actCodBarra\", ";
             cadenaSql += "\"actArchivo\", ";
+            cadenaSql += "\"actCantidad\", ";
             cadenaSql += "\"actNombre\", ";
             cadenaSql += "\"actReferencia\", ";
             cadenaSql += "\"actObservaciones\", ";
@@ -376,6 +379,7 @@ namespace DocumentsManager.Clases
             cadenaSql += actId + "', '";
             cadenaSql += actCodBarra + "', '";
             cadenaSql += actArchivo + "', '";
+            cadenaSql += actCantidad + "', '";
             cadenaSql += actNombre + "', '";
             cadenaSql += actReferencia + "', '";
             cadenaSql += actObservaciones + "', '";
@@ -422,6 +426,7 @@ namespace DocumentsManager.Clases
 
         public bool Actualizar(string actId,
                                string actArchivo,
+                               string actCantidad,
                                string actNombre,
                                string actReferencia,
                                string actObservaciones,
@@ -448,6 +453,7 @@ namespace DocumentsManager.Clases
             cadenaSql = null;
             cadenaSql += "UPDATE \"ActivosFijos\" SET ";
             cadenaSql += "\"actArchivo\" = '" + actArchivo + "', ";
+            cadenaSql += "\"actCantidad\" = '" + actCantidad + "', ";
             cadenaSql += "\"actNombre\" = '" + actNombre + "', ";
             cadenaSql += "\"actReferencia\" = '" + actReferencia + "', ";
             cadenaSql += "\"actObservaciones\" = '" + actObservaciones + "', ";
@@ -539,32 +545,41 @@ namespace DocumentsManager.Clases
             cadenaSql += "WHERE \"actEstado\" = 'ACTIVO'; ";
             NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
             NpgsqlDataReader dr = cmd.ExecuteReader();
-            while (dr.Read())
-            {
-                totales += dr[0].ToString() + "|";
-            }
-            dr.Close();
 
-            cadenaSql = null;
-            cadenaSql += "SELECT ";
-            cadenaSql += "ROUND(SUM(\"actValorTotal\"), 2) AS v1, ";
-            cadenaSql += "ROUND(SUM(\"actDepreDiaria\"), 2) AS v2, ";
-            cadenaSql += "ROUND(SUM(\"actDepreAcumulada\"), 2) AS v3, ";
-            cadenaSql += "ROUND(SUM(\"actValorActual\"), 2) AS v4 ";
-            cadenaSql += "FROM \"ActivosFijos\" ";
-            cadenaSql += "WHERE \"actEstado\" = 'ACTIVO' AND \"actDepreciable\" = 'S' ";
-            NpgsqlCommand cmd1 = new NpgsqlCommand(cadenaSql, conexion);
-            NpgsqlDataReader dr1 = cmd1.ExecuteReader();
-            while (dr1.Read())
+            if (dr.HasRows)
             {
-                totales += dr1[0].ToString() + "|";
-                totales += dr1[1].ToString() + "|";
-                totales += dr1[2].ToString() + "|";
-                totales += dr1[3].ToString() + "|";
+                while (dr.Read())
+                {
+                    totales += dr[0].ToString() + "|";
+                }
+                dr.Close();
+
+                cadenaSql = null;
+                cadenaSql += "SELECT ";
+                cadenaSql += "ROUND(SUM(\"actValorTotal\"), 2) AS v1, ";
+                cadenaSql += "ROUND(SUM(\"actDepreDiaria\"), 2) AS v2, ";
+                cadenaSql += "ROUND(SUM(\"actDepreAcumulada\"), 2) AS v3, ";
+                cadenaSql += "ROUND(SUM(\"actValorActual\"), 2) AS v4 ";
+                cadenaSql += "FROM \"ActivosFijos\" ";
+                cadenaSql += "WHERE \"actEstado\" = 'ACTIVO' AND \"actDepreciable\" = 'S' ";
+                NpgsqlCommand cmd1 = new NpgsqlCommand(cadenaSql, conexion);
+                NpgsqlDataReader dr1 = cmd1.ExecuteReader();
+                while (dr1.Read())
+                {
+                    totales += dr1[0].ToString() + "|";
+                    totales += dr1[1].ToString() + "|";
+                    totales += dr1[2].ToString() + "|";
+                    totales += dr1[3].ToString() + "|";
+                }
+                dr1.Close();
             }
-            dr1.Close();
+            else
+            {
+                totales = "";
+            }
             conexion.Close();
             return totales;
+
         }
 
         public string BuscarArchivo(string arch)

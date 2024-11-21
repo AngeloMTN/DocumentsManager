@@ -171,6 +171,12 @@
     <Compile Include="Formularios\FrmMantenimientoActivosFijos.designer.cs">
       <DependentUpon>FrmMantenimientoActivosFijos.cs</DependentUpon>
     </Compile>
+    <Compile Include="Formularios\FrmMantenimientoAreas.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\FrmMantenimientoAreas.designer.cs">
+      <DependentUpon>FrmMantenimientoAreas.cs</DependentUpon>
+    </Compile>
     <Compile Include="Formularios\FrmMantenimientoCodigoCuentas.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -195,11 +201,23 @@
     <Compile Include="Formularios\FrmMantenimientoProveedores.designer.cs">
       <DependentUpon>FrmMantenimientoProveedores.cs</DependentUpon>
     </Compile>
+    <Compile Include="Formularios\FrmMantenimientoVacaciones.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\FrmMantenimientoVacaciones.designer.cs">
+      <DependentUpon>FrmMantenimientoVacaciones.cs</DependentUpon>
+    </Compile>
     <Compile Include="Formularios\FrmReporteActivosFijos.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Formularios\FrmReporteActivosFijos.Designer.cs">
       <DependentUpon>FrmReporteActivosFijos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\FrmReporteVacacionesSolicitud.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\FrmReporteVacacionesSolicitud.Designer.cs">
+      <DependentUpon>FrmReporteVacacionesSolicitud.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -211,6 +229,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Formularios\FrmMantenimientoActivosFijos.resx">
       <DependentUpon>FrmMantenimientoActivosFijos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\FrmMantenimientoAreas.resx">
+      <DependentUpon>FrmMantenimientoAreas.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Formularios\FrmMantenimientoCodigoCuentas.resx">
       <DependentUpon>FrmMantenimientoCodigoCuentas.cs</DependentUpon>
@@ -224,8 +245,14 @@
     <EmbeddedResource Include="Formularios\FrmMantenimientoProveedores.resx">
       <DependentUpon>FrmMantenimientoProveedores.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\FrmMantenimientoVacaciones.resx">
+      <DependentUpon>FrmMantenimientoVacaciones.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Formularios\FrmReporteActivosFijos.resx">
       <DependentUpon>FrmReporteActivosFijos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\FrmReporteVacacionesSolicitud.resx">
+      <DependentUpon>FrmReporteVacacionesSolicitud.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

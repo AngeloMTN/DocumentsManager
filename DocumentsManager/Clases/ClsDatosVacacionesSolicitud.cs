@@ -13,15 +13,12 @@ namespace DocumentsManager.Clases
         public string EplNombre { get; set; }
         public DateTime EplFechaEntrada { get; set; }
         public string EplAniosAntiguedad { get; set; }
-        public Int32 EplDiasPendiente { get; set; }
         public DateTime VacFechaSalida { get; set; }
         public DateTime VacFechaRetorno { get; set; }
+        public Int32 VacDiasPendiente { get; set; }
+        public Int32 VacDiasTomados { get; set; }
         public string VacObservaciones { get; set; }
         public DateTime VacFechaProceso { get; set; }
-        public string DtvPeriodo { get; set; }
-        public Int32 DtvDiasPorAnio { get; set; }
-        public Int32 DtvDiasPorTomar { get; set; }
-        public Int32 DtvDiasTomados { get; set; }
 
     }
 }

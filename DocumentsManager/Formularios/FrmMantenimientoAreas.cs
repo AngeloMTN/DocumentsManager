@@ -57,7 +57,8 @@ namespace DocumentsManager.Formularios
             BtnCancelar.Visible = false;
         }
 
-        private void BtnNuevo_Click(object sender, EventArgs e)
+
+        private void BtnNuevo_Click_1(object sender, EventArgs e)
         {
             opcion = "add";
 
@@ -71,9 +72,10 @@ namespace DocumentsManager.Formularios
 
             TxtCodigo.Text = "";
             TxtNombre.Text = "";
+
         }
 
-        private void BtnModificar_Click(object sender, EventArgs e)
+        private void BtnModificar_Click_1(object sender, EventArgs e)
         {
             opcion = "upd";
 
@@ -84,57 +86,44 @@ namespace DocumentsManager.Formularios
             BtnModificar.Visible = false;
 
             TxtNombre.Enabled = true;
+
         }
 
-        private void BtnEliminar_Click(object sender, EventArgs e)
+        private void BtnEliminar_Click_1(object sender, EventArgs e)
         {
-            DialogResult resp = MessageBox.Show("Confirma que desea Eliminar el Nivel...?", "", MessageBoxButtons.YesNo);
+            DialogResult resp = MessageBox.Show("Confirma que desea Eliminar el Area...?", "", MessageBoxButtons.YesNo);
             if (resp == DialogResult.Yes)
             {
-                if (TxtCodigo.Text.Trim() != "")
+                if (sql.Eliminar(TxtCodigo.Text))
                 {
-                    if (sql.Eliminar(TxtCodigo.Text))
-                    {
-                        DgvAreas.DataSource = sql.MostrarDatos();
+                    DgvAreas.DataSource = sql.MostrarDatos();
 
-                        TxtCodigo.Text = "";
-                        TxtNombre.Text = "";
+                    TxtCodigo.Text = "";
+                    TxtNombre.Text = "";
 
-                        MessageBox.Show("Datos Eliminados OK...", "Eliminación", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    }
-                    else
-                    {
-                        MessageBox.Show("Error al Eliminar datos...", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
+                    MessageBox.Show("Datos Eliminados OK...", "Eliminación", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 else
                 {
-                    MessageBox.Show("Primero seleccione cualquier fila dando click para proceder con la Modificacion...", "Modificar", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Error al Eliminar datos...", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
+
         }
 
-        private void BtnCancelar_Click(object sender, EventArgs e)
-        {
-            BtnNuevo.Visible = true;
-            BtnEliminar.Visible = true;
-            BtnGrabar.Visible = false;
-            BtnCancelar.Visible = false;
-            BtnModificar.Visible = true;
-
-            TxtNombre.Enabled = false;
-        }
-
-        private void BtnGrabar_Click(object sender, EventArgs e)
+        private void BtnGrabar_Click_1(object sender, EventArgs e)
         {
             if (opcion == "add")
             {
-                if (TxtCodigo.Text.Trim() != "")
-                {
-                    string secMax = sql.SecuenciaId();
-                    Int32 secNew = Convert.ToInt32(secMax) + 1;
+                string secMax = sql.SecuenciaId();
+                if (secMax == "")
+                    secMax = "0";
 
-                    if (sql.Insertar(secNew.ToString(), TxtNombre.Text))
+                Int32 secNew = Convert.ToInt32(secMax) + 1;
+                string newSec = String.Format("{0:000}", secNew);
+                if (TxtNombre.Text.Trim() != "")
+                {
+                    if (sql.Insertar(newSec.ToString(), TxtNombre.Text))
                     {
                         DgvAreas.DataSource = sql.MostrarDatos();
                         MessageBox.Show("Datos Insertados OK...", "Inserción", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -148,25 +137,19 @@ namespace DocumentsManager.Formularios
                 {
                     MessageBox.Show("Falta llenar datos, imposible Grabar...", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
+                //cmbNivel1.Enabled = false;
             }
 
             if (opcion == "upd")
             {
-                if (TxtCodigo.Text.Trim() != "")
+                if (sql.Actualizar(TxtCodigo.Text, TxtNombre.Text))
                 {
-                    if (sql.Actualizar(TxtCodigo.Text, TxtNombre.Text))
-                    {
-                        DgvAreas.DataSource = sql.MostrarDatos();
-                        MessageBox.Show("Datos Modificados OK...", "Modificación", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    }
-                    else
-                    {
-                        MessageBox.Show("Error al Modificar datos...", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
+                    DgvAreas.DataSource = sql.MostrarDatos();
+                    MessageBox.Show("Datos Modificados OK...", "Modificación", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 else
                 {
-                    MessageBox.Show("Primero seleccione cualquier fila dando click para proceder con la Modificacion...", "Modificar", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Error al Modificar datos...", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
 
@@ -176,10 +159,26 @@ namespace DocumentsManager.Formularios
             BtnCancelar.Visible = false;
             BtnModificar.Visible = true;
 
+            TxtCodigo.Text = "";
+            TxtNombre.Text = "";
+
             TxtNombre.Enabled = false;
+
+        }
+
+        private void BtnCancelar_Click_1(object sender, EventArgs e)
+        {
+            BtnNuevo.Visible = true;
+            BtnEliminar.Visible = true;
+            BtnGrabar.Visible = false;
+            BtnCancelar.Visible = false;
+            BtnModificar.Visible = true;
 
             TxtCodigo.Text = "";
             TxtNombre.Text = "";
+
+            TxtNombre.Enabled = false;
+
         }
     }
 }
