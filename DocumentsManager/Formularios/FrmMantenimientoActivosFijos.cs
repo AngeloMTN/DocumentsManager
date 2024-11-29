@@ -38,8 +38,8 @@ namespace DocumentsManager.Formularios
             CmbCtaContable.ValueMember = "pctId";
 
             CmbCedulaCustodio.DataSource = ClsQueryActivosFijos.CargarComboBoxEmpleados();
-            CmbCedulaCustodio.DisplayMember = "empNombre";
-            CmbCedulaCustodio.ValueMember = "empId";
+            CmbCedulaCustodio.DisplayMember = "eplNombre";
+            CmbCedulaCustodio.ValueMember = "eplId";
 
             CmbRucProveedor.DataSource = ClsQueryActivosFijos.CargarComboBoxProveedores();
             CmbRucProveedor.DisplayMember = "proNombre";

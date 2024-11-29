@@ -33,16 +33,9 @@ namespace DocumentsManager.Formularios
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.TpgResumido = new System.Windows.Forms.TabPage();
             this.BtnResumenReportes = new System.Windows.Forms.Button();
@@ -52,17 +45,15 @@ namespace DocumentsManager.Formularios
             this.LblFiltroNombre = new System.Windows.Forms.Label();
             this.DgvResumenVacaciones = new System.Windows.Forms.DataGridView();
             this.TpgDetallado = new System.Windows.Forms.TabPage();
+            this.LblDetalleDiasSaldo = new System.Windows.Forms.Label();
+            this.LblDetalleDiasTomados = new System.Windows.Forms.Label();
+            this.TxtDetalleDiasSaldo = new System.Windows.Forms.TextBox();
+            this.TxtDetalleDiasTomados = new System.Windows.Forms.TextBox();
             this.BtnDetalleCancelar = new System.Windows.Forms.Button();
             this.BtnDetalleGrabar = new System.Windows.Forms.Button();
             this.BtnDetalleModificar = new System.Windows.Forms.Button();
-            this.label1 = new System.Windows.Forms.Label();
-            this.TxtDetalleTotalDias = new System.Windows.Forms.TextBox();
-            this.DgvDetallePeriodos = new System.Windows.Forms.DataGridView();
-            this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.dataGridViewTextBoxColumn5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.LblDetalleDiasPendiente = new System.Windows.Forms.Label();
+            this.TxtDetalleDiasPendiente = new System.Windows.Forms.TextBox();
             this.LblDetalleObservaciones = new System.Windows.Forms.Label();
             this.TxtDetalleObservaciones = new System.Windows.Forms.TextBox();
             this.DtpDetalleFechaRetorno = new System.Windows.Forms.DateTimePicker();
@@ -77,10 +68,9 @@ namespace DocumentsManager.Formularios
             this.label2 = new System.Windows.Forms.Label();
             this.DgvDetalleVacaciones = new System.Windows.Forms.DataGridView();
             this.TpgRegistro = new System.Windows.Forms.TabPage();
-            this.groupBox5 = new System.Windows.Forms.GroupBox();
             this.BtnRegistroCancelar = new System.Windows.Forms.Button();
+            this.groupBox5 = new System.Windows.Forms.GroupBox();
             this.DtpRegistroFechaEntrada = new System.Windows.Forms.DateTimePicker();
-            this.BtnImprimirSolicitud = new System.Windows.Forms.Button();
             this.LblRegistroFechaEntrada = new System.Windows.Forms.Label();
             this.LblRegistroNombre = new System.Windows.Forms.Label();
             this.LblRegistroDiasPendiente = new System.Windows.Forms.Label();
@@ -90,6 +80,7 @@ namespace DocumentsManager.Formularios
             this.TxtRegistroId = new System.Windows.Forms.TextBox();
             this.LblRegistroId = new System.Windows.Forms.Label();
             this.CmbSolicitudNombre = new System.Windows.Forms.ComboBox();
+            this.BtnImprimirSolicitud = new System.Windows.Forms.Button();
             this.LblRegistroFechaSalida = new System.Windows.Forms.Label();
             this.DtpRegistroFechaSalida = new System.Windows.Forms.DateTimePicker();
             this.LblRegistroTotalDias = new System.Windows.Forms.Label();
@@ -100,8 +91,10 @@ namespace DocumentsManager.Formularios
             this.LblRegistroObservaciones = new System.Windows.Forms.Label();
             this.TpgDiasAdicionales = new System.Windows.Forms.TabPage();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
+            this.label3 = new System.Windows.Forms.Label();
             this.BtnDiasAdiCancelar = new System.Windows.Forms.Button();
-            this.BtnDiasAdiGrabar = new System.Windows.Forms.Button();
+            this.TxtDiasAdiPorTomar = new System.Windows.Forms.TextBox();
+            this.BtnDiasAdiImprimir = new System.Windows.Forms.Button();
             this.TxtDiasAdiObservaciones = new System.Windows.Forms.TextBox();
             this.LblDiasAdiObservaciones = new System.Windows.Forms.Label();
             this.LblDiasAdiNombre = new System.Windows.Forms.Label();
@@ -110,14 +103,11 @@ namespace DocumentsManager.Formularios
             this.TxtDiasAdiId = new System.Windows.Forms.TextBox();
             this.LblDiasAdiId = new System.Windows.Forms.Label();
             this.CmbDiasAdiNombre = new System.Windows.Forms.ComboBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.TxtRegistroDiasAdiPorTomar = new System.Windows.Forms.TextBox();
             this.tabControl1.SuspendLayout();
             this.TpgResumido.SuspendLayout();
             this.groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.DgvResumenVacaciones)).BeginInit();
             this.TpgDetallado.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.DgvDetallePeriodos)).BeginInit();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.DgvDetalleVacaciones)).BeginInit();
             this.TpgRegistro.SuspendLayout();
@@ -169,7 +159,6 @@ namespace DocumentsManager.Formularios
             this.BtnResumenReportes.TabIndex = 25;
             this.BtnResumenReportes.Text = "REPORTES";
             this.BtnResumenReportes.UseVisualStyleBackColor = false;
-            this.BtnResumenReportes.Click += new System.EventHandler(this.BtnResumenReportes_Click);
             // 
             // groupBox2
             // 
@@ -262,12 +251,15 @@ namespace DocumentsManager.Formularios
             // TpgDetallado
             // 
             this.TpgDetallado.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.TpgDetallado.Controls.Add(this.LblDetalleDiasSaldo);
+            this.TpgDetallado.Controls.Add(this.LblDetalleDiasTomados);
+            this.TpgDetallado.Controls.Add(this.TxtDetalleDiasSaldo);
+            this.TpgDetallado.Controls.Add(this.TxtDetalleDiasTomados);
             this.TpgDetallado.Controls.Add(this.BtnDetalleCancelar);
             this.TpgDetallado.Controls.Add(this.BtnDetalleGrabar);
             this.TpgDetallado.Controls.Add(this.BtnDetalleModificar);
-            this.TpgDetallado.Controls.Add(this.label1);
-            this.TpgDetallado.Controls.Add(this.TxtDetalleTotalDias);
-            this.TpgDetallado.Controls.Add(this.DgvDetallePeriodos);
+            this.TpgDetallado.Controls.Add(this.LblDetalleDiasPendiente);
+            this.TpgDetallado.Controls.Add(this.TxtDetalleDiasPendiente);
             this.TpgDetallado.Controls.Add(this.LblDetalleObservaciones);
             this.TpgDetallado.Controls.Add(this.TxtDetalleObservaciones);
             this.TpgDetallado.Controls.Add(this.DtpDetalleFechaRetorno);
@@ -285,19 +277,68 @@ namespace DocumentsManager.Formularios
             this.TpgDetallado.TabIndex = 3;
             this.TpgDetallado.Text = "Detallado";
             // 
+            // LblDetalleDiasSaldo
+            // 
+            this.LblDetalleDiasSaldo.AutoSize = true;
+            this.LblDetalleDiasSaldo.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.LblDetalleDiasSaldo.ForeColor = System.Drawing.Color.DarkGreen;
+            this.LblDetalleDiasSaldo.Location = new System.Drawing.Point(36, 503);
+            this.LblDetalleDiasSaldo.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblDetalleDiasSaldo.Name = "LblDetalleDiasSaldo";
+            this.LblDetalleDiasSaldo.Size = new System.Drawing.Size(73, 17);
+            this.LblDetalleDiasSaldo.TabIndex = 105;
+            this.LblDetalleDiasSaldo.Text = "Dias Saldo:";
+            // 
+            // LblDetalleDiasTomados
+            // 
+            this.LblDetalleDiasTomados.AutoSize = true;
+            this.LblDetalleDiasTomados.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.LblDetalleDiasTomados.ForeColor = System.Drawing.Color.DarkGreen;
+            this.LblDetalleDiasTomados.Location = new System.Drawing.Point(17, 477);
+            this.LblDetalleDiasTomados.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblDetalleDiasTomados.Name = "LblDetalleDiasTomados";
+            this.LblDetalleDiasTomados.Size = new System.Drawing.Size(92, 17);
+            this.LblDetalleDiasTomados.TabIndex = 104;
+            this.LblDetalleDiasTomados.Text = "Días Tomados:";
+            // 
+            // TxtDetalleDiasSaldo
+            // 
+            this.TxtDetalleDiasSaldo.Enabled = false;
+            this.TxtDetalleDiasSaldo.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.TxtDetalleDiasSaldo.Location = new System.Drawing.Point(113, 500);
+            this.TxtDetalleDiasSaldo.Margin = new System.Windows.Forms.Padding(2);
+            this.TxtDetalleDiasSaldo.MaxLength = 10;
+            this.TxtDetalleDiasSaldo.Name = "TxtDetalleDiasSaldo";
+            this.TxtDetalleDiasSaldo.Size = new System.Drawing.Size(69, 24);
+            this.TxtDetalleDiasSaldo.TabIndex = 103;
+            this.TxtDetalleDiasSaldo.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // TxtDetalleDiasTomados
+            // 
+            this.TxtDetalleDiasTomados.Enabled = false;
+            this.TxtDetalleDiasTomados.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.TxtDetalleDiasTomados.Location = new System.Drawing.Point(113, 473);
+            this.TxtDetalleDiasTomados.Margin = new System.Windows.Forms.Padding(2);
+            this.TxtDetalleDiasTomados.MaxLength = 10;
+            this.TxtDetalleDiasTomados.Name = "TxtDetalleDiasTomados";
+            this.TxtDetalleDiasTomados.Size = new System.Drawing.Size(69, 24);
+            this.TxtDetalleDiasTomados.TabIndex = 102;
+            this.TxtDetalleDiasTomados.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
             // BtnDetalleCancelar
             // 
             this.BtnDetalleCancelar.AutoSize = true;
             this.BtnDetalleCancelar.BackColor = System.Drawing.Color.SteelBlue;
             this.BtnDetalleCancelar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnDetalleCancelar.ForeColor = System.Drawing.Color.Firebrick;
-            this.BtnDetalleCancelar.Location = new System.Drawing.Point(893, 150);
+            this.BtnDetalleCancelar.Location = new System.Drawing.Point(885, 484);
             this.BtnDetalleCancelar.Margin = new System.Windows.Forms.Padding(2);
             this.BtnDetalleCancelar.Name = "BtnDetalleCancelar";
-            this.BtnDetalleCancelar.Size = new System.Drawing.Size(115, 49);
+            this.BtnDetalleCancelar.Size = new System.Drawing.Size(115, 40);
             this.BtnDetalleCancelar.TabIndex = 101;
             this.BtnDetalleCancelar.Text = "CANCELAR";
             this.BtnDetalleCancelar.UseVisualStyleBackColor = false;
+            this.BtnDetalleCancelar.Visible = false;
             this.BtnDetalleCancelar.Click += new System.EventHandler(this.BtnDetalleCancelar_Click);
             // 
             // BtnDetalleGrabar
@@ -306,10 +347,10 @@ namespace DocumentsManager.Formularios
             this.BtnDetalleGrabar.BackColor = System.Drawing.Color.SteelBlue;
             this.BtnDetalleGrabar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnDetalleGrabar.ForeColor = System.Drawing.Color.LawnGreen;
-            this.BtnDetalleGrabar.Location = new System.Drawing.Point(893, 25);
+            this.BtnDetalleGrabar.Location = new System.Drawing.Point(620, 484);
             this.BtnDetalleGrabar.Margin = new System.Windows.Forms.Padding(2);
             this.BtnDetalleGrabar.Name = "BtnDetalleGrabar";
-            this.BtnDetalleGrabar.Size = new System.Drawing.Size(115, 49);
+            this.BtnDetalleGrabar.Size = new System.Drawing.Size(115, 40);
             this.BtnDetalleGrabar.TabIndex = 100;
             this.BtnDetalleGrabar.Text = "GRABAR";
             this.BtnDetalleGrabar.UseVisualStyleBackColor = false;
@@ -321,152 +362,46 @@ namespace DocumentsManager.Formularios
             this.BtnDetalleModificar.BackColor = System.Drawing.Color.SteelBlue;
             this.BtnDetalleModificar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnDetalleModificar.ForeColor = System.Drawing.Color.Black;
-            this.BtnDetalleModificar.Location = new System.Drawing.Point(893, 85);
+            this.BtnDetalleModificar.Location = new System.Drawing.Point(753, 484);
             this.BtnDetalleModificar.Margin = new System.Windows.Forms.Padding(2);
             this.BtnDetalleModificar.Name = "BtnDetalleModificar";
-            this.BtnDetalleModificar.Size = new System.Drawing.Size(115, 49);
+            this.BtnDetalleModificar.Size = new System.Drawing.Size(115, 40);
             this.BtnDetalleModificar.TabIndex = 99;
             this.BtnDetalleModificar.Text = "MODIFICAR";
             this.BtnDetalleModificar.UseVisualStyleBackColor = false;
+            this.BtnDetalleModificar.Visible = false;
             this.BtnDetalleModificar.Click += new System.EventHandler(this.BtnDetalleModificar_Click);
             // 
-            // label1
+            // LblDetalleDiasPendiente
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.DarkGreen;
-            this.label1.Location = new System.Drawing.Point(33, 103);
-            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(68, 17);
-            this.label1.TabIndex = 98;
-            this.label1.Text = "Total Dias:";
+            this.LblDetalleDiasPendiente.AutoSize = true;
+            this.LblDetalleDiasPendiente.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.LblDetalleDiasPendiente.ForeColor = System.Drawing.Color.DarkGreen;
+            this.LblDetalleDiasPendiente.Location = new System.Drawing.Point(9, 450);
+            this.LblDetalleDiasPendiente.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblDetalleDiasPendiente.Name = "LblDetalleDiasPendiente";
+            this.LblDetalleDiasPendiente.Size = new System.Drawing.Size(100, 17);
+            this.LblDetalleDiasPendiente.TabIndex = 98;
+            this.LblDetalleDiasPendiente.Text = "Días Pendiente:";
             // 
-            // TxtDetalleTotalDias
+            // TxtDetalleDiasPendiente
             // 
-            this.TxtDetalleTotalDias.Enabled = false;
-            this.TxtDetalleTotalDias.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtDetalleTotalDias.Location = new System.Drawing.Point(104, 96);
-            this.TxtDetalleTotalDias.Margin = new System.Windows.Forms.Padding(2);
-            this.TxtDetalleTotalDias.MaxLength = 10;
-            this.TxtDetalleTotalDias.Name = "TxtDetalleTotalDias";
-            this.TxtDetalleTotalDias.Size = new System.Drawing.Size(49, 32);
-            this.TxtDetalleTotalDias.TabIndex = 97;
-            this.TxtDetalleTotalDias.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // DgvDetallePeriodos
-            // 
-            this.DgvDetallePeriodos.AllowUserToDeleteRows = false;
-            this.DgvDetallePeriodos.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.AllCells;
-            this.DgvDetallePeriodos.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
-            this.DgvDetallePeriodos.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(66)))), ((int)(((byte)(91)))));
-            this.DgvDetallePeriodos.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
-            this.DgvDetallePeriodos.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = System.Drawing.Color.Navy;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.DgvDetallePeriodos.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
-            this.DgvDetallePeriodos.ColumnHeadersHeight = 30;
-            this.DgvDetallePeriodos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            this.DgvDetallePeriodos.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.dataGridViewTextBoxColumn1,
-            this.dataGridViewTextBoxColumn2,
-            this.dataGridViewTextBoxColumn3,
-            this.dataGridViewTextBoxColumn4,
-            this.dataGridViewTextBoxColumn5});
-            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle8.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle8.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle8.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.DgvDetallePeriodos.DefaultCellStyle = dataGridViewCellStyle8;
-            this.DgvDetallePeriodos.EnableHeadersVisualStyles = false;
-            this.DgvDetallePeriodos.GridColor = System.Drawing.Color.SteelBlue;
-            this.DgvDetallePeriodos.Location = new System.Drawing.Point(230, 85);
-            this.DgvDetallePeriodos.Margin = new System.Windows.Forms.Padding(2);
-            this.DgvDetallePeriodos.Name = "DgvDetallePeriodos";
-            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(66)))), ((int)(((byte)(91)))));
-            dataGridViewCellStyle9.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle9.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.Color.SteelBlue;
-            dataGridViewCellStyle9.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.DgvDetallePeriodos.RowHeadersDefaultCellStyle = dataGridViewCellStyle9;
-            this.DgvDetallePeriodos.RowHeadersWidth = 51;
-            dataGridViewCellStyle10.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(66)))), ((int)(((byte)(91)))));
-            dataGridViewCellStyle10.Font = new System.Drawing.Font("Tahoma", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle10.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.Color.SteelBlue;
-            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.Color.White;
-            this.DgvDetallePeriodos.RowsDefaultCellStyle = dataGridViewCellStyle10;
-            this.DgvDetallePeriodos.RowTemplate.Height = 24;
-            this.DgvDetallePeriodos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.DgvDetallePeriodos.Size = new System.Drawing.Size(649, 114);
-            this.DgvDetallePeriodos.TabIndex = 96;
-            // 
-            // dataGridViewTextBoxColumn1
-            // 
-            this.dataGridViewTextBoxColumn1.FillWeight = 114.2287F;
-            this.dataGridViewTextBoxColumn1.HeaderText = "Periodo";
-            this.dataGridViewTextBoxColumn1.MinimumWidth = 6;
-            this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
-            this.dataGridViewTextBoxColumn1.ReadOnly = true;
-            this.dataGridViewTextBoxColumn1.Width = 81;
-            // 
-            // dataGridViewTextBoxColumn2
-            // 
-            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopCenter;
-            this.dataGridViewTextBoxColumn2.DefaultCellStyle = dataGridViewCellStyle5;
-            this.dataGridViewTextBoxColumn2.FillWeight = 91.10097F;
-            this.dataGridViewTextBoxColumn2.HeaderText = "DiasXAnio";
-            this.dataGridViewTextBoxColumn2.MinimumWidth = 6;
-            this.dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
-            this.dataGridViewTextBoxColumn2.ReadOnly = true;
-            this.dataGridViewTextBoxColumn2.Width = 97;
-            // 
-            // dataGridViewTextBoxColumn3
-            // 
-            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopCenter;
-            this.dataGridViewTextBoxColumn3.DefaultCellStyle = dataGridViewCellStyle6;
-            this.dataGridViewTextBoxColumn3.FillWeight = 106.9519F;
-            this.dataGridViewTextBoxColumn3.HeaderText = "DiasXTomar";
-            this.dataGridViewTextBoxColumn3.MinimumWidth = 6;
-            this.dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
-            this.dataGridViewTextBoxColumn3.ReadOnly = true;
-            this.dataGridViewTextBoxColumn3.Width = 110;
-            // 
-            // dataGridViewTextBoxColumn4
-            // 
-            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopCenter;
-            this.dataGridViewTextBoxColumn4.DefaultCellStyle = dataGridViewCellStyle7;
-            this.dataGridViewTextBoxColumn4.FillWeight = 87.71848F;
-            this.dataGridViewTextBoxColumn4.HeaderText = "Tomados";
-            this.dataGridViewTextBoxColumn4.MinimumWidth = 6;
-            this.dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
-            this.dataGridViewTextBoxColumn4.ReadOnly = true;
-            this.dataGridViewTextBoxColumn4.Width = 91;
-            // 
-            // dataGridViewTextBoxColumn5
-            // 
-            this.dataGridViewTextBoxColumn5.HeaderText = "Observaciones";
-            this.dataGridViewTextBoxColumn5.MinimumWidth = 6;
-            this.dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
-            this.dataGridViewTextBoxColumn5.ReadOnly = true;
-            this.dataGridViewTextBoxColumn5.Width = 127;
+            this.TxtDetalleDiasPendiente.Enabled = false;
+            this.TxtDetalleDiasPendiente.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.TxtDetalleDiasPendiente.Location = new System.Drawing.Point(113, 447);
+            this.TxtDetalleDiasPendiente.Margin = new System.Windows.Forms.Padding(2);
+            this.TxtDetalleDiasPendiente.MaxLength = 10;
+            this.TxtDetalleDiasPendiente.Name = "TxtDetalleDiasPendiente";
+            this.TxtDetalleDiasPendiente.Size = new System.Drawing.Size(69, 24);
+            this.TxtDetalleDiasPendiente.TabIndex = 97;
+            this.TxtDetalleDiasPendiente.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // LblDetalleObservaciones
             // 
             this.LblDetalleObservaciones.AutoSize = true;
             this.LblDetalleObservaciones.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblDetalleObservaciones.ForeColor = System.Drawing.Color.DarkGreen;
-            this.LblDetalleObservaciones.Location = new System.Drawing.Point(226, 4);
+            this.LblDetalleObservaciones.Location = new System.Drawing.Point(315, 393);
             this.LblDetalleObservaciones.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.LblDetalleObservaciones.Name = "LblDetalleObservaciones";
             this.LblDetalleObservaciones.Size = new System.Drawing.Size(101, 17);
@@ -477,12 +412,12 @@ namespace DocumentsManager.Formularios
             // 
             this.TxtDetalleObservaciones.Enabled = false;
             this.TxtDetalleObservaciones.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtDetalleObservaciones.Location = new System.Drawing.Point(230, 24);
+            this.TxtDetalleObservaciones.Location = new System.Drawing.Point(319, 412);
             this.TxtDetalleObservaciones.Margin = new System.Windows.Forms.Padding(2);
             this.TxtDetalleObservaciones.MaxLength = 0;
             this.TxtDetalleObservaciones.Multiline = true;
             this.TxtDetalleObservaciones.Name = "TxtDetalleObservaciones";
-            this.TxtDetalleObservaciones.Size = new System.Drawing.Size(649, 57);
+            this.TxtDetalleObservaciones.Size = new System.Drawing.Size(681, 57);
             this.TxtDetalleObservaciones.TabIndex = 82;
             // 
             // DtpDetalleFechaRetorno
@@ -491,7 +426,7 @@ namespace DocumentsManager.Formularios
             this.DtpDetalleFechaRetorno.Enabled = false;
             this.DtpDetalleFechaRetorno.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.DtpDetalleFechaRetorno.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.DtpDetalleFechaRetorno.Location = new System.Drawing.Point(104, 66);
+            this.DtpDetalleFechaRetorno.Location = new System.Drawing.Point(175, 410);
             this.DtpDetalleFechaRetorno.Margin = new System.Windows.Forms.Padding(2);
             this.DtpDetalleFechaRetorno.Name = "DtpDetalleFechaRetorno";
             this.DtpDetalleFechaRetorno.Size = new System.Drawing.Size(104, 23);
@@ -504,7 +439,7 @@ namespace DocumentsManager.Formularios
             this.LblDetalleFechaRetorno.AutoSize = true;
             this.LblDetalleFechaRetorno.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblDetalleFechaRetorno.ForeColor = System.Drawing.Color.DarkGreen;
-            this.LblDetalleFechaRetorno.Location = new System.Drawing.Point(2, 70);
+            this.LblDetalleFechaRetorno.Location = new System.Drawing.Point(172, 392);
             this.LblDetalleFechaRetorno.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.LblDetalleFechaRetorno.Name = "LblDetalleFechaRetorno";
             this.LblDetalleFechaRetorno.Size = new System.Drawing.Size(98, 17);
@@ -515,7 +450,7 @@ namespace DocumentsManager.Formularios
             // 
             this.TxtDetalleId.Enabled = false;
             this.TxtDetalleId.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtDetalleId.Location = new System.Drawing.Point(104, 6);
+            this.TxtDetalleId.Location = new System.Drawing.Point(14, 410);
             this.TxtDetalleId.Margin = new System.Windows.Forms.Padding(2);
             this.TxtDetalleId.MaxLength = 15;
             this.TxtDetalleId.Name = "TxtDetalleId";
@@ -528,7 +463,7 @@ namespace DocumentsManager.Formularios
             this.LblDetalleId.AutoSize = true;
             this.LblDetalleId.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblDetalleId.ForeColor = System.Drawing.Color.DarkGreen;
-            this.LblDetalleId.Location = new System.Drawing.Point(72, 11);
+            this.LblDetalleId.Location = new System.Drawing.Point(12, 388);
             this.LblDetalleId.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.LblDetalleId.Name = "LblDetalleId";
             this.LblDetalleId.Size = new System.Drawing.Size(22, 17);
@@ -541,7 +476,7 @@ namespace DocumentsManager.Formularios
             this.DtpDetalleFechaSalida.Enabled = false;
             this.DtpDetalleFechaSalida.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.DtpDetalleFechaSalida.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.DtpDetalleFechaSalida.Location = new System.Drawing.Point(104, 37);
+            this.DtpDetalleFechaSalida.Location = new System.Drawing.Point(61, 411);
             this.DtpDetalleFechaSalida.Margin = new System.Windows.Forms.Padding(2);
             this.DtpDetalleFechaSalida.Name = "DtpDetalleFechaSalida";
             this.DtpDetalleFechaSalida.Size = new System.Drawing.Size(104, 23);
@@ -554,7 +489,7 @@ namespace DocumentsManager.Formularios
             this.LblDetalleFechaSalida.AutoSize = true;
             this.LblDetalleFechaSalida.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblDetalleFechaSalida.ForeColor = System.Drawing.Color.DarkGreen;
-            this.LblDetalleFechaSalida.Location = new System.Drawing.Point(14, 40);
+            this.LblDetalleFechaSalida.Location = new System.Drawing.Point(58, 392);
             this.LblDetalleFechaSalida.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.LblDetalleFechaSalida.Name = "LblDetalleFechaSalida";
             this.LblDetalleFechaSalida.Size = new System.Drawing.Size(88, 17);
@@ -567,7 +502,7 @@ namespace DocumentsManager.Formularios
             this.groupBox1.Controls.Add(this.BtnDetalleFiltroBuscar);
             this.groupBox1.Controls.Add(this.label2);
             this.groupBox1.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox1.Location = new System.Drawing.Point(8, 200);
+            this.groupBox1.Location = new System.Drawing.Point(10, 8);
             this.groupBox1.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Padding = new System.Windows.Forms.Padding(2);
@@ -616,55 +551,57 @@ namespace DocumentsManager.Formularios
             this.DgvDetalleVacaciones.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(66)))), ((int)(((byte)(91)))));
             this.DgvDetalleVacaciones.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.DgvDetalleVacaciones.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle11.BackColor = System.Drawing.Color.Navy;
-            dataGridViewCellStyle11.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle11.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle11.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle11.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle11.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.DgvDetalleVacaciones.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle11;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = System.Drawing.Color.Navy;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.DgvDetalleVacaciones.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
             this.DgvDetalleVacaciones.ColumnHeadersHeight = 30;
             this.DgvDetalleVacaciones.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle12.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle12.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle12.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle12.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle12.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle12.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.DgvDetalleVacaciones.DefaultCellStyle = dataGridViewCellStyle12;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.DgvDetalleVacaciones.DefaultCellStyle = dataGridViewCellStyle5;
             this.DgvDetalleVacaciones.EnableHeadersVisualStyles = false;
             this.DgvDetalleVacaciones.GridColor = System.Drawing.Color.SteelBlue;
-            this.DgvDetalleVacaciones.Location = new System.Drawing.Point(8, 260);
+            this.DgvDetalleVacaciones.Location = new System.Drawing.Point(10, 68);
             this.DgvDetalleVacaciones.Margin = new System.Windows.Forms.Padding(2);
             this.DgvDetalleVacaciones.Name = "DgvDetalleVacaciones";
             this.DgvDetalleVacaciones.ReadOnly = true;
-            dataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle13.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(66)))), ((int)(((byte)(91)))));
-            dataGridViewCellStyle13.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle13.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle13.SelectionBackColor = System.Drawing.Color.SteelBlue;
-            dataGridViewCellStyle13.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle13.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.DgvDetalleVacaciones.RowHeadersDefaultCellStyle = dataGridViewCellStyle13;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(66)))), ((int)(((byte)(91)))));
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle6.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.SteelBlue;
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.DgvDetalleVacaciones.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
             this.DgvDetalleVacaciones.RowHeadersWidth = 51;
-            dataGridViewCellStyle14.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(66)))), ((int)(((byte)(91)))));
-            dataGridViewCellStyle14.Font = new System.Drawing.Font("Tahoma", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle14.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle14.SelectionBackColor = System.Drawing.Color.SteelBlue;
-            dataGridViewCellStyle14.SelectionForeColor = System.Drawing.Color.White;
-            this.DgvDetalleVacaciones.RowsDefaultCellStyle = dataGridViewCellStyle14;
+            dataGridViewCellStyle7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(66)))), ((int)(((byte)(91)))));
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Tahoma", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle7.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.SteelBlue;
+            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.Color.White;
+            this.DgvDetalleVacaciones.RowsDefaultCellStyle = dataGridViewCellStyle7;
             this.DgvDetalleVacaciones.RowTemplate.Height = 24;
             this.DgvDetalleVacaciones.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.DgvDetalleVacaciones.Size = new System.Drawing.Size(990, 263);
+            this.DgvDetalleVacaciones.Size = new System.Drawing.Size(990, 319);
             this.DgvDetalleVacaciones.TabIndex = 47;
             this.DgvDetalleVacaciones.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DgvDetalleVacaciones_CellClick);
             // 
             // TpgRegistro
             // 
             this.TpgRegistro.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.TpgRegistro.Controls.Add(this.BtnRegistroCancelar);
             this.TpgRegistro.Controls.Add(this.groupBox5);
+            this.TpgRegistro.Controls.Add(this.BtnImprimirSolicitud);
             this.TpgRegistro.Controls.Add(this.LblRegistroFechaSalida);
             this.TpgRegistro.Controls.Add(this.DtpRegistroFechaSalida);
             this.TpgRegistro.Controls.Add(this.LblRegistroTotalDias);
@@ -680,11 +617,23 @@ namespace DocumentsManager.Formularios
             this.TpgRegistro.TabIndex = 2;
             this.TpgRegistro.Text = "Solicitud de Vacaciones";
             // 
+            // BtnRegistroCancelar
+            // 
+            this.BtnRegistroCancelar.BackColor = System.Drawing.Color.Black;
+            this.BtnRegistroCancelar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnRegistroCancelar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
+            this.BtnRegistroCancelar.Location = new System.Drawing.Point(257, 355);
+            this.BtnRegistroCancelar.Margin = new System.Windows.Forms.Padding(2);
+            this.BtnRegistroCancelar.Name = "BtnRegistroCancelar";
+            this.BtnRegistroCancelar.Size = new System.Drawing.Size(117, 47);
+            this.BtnRegistroCancelar.TabIndex = 0;
+            this.BtnRegistroCancelar.Text = "CANCELAR";
+            this.BtnRegistroCancelar.UseVisualStyleBackColor = false;
+            this.BtnRegistroCancelar.Click += new System.EventHandler(this.BtnRegistroCancelar_Click);
+            // 
             // groupBox5
             // 
-            this.groupBox5.Controls.Add(this.BtnRegistroCancelar);
             this.groupBox5.Controls.Add(this.DtpRegistroFechaEntrada);
-            this.groupBox5.Controls.Add(this.BtnImprimirSolicitud);
             this.groupBox5.Controls.Add(this.LblRegistroFechaEntrada);
             this.groupBox5.Controls.Add(this.LblRegistroNombre);
             this.groupBox5.Controls.Add(this.LblRegistroDiasPendiente);
@@ -704,20 +653,6 @@ namespace DocumentsManager.Formularios
             this.groupBox5.TabStop = false;
             this.groupBox5.Text = "Solicitud de Vacaciones";
             // 
-            // BtnRegistroCancelar
-            // 
-            this.BtnRegistroCancelar.BackColor = System.Drawing.Color.Black;
-            this.BtnRegistroCancelar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BtnRegistroCancelar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
-            this.BtnRegistroCancelar.Location = new System.Drawing.Point(874, 15);
-            this.BtnRegistroCancelar.Margin = new System.Windows.Forms.Padding(2);
-            this.BtnRegistroCancelar.Name = "BtnRegistroCancelar";
-            this.BtnRegistroCancelar.Size = new System.Drawing.Size(117, 47);
-            this.BtnRegistroCancelar.TabIndex = 0;
-            this.BtnRegistroCancelar.Text = "CANCELAR";
-            this.BtnRegistroCancelar.UseVisualStyleBackColor = false;
-            this.BtnRegistroCancelar.Click += new System.EventHandler(this.BtnRegistroCancelar_Click);
-            // 
             // DtpRegistroFechaEntrada
             // 
             this.DtpRegistroFechaEntrada.CustomFormat = "yyyy/MM/dd";
@@ -730,21 +665,6 @@ namespace DocumentsManager.Formularios
             this.DtpRegistroFechaEntrada.Size = new System.Drawing.Size(104, 23);
             this.DtpRegistroFechaEntrada.TabIndex = 0;
             this.DtpRegistroFechaEntrada.Value = new System.DateTime(2021, 1, 25, 0, 0, 0, 0);
-            // 
-            // BtnImprimirSolicitud
-            // 
-            this.BtnImprimirSolicitud.BackColor = System.Drawing.Color.OliveDrab;
-            this.BtnImprimirSolicitud.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BtnImprimirSolicitud.ForeColor = System.Drawing.Color.Khaki;
-            this.BtnImprimirSolicitud.Location = new System.Drawing.Point(805, 67);
-            this.BtnImprimirSolicitud.Margin = new System.Windows.Forms.Padding(2);
-            this.BtnImprimirSolicitud.Name = "BtnImprimirSolicitud";
-            this.BtnImprimirSolicitud.Size = new System.Drawing.Size(186, 47);
-            this.BtnImprimirSolicitud.TabIndex = 6;
-            this.BtnImprimirSolicitud.Text = "IMPRIMIR SOLICITUD";
-            this.BtnImprimirSolicitud.UseVisualStyleBackColor = false;
-            this.BtnImprimirSolicitud.Visible = false;
-            this.BtnImprimirSolicitud.Click += new System.EventHandler(this.BtnImprimirSolicitud_Click);
             // 
             // LblRegistroFechaEntrada
             // 
@@ -775,7 +695,7 @@ namespace DocumentsManager.Formularios
             this.LblRegistroDiasPendiente.AutoSize = true;
             this.LblRegistroDiasPendiente.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblRegistroDiasPendiente.ForeColor = System.Drawing.Color.DarkGreen;
-            this.LblRegistroDiasPendiente.Location = new System.Drawing.Point(525, 89);
+            this.LblRegistroDiasPendiente.Location = new System.Drawing.Point(510, 89);
             this.LblRegistroDiasPendiente.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.LblRegistroDiasPendiente.Name = "LblRegistroDiasPendiente";
             this.LblRegistroDiasPendiente.Size = new System.Drawing.Size(91, 17);
@@ -787,7 +707,7 @@ namespace DocumentsManager.Formularios
             this.LblRegistroAntiguedad.AutoSize = true;
             this.LblRegistroAntiguedad.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LblRegistroAntiguedad.ForeColor = System.Drawing.Color.DarkGreen;
-            this.LblRegistroAntiguedad.Location = new System.Drawing.Point(247, 89);
+            this.LblRegistroAntiguedad.Location = new System.Drawing.Point(237, 89);
             this.LblRegistroAntiguedad.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.LblRegistroAntiguedad.Name = "LblRegistroAntiguedad";
             this.LblRegistroAntiguedad.Size = new System.Drawing.Size(82, 17);
@@ -799,11 +719,11 @@ namespace DocumentsManager.Formularios
             this.TxtRegistroDiasPorTomar.Enabled = false;
             this.TxtRegistroDiasPorTomar.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.TxtRegistroDiasPorTomar.ForeColor = System.Drawing.SystemColors.WindowText;
-            this.TxtRegistroDiasPorTomar.Location = new System.Drawing.Point(620, 84);
+            this.TxtRegistroDiasPorTomar.Location = new System.Drawing.Point(605, 84);
             this.TxtRegistroDiasPorTomar.Margin = new System.Windows.Forms.Padding(2);
             this.TxtRegistroDiasPorTomar.MaxLength = 15;
             this.TxtRegistroDiasPorTomar.Name = "TxtRegistroDiasPorTomar";
-            this.TxtRegistroDiasPorTomar.Size = new System.Drawing.Size(49, 28);
+            this.TxtRegistroDiasPorTomar.Size = new System.Drawing.Size(80, 28);
             this.TxtRegistroDiasPorTomar.TabIndex = 0;
             this.TxtRegistroDiasPorTomar.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -811,7 +731,7 @@ namespace DocumentsManager.Formularios
             // 
             this.TxtRegistroAniosAntiguedad.Enabled = false;
             this.TxtRegistroAniosAntiguedad.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtRegistroAniosAntiguedad.Location = new System.Drawing.Point(334, 84);
+            this.TxtRegistroAniosAntiguedad.Location = new System.Drawing.Point(324, 84);
             this.TxtRegistroAniosAntiguedad.Margin = new System.Windows.Forms.Padding(2);
             this.TxtRegistroAniosAntiguedad.MaxLength = 15;
             this.TxtRegistroAniosAntiguedad.Name = "TxtRegistroAniosAntiguedad";
@@ -849,9 +769,24 @@ namespace DocumentsManager.Formularios
             this.CmbSolicitudNombre.Location = new System.Drawing.Point(116, 54);
             this.CmbSolicitudNombre.Margin = new System.Windows.Forms.Padding(2);
             this.CmbSolicitudNombre.Name = "CmbSolicitudNombre";
-            this.CmbSolicitudNombre.Size = new System.Drawing.Size(553, 25);
+            this.CmbSolicitudNombre.Size = new System.Drawing.Size(569, 25);
             this.CmbSolicitudNombre.TabIndex = 1;
             this.CmbSolicitudNombre.SelectedIndexChanged += new System.EventHandler(this.CmbSolicitudNombre_SelectedIndexChanged);
+            // 
+            // BtnImprimirSolicitud
+            // 
+            this.BtnImprimirSolicitud.BackColor = System.Drawing.Color.OliveDrab;
+            this.BtnImprimirSolicitud.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnImprimirSolicitud.ForeColor = System.Drawing.Color.Khaki;
+            this.BtnImprimirSolicitud.Location = new System.Drawing.Point(123, 355);
+            this.BtnImprimirSolicitud.Margin = new System.Windows.Forms.Padding(2);
+            this.BtnImprimirSolicitud.Name = "BtnImprimirSolicitud";
+            this.BtnImprimirSolicitud.Size = new System.Drawing.Size(117, 47);
+            this.BtnImprimirSolicitud.TabIndex = 6;
+            this.BtnImprimirSolicitud.Text = "IMPRIMIR";
+            this.BtnImprimirSolicitud.UseVisualStyleBackColor = false;
+            this.BtnImprimirSolicitud.Visible = false;
+            this.BtnImprimirSolicitud.Click += new System.EventHandler(this.BtnImprimirSolicitud_Click);
             // 
             // LblRegistroFechaSalida
             // 
@@ -900,10 +835,9 @@ namespace DocumentsManager.Formularios
             this.TxtRegistroDiasTomados.Margin = new System.Windows.Forms.Padding(2);
             this.TxtRegistroDiasTomados.MaxLength = 10;
             this.TxtRegistroDiasTomados.Name = "TxtRegistroDiasTomados";
-            this.TxtRegistroDiasTomados.Size = new System.Drawing.Size(49, 32);
+            this.TxtRegistroDiasTomados.Size = new System.Drawing.Size(104, 32);
             this.TxtRegistroDiasTomados.TabIndex = 0;
             this.TxtRegistroDiasTomados.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.TxtRegistroDiasTomados.TextChanged += new System.EventHandler(this.TxtRegistroDiasTomados_TextChanged);
             // 
             // LblRegistroFechaRetorno
             // 
@@ -941,6 +875,7 @@ namespace DocumentsManager.Formularios
             this.TxtRegistroObservaciones.Name = "TxtRegistroObservaciones";
             this.TxtRegistroObservaciones.Size = new System.Drawing.Size(668, 63);
             this.TxtRegistroObservaciones.TabIndex = 5;
+            this.TxtRegistroObservaciones.TextChanged += new System.EventHandler(this.TxtRegistroObservaciones_TextChanged);
             // 
             // LblRegistroObservaciones
             // 
@@ -968,9 +903,9 @@ namespace DocumentsManager.Formularios
             // groupBox3
             // 
             this.groupBox3.Controls.Add(this.label3);
-            this.groupBox3.Controls.Add(this.TxtRegistroDiasAdiPorTomar);
             this.groupBox3.Controls.Add(this.BtnDiasAdiCancelar);
-            this.groupBox3.Controls.Add(this.BtnDiasAdiGrabar);
+            this.groupBox3.Controls.Add(this.TxtDiasAdiPorTomar);
+            this.groupBox3.Controls.Add(this.BtnDiasAdiImprimir);
             this.groupBox3.Controls.Add(this.TxtDiasAdiObservaciones);
             this.groupBox3.Controls.Add(this.LblDiasAdiObservaciones);
             this.groupBox3.Controls.Add(this.LblDiasAdiNombre);
@@ -984,39 +919,64 @@ namespace DocumentsManager.Formularios
             this.groupBox3.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Padding = new System.Windows.Forms.Padding(2);
-            this.groupBox3.Size = new System.Drawing.Size(1003, 302);
+            this.groupBox3.Size = new System.Drawing.Size(1003, 518);
             this.groupBox3.TabIndex = 67;
             this.groupBox3.TabStop = false;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.ForeColor = System.Drawing.Color.DarkGreen;
+            this.label3.Location = new System.Drawing.Point(245, 34);
+            this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(91, 17);
+            this.label3.TabIndex = 82;
+            this.label3.Text = "DiasPorTomar:";
             // 
             // BtnDiasAdiCancelar
             // 
             this.BtnDiasAdiCancelar.AutoSize = true;
-            this.BtnDiasAdiCancelar.BackColor = System.Drawing.Color.SteelBlue;
+            this.BtnDiasAdiCancelar.BackColor = System.Drawing.Color.Black;
             this.BtnDiasAdiCancelar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BtnDiasAdiCancelar.ForeColor = System.Drawing.Color.Firebrick;
-            this.BtnDiasAdiCancelar.Location = new System.Drawing.Point(633, 230);
+            this.BtnDiasAdiCancelar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
+            this.BtnDiasAdiCancelar.Location = new System.Drawing.Point(301, 237);
             this.BtnDiasAdiCancelar.Margin = new System.Windows.Forms.Padding(2);
             this.BtnDiasAdiCancelar.Name = "BtnDiasAdiCancelar";
             this.BtnDiasAdiCancelar.Size = new System.Drawing.Size(110, 49);
-            this.BtnDiasAdiCancelar.TabIndex = 80;
+            this.BtnDiasAdiCancelar.TabIndex = 4;
             this.BtnDiasAdiCancelar.Text = "CANCELAR";
             this.BtnDiasAdiCancelar.UseVisualStyleBackColor = false;
             this.BtnDiasAdiCancelar.Click += new System.EventHandler(this.BtnDiasAdiCancelar_Click);
             // 
-            // BtnDiasAdiGrabar
+            // TxtDiasAdiPorTomar
             // 
-            this.BtnDiasAdiGrabar.AutoSize = true;
-            this.BtnDiasAdiGrabar.BackColor = System.Drawing.Color.SteelBlue;
-            this.BtnDiasAdiGrabar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BtnDiasAdiGrabar.ForeColor = System.Drawing.Color.LawnGreen;
-            this.BtnDiasAdiGrabar.Location = new System.Drawing.Point(517, 230);
-            this.BtnDiasAdiGrabar.Margin = new System.Windows.Forms.Padding(2);
-            this.BtnDiasAdiGrabar.Name = "BtnDiasAdiGrabar";
-            this.BtnDiasAdiGrabar.Size = new System.Drawing.Size(105, 49);
-            this.BtnDiasAdiGrabar.TabIndex = 79;
-            this.BtnDiasAdiGrabar.Text = "GRABAR";
-            this.BtnDiasAdiGrabar.UseVisualStyleBackColor = false;
-            this.BtnDiasAdiGrabar.Click += new System.EventHandler(this.BtnDiasAdiGrabar_Click);
+            this.TxtDiasAdiPorTomar.Enabled = false;
+            this.TxtDiasAdiPorTomar.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.TxtDiasAdiPorTomar.ForeColor = System.Drawing.SystemColors.WindowText;
+            this.TxtDiasAdiPorTomar.Location = new System.Drawing.Point(340, 29);
+            this.TxtDiasAdiPorTomar.Margin = new System.Windows.Forms.Padding(2);
+            this.TxtDiasAdiPorTomar.MaxLength = 15;
+            this.TxtDiasAdiPorTomar.Name = "TxtDiasAdiPorTomar";
+            this.TxtDiasAdiPorTomar.Size = new System.Drawing.Size(92, 28);
+            this.TxtDiasAdiPorTomar.TabIndex = 0;
+            this.TxtDiasAdiPorTomar.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // BtnDiasAdiImprimir
+            // 
+            this.BtnDiasAdiImprimir.AutoSize = true;
+            this.BtnDiasAdiImprimir.BackColor = System.Drawing.Color.OliveDrab;
+            this.BtnDiasAdiImprimir.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnDiasAdiImprimir.ForeColor = System.Drawing.Color.Khaki;
+            this.BtnDiasAdiImprimir.Location = new System.Drawing.Point(166, 237);
+            this.BtnDiasAdiImprimir.Margin = new System.Windows.Forms.Padding(2);
+            this.BtnDiasAdiImprimir.Name = "BtnDiasAdiImprimir";
+            this.BtnDiasAdiImprimir.Size = new System.Drawing.Size(110, 49);
+            this.BtnDiasAdiImprimir.TabIndex = 5;
+            this.BtnDiasAdiImprimir.Text = "IMPRIMIR";
+            this.BtnDiasAdiImprimir.UseVisualStyleBackColor = false;
+            this.BtnDiasAdiImprimir.Click += new System.EventHandler(this.BtnDiasAdiImprimir_Click);
             // 
             // TxtDiasAdiObservaciones
             // 
@@ -1028,7 +988,8 @@ namespace DocumentsManager.Formularios
             this.TxtDiasAdiObservaciones.Multiline = true;
             this.TxtDiasAdiObservaciones.Name = "TxtDiasAdiObservaciones";
             this.TxtDiasAdiObservaciones.Size = new System.Drawing.Size(803, 56);
-            this.TxtDiasAdiObservaciones.TabIndex = 66;
+            this.TxtDiasAdiObservaciones.TabIndex = 2;
+            this.TxtDiasAdiObservaciones.Validated += new System.EventHandler(this.TxtDiasAdiObservaciones_Validated);
             // 
             // LblDiasAdiObservaciones
             // 
@@ -1075,9 +1036,11 @@ namespace DocumentsManager.Formularios
             this.TxtDiasAdicionales.Margin = new System.Windows.Forms.Padding(2);
             this.TxtDiasAdicionales.MaxLength = 15;
             this.TxtDiasAdicionales.Name = "TxtDiasAdicionales";
-            this.TxtDiasAdicionales.Size = new System.Drawing.Size(71, 31);
-            this.TxtDiasAdicionales.TabIndex = 0;
+            this.TxtDiasAdicionales.Size = new System.Drawing.Size(95, 31);
+            this.TxtDiasAdicionales.TabIndex = 3;
             this.TxtDiasAdicionales.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.TxtDiasAdicionales.TextChanged += new System.EventHandler(this.TxtDiasAdicionales_TextChanged);
+            this.TxtDiasAdicionales.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TxtDiasAdicionales_KeyPress);
             // 
             // TxtDiasAdiId
             // 
@@ -1113,31 +1076,6 @@ namespace DocumentsManager.Formularios
             this.CmbDiasAdiNombre.TabIndex = 1;
             this.CmbDiasAdiNombre.SelectedIndexChanged += new System.EventHandler(this.CmbDiasAdiNombre_SelectedIndexChanged);
             // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.ForeColor = System.Drawing.Color.DarkGreen;
-            this.label3.Location = new System.Drawing.Point(245, 34);
-            this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(91, 17);
-            this.label3.TabIndex = 82;
-            this.label3.Text = "DiasPorTomar:";
-            // 
-            // TxtRegistroDiasAdiPorTomar
-            // 
-            this.TxtRegistroDiasAdiPorTomar.Enabled = false;
-            this.TxtRegistroDiasAdiPorTomar.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtRegistroDiasAdiPorTomar.ForeColor = System.Drawing.SystemColors.WindowText;
-            this.TxtRegistroDiasAdiPorTomar.Location = new System.Drawing.Point(340, 29);
-            this.TxtRegistroDiasAdiPorTomar.Margin = new System.Windows.Forms.Padding(2);
-            this.TxtRegistroDiasAdiPorTomar.MaxLength = 15;
-            this.TxtRegistroDiasAdiPorTomar.Name = "TxtRegistroDiasAdiPorTomar";
-            this.TxtRegistroDiasAdiPorTomar.Size = new System.Drawing.Size(49, 28);
-            this.TxtRegistroDiasAdiPorTomar.TabIndex = 81;
-            this.TxtRegistroDiasAdiPorTomar.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
             // FrmMantenimientoVacaciones
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1157,7 +1095,6 @@ namespace DocumentsManager.Formularios
             ((System.ComponentModel.ISupportInitialize)(this.DgvResumenVacaciones)).EndInit();
             this.TpgDetallado.ResumeLayout(false);
             this.TpgDetallado.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.DgvDetallePeriodos)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.DgvDetalleVacaciones)).EndInit();
@@ -1217,12 +1154,6 @@ namespace DocumentsManager.Formularios
         private System.Windows.Forms.TextBox TxtRegistroId;
         private System.Windows.Forms.Label LblRegistroId;
         private System.Windows.Forms.Button BtnRegistroCancelar;
-        private System.Windows.Forms.DataGridView DgvDetallePeriodos;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn4;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn5;
         private System.Windows.Forms.TabPage TpgDiasAdicionales;
         private System.Windows.Forms.GroupBox groupBox3;
         private System.Windows.Forms.TextBox TxtDiasAdiObservaciones;
@@ -1233,16 +1164,20 @@ namespace DocumentsManager.Formularios
         private System.Windows.Forms.TextBox TxtDiasAdiId;
         private System.Windows.Forms.Label LblDiasAdiId;
         private System.Windows.Forms.ComboBox CmbDiasAdiNombre;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.TextBox TxtDetalleTotalDias;
+        private System.Windows.Forms.Label LblDetalleDiasPendiente;
+        private System.Windows.Forms.TextBox TxtDetalleDiasPendiente;
         private System.Windows.Forms.Button BtnDetalleCancelar;
         private System.Windows.Forms.Button BtnDetalleGrabar;
         private System.Windows.Forms.Button BtnDetalleModificar;
         private System.Windows.Forms.Button BtnDiasAdiCancelar;
-        private System.Windows.Forms.Button BtnDiasAdiGrabar;
+        private System.Windows.Forms.Button BtnDiasAdiImprimir;
         private System.Windows.Forms.Button BtnResumenReportes;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.TextBox TxtRegistroDiasAdiPorTomar;
+        private System.Windows.Forms.TextBox TxtDiasAdiPorTomar;
+        private System.Windows.Forms.TextBox TxtDetalleDiasTomados;
+        private System.Windows.Forms.TextBox TxtDetalleDiasSaldo;
+        private System.Windows.Forms.Label LblDetalleDiasSaldo;
+        private System.Windows.Forms.Label LblDetalleDiasTomados;
         //private Bunifu.Framework.UI.BunifuThinButton2 BtnResumenReportes;
     }
 }

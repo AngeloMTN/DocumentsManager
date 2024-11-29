@@ -1,5 +1,8 @@
 ﻿using Npgsql;
+using System.Collections.Generic;
+using System;
 using System.Data;
+using static DocumentsManager.Clases.ClsQueryActivosFijos;
 
 
 namespace DocumentsManager.Clases
@@ -9,11 +12,44 @@ namespace DocumentsManager.Clases
         readonly NpgsqlConnection conexion = ClsObtenerConexion.Conexion();
         private DataSet ds;
 
+        public class Empresas
+        {
+            public int EmpId { get; set; }
+            public string EmpNombre { get; set; }
+        }
+
+
+        public static List<Empresas> CargarComboBoxEmpresas()
+        {
+            List<Empresas> lista = new List<Empresas>();
+            NpgsqlConnection conexion = ClsObtenerConexion.Conexion();
+            conexion.Open();
+            string cadenaSql = null;
+            cadenaSql += "SELECT \"empId\", \"empRuc\"||' - '||\"empNombre\" AS NombreDeLaEmpresa ";
+            cadenaSql += "FROM \"Empresas\" ";
+            cadenaSql += "ORDER BY SUBSTR(\"empNombre\", POSITION(' - ' IN \"empNombre\"))";
+            NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
+            NpgsqlDataReader dr = cmd.ExecuteReader();
+            while (dr.Read())
+            {
+                Empresas pEmpresas = new Empresas
+                {
+                    EmpId = Convert.ToInt32(dr[0]),
+                    EmpNombre = Convert.ToString(dr[1])
+                };
+                lista.Add(pEmpresas);
+            }
+            dr.Close();
+            conexion.Close();
+            //cb.SelectedIndex = 0;
+            return lista;
+        }
+
         public DataTable MostrarDatos()
         {
             conexion.Open();
             string cadenaSql = null;
-            cadenaSql += "SELECT \"empId\" AS Id, \"empNombre\" AS NombreDeLaEmpresa ";
+            cadenaSql += "SELECT \"empId\" AS Id, \"empRuc\" AS Ruc, \"empNombre\" AS NombreDeLaEmpresa ";
             cadenaSql += "FROM \"Empresas\" ";
             cadenaSql += "ORDER BY \"empNombre\" ";
             NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
@@ -58,10 +94,10 @@ namespace DocumentsManager.Clases
             return secId;
         }
 
-        public bool Insertar(string empId, string empNombre)
+        public bool Insertar(string empId, string empRuc, string empNombre)
         {
             conexion.Open();
-            NpgsqlCommand cmd = new NpgsqlCommand(string.Format("INSERT INTO \"Empresas\" VALUES('{0}', '{1}')", new string[] { empId, empNombre }), conexion);
+            NpgsqlCommand cmd = new NpgsqlCommand(string.Format("INSERT INTO \"Empresas\" VALUES('{0}', '{1}', '{2}')", new string[] { empId, empRuc, empNombre }), conexion);
             int filasAfectadas = cmd.ExecuteNonQuery();
             conexion.Close();
             if (filasAfectadas > 0)
@@ -83,10 +119,15 @@ namespace DocumentsManager.Clases
                 return false;
         }
 
-        public bool Actualizar(string empId, string empNombre)
+        public bool Actualizar(string empId, string empRuc, string empNombre)
         {
+            string cadenaSql = null;
+
             conexion.Open();
-            string cadenaSql = "UPDATE \"Empresas\" SET \"empNombre\" = '" + empNombre + "' WHERE \"empId\" = " + empId;
+            cadenaSql += "UPDATE \"Empresas\" SET ";
+            cadenaSql += "\"empRuc\" = '" + empRuc + "', ";
+            cadenaSql += "\"empNombre\" = '" + empNombre + "' ";
+            cadenaSql += " WHERE \"empId\" = " + empId;
             NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
             int filasAfectadas = cmd.ExecuteNonQuery();
             conexion.Close();

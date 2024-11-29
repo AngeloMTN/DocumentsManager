@@ -9,7 +9,7 @@
           <Paragraph>
             <TextRuns>
               <TextRun>
-                <Value>Hasta:</Value>
+                <Value>=IIf(First(Fields!VacFechaSalida.Value, "DsVacacionesSolicitud")=CDate("1900-01-01"), "","Hasta:")</Value>
                 <Style>
                   <FontSize>8pt</FontSize>
                 </Style>
@@ -21,15 +21,14 @@
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>Textbox41</rd:DefaultName>
-        <Top>5.93668cm</Top>
-        <Left>0.50181cm</Left>
+        <Top>5.42013cm</Top>
+        <Left>3.73642cm</Left>
         <Height>0.5cm</Height>
         <Width>1.21497cm</Width>
         <Style>
           <Border>
             <Style>None</Style>
           </Border>
-          <BackgroundColor>LightGrey</BackgroundColor>
           <PaddingLeft>2pt</PaddingLeft>
           <PaddingRight>2pt</PaddingRight>
           <PaddingTop>2pt</PaddingTop>
@@ -43,7 +42,7 @@
           <Paragraph>
             <TextRuns>
               <TextRun>
-                <Value>Período Solicitado:</Value>
+                <Value>=IIf(First(Fields!VacFechaSalida.Value, "DsVacacionesSolicitud")=CDate("1900-01-01"), "","Período Solicitado:")</Value>
                 <Style>
                   <FontSize>8pt</FontSize>
                 </Style>
@@ -55,16 +54,15 @@
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>Textbox41</rd:DefaultName>
-        <Top>4.51724cm</Top>
-        <Left>0.50699cm</Left>
+        <Top>5.14483cm</Top>
+        <Left>0.44879cm</Left>
         <Height>0.5cm</Height>
-        <Width>3.80862cm</Width>
+        <Width>2.98841cm</Width>
         <ZIndex>1</ZIndex>
         <Style>
           <Border>
             <Style>None</Style>
           </Border>
-          <BackgroundColor>LightGrey</BackgroundColor>
           <PaddingLeft>2pt</PaddingLeft>
           <PaddingRight>2pt</PaddingRight>
           <PaddingTop>2pt</PaddingTop>
@@ -78,14 +76,14 @@
           <Paragraph>
             <TextRuns>
               <TextRun>
-                <Value>Total Días Tomados:</Value>
+                <Value>=IIf(First(Fields!VacFechaSalida.Value, "DsVacacionesSolicitud")=CDate("1900-01-01"), "Días Adicionales:","Total Días Tomados:")</Value>
                 <Style>
                   <FontSize>8pt</FontSize>
                 </Style>
               </TextRun>
             </TextRuns>
             <Style>
-              <TextAlign>Right</TextAlign>
+              <TextAlign>Center</TextAlign>
             </Style>
           </Paragraph>
         </Paragraphs>
@@ -113,7 +111,7 @@
           <Paragraph>
             <TextRuns>
               <TextRun>
-                <Value>=First(Fields!VacFechaSalida.Value, "DsVacacionesSolicitud")</Value>
+                <Value>=IIf(First(Fields!VacFechaSalida.Value, "DsVacacionesSolicitud")=CDate("1900-01-01"), "",First(Fields!VacFechaSalida.Value, "DsVacacionesSolicitud"))</Value>
                 <Style>
                   <Format>yyyy/MM/dd</Format>
                 </Style>
@@ -125,8 +123,8 @@
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>vacFechaSalida</rd:DefaultName>
-        <Top>5.23207cm</Top>
-        <Left>2.07661cm</Left>
+        <Top>4.74374cm</Top>
+        <Left>5.31122cm</Left>
         <Height>0.5cm</Height>
         <Width>2.239cm</Width>
         <ZIndex>3</ZIndex>
@@ -148,7 +146,7 @@
           <Paragraph>
             <TextRuns>
               <TextRun>
-                <Value>=First(Fields!VacFechaRetorno.Value, "DsVacacionesSolicitud")</Value>
+                <Value>=IIf(First(Fields!VacFechaSalida.Value, "DsVacacionesSolicitud")=CDate("1900-01-01"), "",First(Fields!VacFechaRetorno.Value, "DsVacacionesSolicitud"))</Value>
                 <Style>
                   <Format>yyyy/MM/dd</Format>
                 </Style>
@@ -160,8 +158,8 @@
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>vacFechaRetorno</rd:DefaultName>
-        <Top>5.93668cm</Top>
-        <Left>2.07661cm</Left>
+        <Top>5.42013cm</Top>
+        <Left>5.31122cm</Left>
         <Height>0.5cm</Height>
         <Width>2.239cm</Width>
         <ZIndex>4</ZIndex>
@@ -183,9 +181,9 @@
           <Paragraph>
             <TextRuns>
               <TextRun>
-                <Value>=Sum(Fields!DtvDiasTomados.Value, "DsVacacionesSolicitud")</Value>
+                <Value>=Sum(Fields!VacDiasTomados.Value, "DsVacacionesSolicitud")</Value>
                 <Style>
-                  <Color>DarkGreen</Color>
+                  <FontSize>11pt</FontSize>
                 </Style>
               </TextRun>
             </TextRuns>
@@ -196,9 +194,9 @@
         </Paragraphs>
         <rd:DefaultName>dtvDiasTomados1</rd:DefaultName>
         <Top>5.42013cm</Top>
-        <Left>13.52935cm</Left>
-        <Height>0.5cm</Height>
-        <Width>0.90236cm</Width>
+        <Left>13.12517cm</Left>
+        <Height>0.68603cm</Height>
+        <Width>1.968cm</Width>
         <ZIndex>5</ZIndex>
         <Style>
           <Border>
@@ -232,9 +230,9 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox41</rd:DefaultName>
-            <Top>3.60592cm</Top>
+            <Top>3.97634cm</Top>
             <Left>0.86066cm</Left>
-            <Height>0.6cm</Height>
+            <Height>0.9175cm</Height>
             <Width>3.04939cm</Width>
             <Style>
               <Border>
@@ -265,9 +263,9 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox41</rd:DefaultName>
-            <Top>3.60592cm</Top>
+            <Top>3.97634cm</Top>
             <Left>6.28589cm</Left>
-            <Height>0.6cm</Height>
+            <Height>0.9175cm</Height>
             <Width>3.30105cm</Width>
             <ZIndex>1</ZIndex>
             <Style>
@@ -299,9 +297,9 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox41</rd:DefaultName>
-            <Top>3.60592cm</Top>
+            <Top>3.97634cm</Top>
             <Left>10.85555cm</Left>
-            <Height>0.6cm</Height>
+            <Height>0.9175cm</Height>
             <Width>4.63783cm</Width>
             <ZIndex>2</ZIndex>
             <Style>
@@ -315,7 +313,7 @@
             </Style>
           </Textbox>
           <Line Name="Line1">
-            <Top>3.42953cm</Top>
+            <Top>3.79995cm</Top>
             <Left>0.47966cm</Left>
             <Height>0cm</Height>
             <Width>4.31939cm</Width>
@@ -327,7 +325,7 @@
             </Style>
           </Line>
           <Line Name="Line2">
-            <Top>3.42953cm</Top>
+            <Top>3.79995cm</Top>
             <Left>5.58928cm</Left>
             <Height>0cm</Height>
             <Width>4.55222cm</Width>
@@ -339,7 +337,7 @@
             </Style>
           </Line>
           <Line Name="Line3">
-            <Top>3.42953cm</Top>
+            <Top>3.79995cm</Top>
             <Left>10.85555cm</Left>
             <Height>0cm</Height>
             <Width>4.63783cm</Width>
@@ -369,7 +367,7 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox41</rd:DefaultName>
-            <Top>0.85209cm</Top>
+            <Top>1.22251cm</Top>
             <Left>0.15346cm</Left>
             <Height>0.6cm</Height>
             <Width>2.31975cm</Width>
@@ -406,9 +404,8 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox41</rd:DefaultName>
-            <Top>0.11098cm</Top>
             <Left>0.15346cm</Left>
-            <Height>0.6cm</Height>
+            <Height>0.84873cm</Height>
             <Width>15.65742cm</Width>
             <ZIndex>7</ZIndex>
             <Style>
@@ -436,7 +433,7 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>vacObservaciones</rd:DefaultName>
-            <Top>0.8186cm</Top>
+            <Top>1.18902cm</Top>
             <Left>2.80042cm</Left>
             <Height>1.2985cm</Height>
             <Width>13.01046cm</Width>
@@ -454,9 +451,9 @@
           </Textbox>
         </ReportItems>
         <KeepTogether>true</KeepTogether>
-        <Top>6.65297cm</Top>
+        <Top>6.28255cm</Top>
         <Left>0.29533cm</Left>
-        <Height>4.54973cm</Height>
+        <Height>4.92015cm</Height>
         <Width>15.96434cm</Width>
         <ZIndex>6</ZIndex>
         <Style>
@@ -467,40 +464,6 @@
       </Rectangle>
       <Rectangle Name="Rectangle1">
         <ReportItems>
-          <Textbox Name="Textbox68">
-            <CanGrow>true</CanGrow>
-            <KeepTogether>true</KeepTogether>
-            <Paragraphs>
-              <Paragraph>
-                <TextRuns>
-                  <TextRun>
-                    <Value> Patrono: Magda Elizabeth Espinosa Valencia                                   RUC: 1705488029001</Value>
-                    <Style>
-                      <FontWeight>Bold</FontWeight>
-                    </Style>
-                  </TextRun>
-                </TextRuns>
-                <Style>
-                  <TextAlign>Left</TextAlign>
-                </Style>
-              </Paragraph>
-            </Paragraphs>
-            <rd:DefaultName>Textbox68</rd:DefaultName>
-            <Top>0.127cm</Top>
-            <Left>0.47966cm</Left>
-            <Height>0.6cm</Height>
-            <Width>15.01372cm</Width>
-            <Style>
-              <Border>
-                <Style>None</Style>
-              </Border>
-              <BackgroundColor>LightGreen</BackgroundColor>
-              <PaddingLeft>2pt</PaddingLeft>
-              <PaddingRight>2pt</PaddingRight>
-              <PaddingTop>2pt</PaddingTop>
-              <PaddingBottom>2pt</PaddingBottom>
-            </Style>
-          </Textbox>
           <Textbox Name="Textbox7">
             <CanGrow>true</CanGrow>
             <KeepTogether>true</KeepTogether>
@@ -508,7 +471,7 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>SOLICITUD DE VACACIONES</Value>
+                    <Value>SOLICITUD DE VACACIONES / DIAS ADICIONALES</Value>
                     <Style>
                       <FontSize>12pt</FontSize>
                       <FontWeight>Bold</FontWeight>
@@ -521,11 +484,10 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox1</rd:DefaultName>
-            <Top>0.75597cm</Top>
-            <Left>2.80042cm</Left>
+            <Top>0.91472cm</Top>
+            <Left>1.16758cm</Left>
             <Height>0.6cm</Height>
-            <Width>9.02584cm</Width>
-            <ZIndex>1</ZIndex>
+            <Width>10.7116cm</Width>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -556,11 +518,11 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox1</rd:DefaultName>
-            <Top>0.78772cm</Top>
+            <Top>0.88297cm</Top>
             <Left>12.82984cm</Left>
             <Height>0.6cm</Height>
             <Width>0.98904cm</Width>
-            <ZIndex>2</ZIndex>
+            <ZIndex>1</ZIndex>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -589,11 +551,11 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>vacId</rd:DefaultName>
-            <Top>0.79756cm</Top>
-            <Left>13.81888cm</Left>
+            <Top>0.89281cm</Top>
+            <Left>13.85063cm</Left>
             <Height>0.6cm</Height>
             <Width>1.4205cm</Width>
-            <ZIndex>3</ZIndex>
+            <ZIndex>2</ZIndex>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -604,11 +566,145 @@
               <PaddingBottom>2pt</PaddingBottom>
             </Style>
           </Textbox>
+          <Textbox Name="EmpNombre">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!EmpNombre.Value, "DsVacacionesSolicitud")</Value>
+                    <Style>
+                      <FontFamily>Tahoma</FontFamily>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>EmpNombre</rd:DefaultName>
+            <Top>0.12912cm</Top>
+            <Left>1.78794cm</Left>
+            <Height>0.6cm</Height>
+            <Width>10.09124cm</Width>
+            <ZIndex>3</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <BackgroundColor>Gold</BackgroundColor>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="EmpRuc">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!EmpRuc.Value, "DsVacacionesSolicitud")</Value>
+                    <Style>
+                      <FontFamily>Tahoma</FontFamily>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>EmpRuc</rd:DefaultName>
+            <Top>0.14891cm</Top>
+            <Left>12.70026cm</Left>
+            <Height>0.6cm</Height>
+            <Width>2.88715cm</Width>
+            <ZIndex>4</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <BackgroundColor>Gold</BackgroundColor>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="Textbox3">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Ruc:</Value>
+                    <Style>
+                      <FontFamily>Tahoma</FontFamily>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox3</rd:DefaultName>
+            <Top>0.14186cm</Top>
+            <Left>11.85744cm</Left>
+            <Height>0.6cm</Height>
+            <Width>0.84282cm</Width>
+            <ZIndex>5</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <BackgroundColor>Gold</BackgroundColor>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+          <Textbox Name="Textbox4">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Patrono:</Value>
+                    <Style>
+                      <FontFamily>Tahoma</FontFamily>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <rd:DefaultName>Textbox3</rd:DefaultName>
+            <Top>0.14891cm</Top>
+            <Left>0.24341cm</Left>
+            <Height>0.6cm</Height>
+            <Width>1.54453cm</Width>
+            <ZIndex>6</ZIndex>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <BackgroundColor>Gold</BackgroundColor>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
         </ReportItems>
         <KeepTogether>true</KeepTogether>
         <Top>0.09525cm</Top>
         <Left>0.29533cm</Left>
-        <Height>1.56764cm</Height>
+        <Height>1.71506cm</Height>
         <Width>15.96434cm</Width>
         <ZIndex>7</ZIndex>
         <Style>
@@ -745,7 +841,7 @@
             <Top>1.51651cm</Top>
             <Left>0.21166cm</Left>
             <Height>0.8175cm</Height>
-            <Width>1.738cm</Width>
+            <Width>1.51458cm</Width>
             <ZIndex>3</ZIndex>
             <Style>
               <Border>
@@ -778,7 +874,7 @@
             </Paragraphs>
             <rd:DefaultName>Textbox41</rd:DefaultName>
             <Top>1.49629cm</Top>
-            <Left>5.06539cm</Left>
+            <Left>4.43039cm</Left>
             <Height>0.83772cm</Height>
             <Width>1.4926cm</Width>
             <ZIndex>4</ZIndex>
@@ -875,7 +971,7 @@
             </Paragraphs>
             <rd:DefaultName>eplFechaEntrada</rd:DefaultName>
             <Top>1.70701cm</Top>
-            <Left>2.21222cm</Left>
+            <Left>1.89472cm</Left>
             <Height>0.5cm</Height>
             <Width>2.1cm</Width>
             <ZIndex>7</ZIndex>
@@ -945,7 +1041,7 @@
             </Paragraphs>
             <rd:DefaultName>eplAniosAntiguedad</rd:DefaultName>
             <Top>1.70701cm</Top>
-            <Left>6.84374cm</Left>
+            <Left>6.20874cm</Left>
             <Height>0.5cm</Height>
             <Width>4.54237cm</Width>
             <ZIndex>9</ZIndex>
@@ -980,9 +1076,9 @@
             </Paragraphs>
             <rd:DefaultName>Textbox41</rd:DefaultName>
             <Top>1.48152cm</Top>
-            <Left>12.1573cm</Left>
+            <Left>11.5223cm</Left>
             <Height>0.85249cm</Height>
-            <Width>1.98034cm</Width>
+            <Width>1.66284cm</Width>
             <ZIndex>10</ZIndex>
             <Style>
               <Border>
@@ -995,16 +1091,16 @@
               <PaddingBottom>2pt</PaddingBottom>
             </Style>
           </Textbox>
-          <Textbox Name="eplDiasPendiente">
+          <Textbox Name="VacDiasSaldo">
             <CanGrow>true</CanGrow>
             <KeepTogether>true</KeepTogether>
             <Paragraphs>
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>=First(Fields!VacDiasPendiente.Value, "DsVacacionesSolicitud")</Value>
+                    <Value>=Sum(Fields!VacDiasSaldo.Value, "DsVacacionesSolicitud")</Value>
                     <Style>
-                      <Color>DarkGreen</Color>
+                      <FontSize>11pt</FontSize>
                     </Style>
                   </TextRun>
                 </TextRuns>
@@ -1013,17 +1109,18 @@
                 </Style>
               </Paragraph>
             </Paragraphs>
-            <rd:DefaultName>eplDiasPendiente</rd:DefaultName>
-            <Top>1.70701cm</Top>
-            <Left>14.57374cm</Left>
-            <Height>0.5cm</Height>
-            <Width>0.91964cm</Width>
+            <rd:DefaultName>VacDiasSaldo</rd:DefaultName>
+            <Top>1.60701cm</Top>
+            <Left>13.42608cm</Left>
+            <Height>0.727cm</Height>
+            <Width>2.16133cm</Width>
             <ZIndex>11</ZIndex>
             <Style>
               <Border>
                 <Color>LightGrey</Color>
                 <Style>Solid</Style>
               </Border>
+              <VerticalAlign>Middle</VerticalAlign>
               <PaddingLeft>2pt</PaddingLeft>
               <PaddingRight>2pt</PaddingRight>
               <PaddingTop>2pt</PaddingTop>
@@ -1034,7 +1131,7 @@
         <KeepTogether>true</KeepTogether>
         <Top>1.89907cm</Top>
         <Left>0.29533cm</Left>
-        <Height>2.50334cm</Height>
+        <Height>2.50776cm</Height>
         <Width>15.96434cm</Width>
         <ZIndex>8</ZIndex>
         <Style>
@@ -1050,7 +1147,7 @@
           <Paragraph>
             <TextRuns>
               <TextRun>
-                <Value>Desde:</Value>
+                <Value>=IIf(First(Fields!VacFechaSalida.Value, "DsVacacionesSolicitud")=CDate("1900-01-01"), "","Desde:")</Value>
                 <Style>
                   <FontSize>8pt</FontSize>
                 </Style>
@@ -1062,8 +1159,8 @@
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>Textbox41</rd:DefaultName>
-        <Top>5.23668cm</Top>
-        <Left>0.50181cm</Left>
+        <Top>4.74374cm</Top>
+        <Left>3.73642cm</Left>
         <Height>0.5cm</Height>
         <Width>1.21497cm</Width>
         <ZIndex>9</ZIndex>
@@ -1071,7 +1168,6 @@
           <Border>
             <Style>None</Style>
           </Border>
-          <BackgroundColor>LightGrey</BackgroundColor>
           <PaddingLeft>2pt</PaddingLeft>
           <PaddingRight>2pt</PaddingRight>
           <PaddingTop>2pt</PaddingTop>
@@ -1107,9 +1203,80 @@
         <DataProvider>System.Data.DataSet</DataProvider>
         <ConnectString>/* Local Connection */</ConnectString>
       </ConnectionProperties>
-      <rd:DataSourceID>bf31d3b3-133b-4216-90dd-ba3f933880f0</rd:DataSourceID>
+      <rd:DataSourceID>dde1735b-91c0-4f9f-9279-68ba8dee8391</rd:DataSourceID>
     </DataSource>
   </DataSources>
+  <DataSets>
+    <DataSet Name="DsVacacionesSolicitud">
+      <Query>
+        <DataSourceName>DocumentsManagerClases</DataSourceName>
+        <CommandText>/* Local Query */</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="EmpNombre">
+          <DataField>EmpNombre</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="EmpRuc">
+          <DataField>EmpRuc</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="EplAniosAntiguedad">
+          <DataField>EplAniosAntiguedad</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="EplCedula">
+          <DataField>EplCedula</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="EplFechaEntrada">
+          <DataField>EplFechaEntrada</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="EplNombre">
+          <DataField>EplNombre</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="VacDiasPendiente">
+          <DataField>VacDiasPendiente</DataField>
+          <rd:TypeName>System.Decimal</rd:TypeName>
+        </Field>
+        <Field Name="VacDiasSaldo">
+          <DataField>VacDiasSaldo</DataField>
+          <rd:TypeName>System.Decimal</rd:TypeName>
+        </Field>
+        <Field Name="VacDiasTomados">
+          <DataField>VacDiasTomados</DataField>
+          <rd:TypeName>System.Decimal</rd:TypeName>
+        </Field>
+        <Field Name="VacFechaProceso">
+          <DataField>VacFechaProceso</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="VacFechaRetorno">
+          <DataField>VacFechaRetorno</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="VacFechaSalida">
+          <DataField>VacFechaSalida</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="VacId">
+          <DataField>VacId</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="VacObservaciones">
+          <DataField>VacObservaciones</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <rd:DataSetInfo>
+        <rd:DataSetName>DocumentsManager.Clases</rd:DataSetName>
+        <rd:TableName>ClsDatosVacacionesSolicitud</rd:TableName>
+        <rd:ObjectDataSourceType>DocumentsManager.Clases.ClsDatosVacacionesSolicitud, DocumentsManager, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</rd:ObjectDataSourceType>
+      </rd:DataSetInfo>
+    </DataSet>
+  </DataSets>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
   <rd:ReportID>191a7cfc-ef47-4c81-a596-568cfea5220a</rd:ReportID>
 </Report>

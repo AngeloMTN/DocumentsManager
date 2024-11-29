@@ -29,159 +29,30 @@ namespace DocumentsManager.Formularios
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmMantenimientoEmpresas));
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            this.BtnGrabar = new Bunifu.Framework.UI.BunifuThinButton2();
-            this.BtnCancelar = new Bunifu.Framework.UI.BunifuThinButton2();
-            this.BtnEliminar = new Bunifu.Framework.UI.BunifuThinButton2();
-            this.BtnModificar = new Bunifu.Framework.UI.BunifuThinButton2();
-            this.BtnNuevo = new Bunifu.Framework.UI.BunifuThinButton2();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.BtnFiltroBuscar = new System.Windows.Forms.Button();
             this.TxtFiltroNombre = new System.Windows.Forms.TextBox();
             this.LblFiltroNombre = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.TxtRuc = new System.Windows.Forms.TextBox();
+            this.label1 = new System.Windows.Forms.Label();
             this.TxtNombre = new System.Windows.Forms.TextBox();
             this.TxtCodigo = new System.Windows.Forms.TextBox();
             this.LblNombre = new System.Windows.Forms.Label();
             this.LblCodigo = new System.Windows.Forms.Label();
             this.DgvEmpresas = new System.Windows.Forms.DataGridView();
+            this.BtnCancelar = new System.Windows.Forms.Button();
+            this.BtnGrabar = new System.Windows.Forms.Button();
+            this.BtnEliminar = new System.Windows.Forms.Button();
+            this.BtnModificar = new System.Windows.Forms.Button();
+            this.BtnNuevo = new System.Windows.Forms.Button();
             this.groupBox2.SuspendLayout();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.DgvEmpresas)).BeginInit();
             this.SuspendLayout();
-            // 
-            // BtnGrabar
-            // 
-            this.BtnGrabar.ActiveBorderThickness = 1;
-            this.BtnGrabar.ActiveCornerRadius = 20;
-            this.BtnGrabar.ActiveFillColor = System.Drawing.Color.SeaGreen;
-            this.BtnGrabar.ActiveForecolor = System.Drawing.Color.White;
-            this.BtnGrabar.ActiveLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnGrabar.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.BtnGrabar.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("BtnGrabar.BackgroundImage")));
-            this.BtnGrabar.ButtonText = "GRABAR";
-            this.BtnGrabar.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.BtnGrabar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BtnGrabar.ForeColor = System.Drawing.Color.DarkGray;
-            this.BtnGrabar.IdleBorderThickness = 1;
-            this.BtnGrabar.IdleCornerRadius = 20;
-            this.BtnGrabar.IdleFillColor = System.Drawing.Color.Black;
-            this.BtnGrabar.IdleForecolor = System.Drawing.Color.DarkKhaki;
-            this.BtnGrabar.IdleLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnGrabar.Location = new System.Drawing.Point(466, 535);
-            this.BtnGrabar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.BtnGrabar.Name = "BtnGrabar";
-            this.BtnGrabar.Size = new System.Drawing.Size(105, 49);
-            this.BtnGrabar.TabIndex = 28;
-            this.BtnGrabar.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.BtnGrabar.Click += new System.EventHandler(this.BtnGrabar_Click);
-            // 
-            // BtnCancelar
-            // 
-            this.BtnCancelar.ActiveBorderThickness = 1;
-            this.BtnCancelar.ActiveCornerRadius = 20;
-            this.BtnCancelar.ActiveFillColor = System.Drawing.Color.SeaGreen;
-            this.BtnCancelar.ActiveForecolor = System.Drawing.Color.White;
-            this.BtnCancelar.ActiveLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnCancelar.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.BtnCancelar.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("BtnCancelar.BackgroundImage")));
-            this.BtnCancelar.ButtonText = "CANCELAR";
-            this.BtnCancelar.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.BtnCancelar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BtnCancelar.ForeColor = System.Drawing.Color.DarkGray;
-            this.BtnCancelar.IdleBorderThickness = 1;
-            this.BtnCancelar.IdleCornerRadius = 20;
-            this.BtnCancelar.IdleFillColor = System.Drawing.Color.Black;
-            this.BtnCancelar.IdleForecolor = System.Drawing.Color.DarkKhaki;
-            this.BtnCancelar.IdleLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnCancelar.Location = new System.Drawing.Point(351, 535);
-            this.BtnCancelar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.BtnCancelar.Name = "BtnCancelar";
-            this.BtnCancelar.Size = new System.Drawing.Size(105, 49);
-            this.BtnCancelar.TabIndex = 27;
-            this.BtnCancelar.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.BtnCancelar.Click += new System.EventHandler(this.BtnCancelar_Click);
-            // 
-            // BtnEliminar
-            // 
-            this.BtnEliminar.ActiveBorderThickness = 1;
-            this.BtnEliminar.ActiveCornerRadius = 20;
-            this.BtnEliminar.ActiveFillColor = System.Drawing.Color.SeaGreen;
-            this.BtnEliminar.ActiveForecolor = System.Drawing.Color.White;
-            this.BtnEliminar.ActiveLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnEliminar.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.BtnEliminar.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("BtnEliminar.BackgroundImage")));
-            this.BtnEliminar.ButtonText = "ELIMINAR";
-            this.BtnEliminar.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.BtnEliminar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BtnEliminar.ForeColor = System.Drawing.Color.DarkGray;
-            this.BtnEliminar.IdleBorderThickness = 1;
-            this.BtnEliminar.IdleCornerRadius = 20;
-            this.BtnEliminar.IdleFillColor = System.Drawing.Color.Black;
-            this.BtnEliminar.IdleForecolor = System.Drawing.Color.DarkKhaki;
-            this.BtnEliminar.IdleLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnEliminar.Location = new System.Drawing.Point(238, 535);
-            this.BtnEliminar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.BtnEliminar.Name = "BtnEliminar";
-            this.BtnEliminar.Size = new System.Drawing.Size(105, 49);
-            this.BtnEliminar.TabIndex = 26;
-            this.BtnEliminar.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.BtnEliminar.Click += new System.EventHandler(this.BtnEliminar_Click);
-            // 
-            // BtnModificar
-            // 
-            this.BtnModificar.ActiveBorderThickness = 1;
-            this.BtnModificar.ActiveCornerRadius = 20;
-            this.BtnModificar.ActiveFillColor = System.Drawing.Color.SeaGreen;
-            this.BtnModificar.ActiveForecolor = System.Drawing.Color.White;
-            this.BtnModificar.ActiveLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnModificar.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.BtnModificar.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("BtnModificar.BackgroundImage")));
-            this.BtnModificar.ButtonText = "MODIFICAR";
-            this.BtnModificar.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.BtnModificar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BtnModificar.ForeColor = System.Drawing.Color.DarkGray;
-            this.BtnModificar.IdleBorderThickness = 1;
-            this.BtnModificar.IdleCornerRadius = 20;
-            this.BtnModificar.IdleFillColor = System.Drawing.Color.Black;
-            this.BtnModificar.IdleForecolor = System.Drawing.Color.DarkKhaki;
-            this.BtnModificar.IdleLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnModificar.Location = new System.Drawing.Point(126, 535);
-            this.BtnModificar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.BtnModificar.Name = "BtnModificar";
-            this.BtnModificar.Size = new System.Drawing.Size(105, 49);
-            this.BtnModificar.TabIndex = 25;
-            this.BtnModificar.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.BtnModificar.Click += new System.EventHandler(this.BtnModificar_Click);
-            // 
-            // BtnNuevo
-            // 
-            this.BtnNuevo.ActiveBorderThickness = 1;
-            this.BtnNuevo.ActiveCornerRadius = 20;
-            this.BtnNuevo.ActiveFillColor = System.Drawing.Color.SeaGreen;
-            this.BtnNuevo.ActiveForecolor = System.Drawing.Color.White;
-            this.BtnNuevo.ActiveLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnNuevo.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.BtnNuevo.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("BtnNuevo.BackgroundImage")));
-            this.BtnNuevo.ButtonText = "NUEVO";
-            this.BtnNuevo.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.BtnNuevo.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BtnNuevo.ForeColor = System.Drawing.Color.DarkGray;
-            this.BtnNuevo.IdleBorderThickness = 1;
-            this.BtnNuevo.IdleCornerRadius = 20;
-            this.BtnNuevo.IdleFillColor = System.Drawing.Color.Black;
-            this.BtnNuevo.IdleForecolor = System.Drawing.Color.DarkKhaki;
-            this.BtnNuevo.IdleLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnNuevo.Location = new System.Drawing.Point(13, 535);
-            this.BtnNuevo.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.BtnNuevo.Name = "BtnNuevo";
-            this.BtnNuevo.Size = new System.Drawing.Size(105, 49);
-            this.BtnNuevo.TabIndex = 24;
-            this.BtnNuevo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.BtnNuevo.Click += new System.EventHandler(this.BtnNuevo_Click);
             // 
             // groupBox2
             // 
@@ -189,11 +60,11 @@ namespace DocumentsManager.Formularios
             this.groupBox2.Controls.Add(this.TxtFiltroNombre);
             this.groupBox2.Controls.Add(this.LblFiltroNombre);
             this.groupBox2.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox2.Location = new System.Drawing.Point(13, 65);
-            this.groupBox2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.groupBox2.Location = new System.Drawing.Point(11, 88);
+            this.groupBox2.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.groupBox2.Size = new System.Drawing.Size(566, 51);
+            this.groupBox2.Padding = new System.Windows.Forms.Padding(2);
+            this.groupBox2.Size = new System.Drawing.Size(601, 51);
             this.groupBox2.TabIndex = 23;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Filtros de búsqueda:";
@@ -202,8 +73,8 @@ namespace DocumentsManager.Formularios
             // 
             this.BtnFiltroBuscar.BackColor = System.Drawing.Color.SteelBlue;
             this.BtnFiltroBuscar.ForeColor = System.Drawing.Color.Black;
-            this.BtnFiltroBuscar.Location = new System.Drawing.Point(494, 13);
-            this.BtnFiltroBuscar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.BtnFiltroBuscar.Location = new System.Drawing.Point(521, 12);
+            this.BtnFiltroBuscar.Margin = new System.Windows.Forms.Padding(2);
             this.BtnFiltroBuscar.Name = "BtnFiltroBuscar";
             this.BtnFiltroBuscar.Size = new System.Drawing.Size(68, 32);
             this.BtnFiltroBuscar.TabIndex = 3;
@@ -214,8 +85,8 @@ namespace DocumentsManager.Formularios
             // TxtFiltroNombre
             // 
             this.TxtFiltroNombre.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtFiltroNombre.Location = new System.Drawing.Point(58, 20);
-            this.TxtFiltroNombre.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.TxtFiltroNombre.Location = new System.Drawing.Point(68, 20);
+            this.TxtFiltroNombre.Margin = new System.Windows.Forms.Padding(2);
             this.TxtFiltroNombre.Name = "TxtFiltroNombre";
             this.TxtFiltroNombre.Size = new System.Drawing.Size(421, 24);
             this.TxtFiltroNombre.TabIndex = 1;
@@ -232,25 +103,48 @@ namespace DocumentsManager.Formularios
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.TxtRuc);
+            this.groupBox1.Controls.Add(this.label1);
             this.groupBox1.Controls.Add(this.TxtNombre);
             this.groupBox1.Controls.Add(this.TxtCodigo);
             this.groupBox1.Controls.Add(this.LblNombre);
             this.groupBox1.Controls.Add(this.LblCodigo);
             this.groupBox1.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox1.Location = new System.Drawing.Point(13, 4);
-            this.groupBox1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.groupBox1.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.groupBox1.Size = new System.Drawing.Size(566, 58);
+            this.groupBox1.Padding = new System.Windows.Forms.Padding(2);
+            this.groupBox1.Size = new System.Drawing.Size(599, 80);
             this.groupBox1.TabIndex = 22;
             this.groupBox1.TabStop = false;
+            // 
+            // TxtRuc
+            // 
+            this.TxtRuc.Enabled = false;
+            this.TxtRuc.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.TxtRuc.Location = new System.Drawing.Point(183, 19);
+            this.TxtRuc.Margin = new System.Windows.Forms.Padding(2);
+            this.TxtRuc.MaxLength = 50;
+            this.TxtRuc.Name = "TxtRuc";
+            this.TxtRuc.Size = new System.Drawing.Size(153, 24);
+            this.TxtRuc.TabIndex = 7;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(146, 23);
+            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(33, 17);
+            this.label1.TabIndex = 6;
+            this.label1.Text = "Ruc:";
             // 
             // TxtNombre
             // 
             this.TxtNombre.Enabled = false;
             this.TxtNombre.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtNombre.Location = new System.Drawing.Point(78, 28);
-            this.TxtNombre.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.TxtNombre.Location = new System.Drawing.Point(73, 50);
+            this.TxtNombre.Margin = new System.Windows.Forms.Padding(2);
             this.TxtNombre.MaxLength = 50;
             this.TxtNombre.Name = "TxtNombre";
             this.TxtNombre.Size = new System.Drawing.Size(476, 24);
@@ -261,8 +155,8 @@ namespace DocumentsManager.Formularios
             this.TxtCodigo.CharacterCasing = System.Windows.Forms.CharacterCasing.Lower;
             this.TxtCodigo.Enabled = false;
             this.TxtCodigo.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtCodigo.Location = new System.Drawing.Point(8, 28);
-            this.TxtCodigo.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.TxtCodigo.Location = new System.Drawing.Point(73, 19);
+            this.TxtCodigo.Margin = new System.Windows.Forms.Padding(2);
             this.TxtCodigo.MaxLength = 10;
             this.TxtCodigo.Name = "TxtCodigo";
             this.TxtCodigo.Size = new System.Drawing.Size(56, 24);
@@ -271,7 +165,7 @@ namespace DocumentsManager.Formularios
             // LblNombre
             // 
             this.LblNombre.AutoSize = true;
-            this.LblNombre.Location = new System.Drawing.Point(76, 11);
+            this.LblNombre.Location = new System.Drawing.Point(10, 54);
             this.LblNombre.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.LblNombre.Name = "LblNombre";
             this.LblNombre.Size = new System.Drawing.Size(59, 17);
@@ -281,7 +175,7 @@ namespace DocumentsManager.Formularios
             // LblCodigo
             // 
             this.LblCodigo.AutoSize = true;
-            this.LblCodigo.Location = new System.Drawing.Point(10, 11);
+            this.LblCodigo.Location = new System.Drawing.Point(14, 23);
             this.LblCodigo.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.LblCodigo.Name = "LblCodigo";
             this.LblCodigo.Size = new System.Drawing.Size(55, 17);
@@ -307,8 +201,8 @@ namespace DocumentsManager.Formularios
             this.DgvEmpresas.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.DgvEmpresas.EnableHeadersVisualStyles = false;
             this.DgvEmpresas.GridColor = System.Drawing.Color.SteelBlue;
-            this.DgvEmpresas.Location = new System.Drawing.Point(13, 119);
-            this.DgvEmpresas.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.DgvEmpresas.Location = new System.Drawing.Point(13, 143);
+            this.DgvEmpresas.Margin = new System.Windows.Forms.Padding(2);
             this.DgvEmpresas.Name = "DgvEmpresas";
             this.DgvEmpresas.ReadOnly = true;
             dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
@@ -329,9 +223,84 @@ namespace DocumentsManager.Formularios
             this.DgvEmpresas.RowsDefaultCellStyle = dataGridViewCellStyle3;
             this.DgvEmpresas.RowTemplate.Height = 24;
             this.DgvEmpresas.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.DgvEmpresas.Size = new System.Drawing.Size(566, 410);
+            this.DgvEmpresas.Size = new System.Drawing.Size(599, 376);
             this.DgvEmpresas.TabIndex = 21;
             this.DgvEmpresas.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DgvEmpresas_CellClick);
+            // 
+            // BtnCancelar
+            // 
+            this.BtnCancelar.AutoSize = true;
+            this.BtnCancelar.BackColor = System.Drawing.Color.SteelBlue;
+            this.BtnCancelar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnCancelar.ForeColor = System.Drawing.Color.Firebrick;
+            this.BtnCancelar.Location = new System.Drawing.Point(475, 533);
+            this.BtnCancelar.Margin = new System.Windows.Forms.Padding(2);
+            this.BtnCancelar.Name = "BtnCancelar";
+            this.BtnCancelar.Size = new System.Drawing.Size(110, 49);
+            this.BtnCancelar.TabIndex = 44;
+            this.BtnCancelar.Text = "CANCELAR";
+            this.BtnCancelar.UseVisualStyleBackColor = false;
+            this.BtnCancelar.Click += new System.EventHandler(this.BtnCancelar_Click);
+            // 
+            // BtnGrabar
+            // 
+            this.BtnGrabar.AutoSize = true;
+            this.BtnGrabar.BackColor = System.Drawing.Color.SteelBlue;
+            this.BtnGrabar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnGrabar.ForeColor = System.Drawing.Color.LawnGreen;
+            this.BtnGrabar.Location = new System.Drawing.Point(359, 533);
+            this.BtnGrabar.Margin = new System.Windows.Forms.Padding(2);
+            this.BtnGrabar.Name = "BtnGrabar";
+            this.BtnGrabar.Size = new System.Drawing.Size(105, 49);
+            this.BtnGrabar.TabIndex = 43;
+            this.BtnGrabar.Text = "GRABAR";
+            this.BtnGrabar.UseVisualStyleBackColor = false;
+            this.BtnGrabar.Click += new System.EventHandler(this.BtnGrabar_Click);
+            // 
+            // BtnEliminar
+            // 
+            this.BtnEliminar.AutoSize = true;
+            this.BtnEliminar.BackColor = System.Drawing.Color.SteelBlue;
+            this.BtnEliminar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnEliminar.ForeColor = System.Drawing.Color.Black;
+            this.BtnEliminar.Location = new System.Drawing.Point(244, 533);
+            this.BtnEliminar.Margin = new System.Windows.Forms.Padding(2);
+            this.BtnEliminar.Name = "BtnEliminar";
+            this.BtnEliminar.Size = new System.Drawing.Size(105, 49);
+            this.BtnEliminar.TabIndex = 42;
+            this.BtnEliminar.Text = "ELIMINAR";
+            this.BtnEliminar.UseVisualStyleBackColor = false;
+            this.BtnEliminar.Click += new System.EventHandler(this.BtnEliminar_Click);
+            // 
+            // BtnModificar
+            // 
+            this.BtnModificar.AutoSize = true;
+            this.BtnModificar.BackColor = System.Drawing.Color.SteelBlue;
+            this.BtnModificar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnModificar.ForeColor = System.Drawing.Color.Black;
+            this.BtnModificar.Location = new System.Drawing.Point(128, 533);
+            this.BtnModificar.Margin = new System.Windows.Forms.Padding(2);
+            this.BtnModificar.Name = "BtnModificar";
+            this.BtnModificar.Size = new System.Drawing.Size(115, 49);
+            this.BtnModificar.TabIndex = 41;
+            this.BtnModificar.Text = "MODIFICAR";
+            this.BtnModificar.UseVisualStyleBackColor = false;
+            this.BtnModificar.Click += new System.EventHandler(this.BtnModificar_Click);
+            // 
+            // BtnNuevo
+            // 
+            this.BtnNuevo.AutoSize = true;
+            this.BtnNuevo.BackColor = System.Drawing.Color.SteelBlue;
+            this.BtnNuevo.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnNuevo.ForeColor = System.Drawing.Color.Black;
+            this.BtnNuevo.Location = new System.Drawing.Point(13, 533);
+            this.BtnNuevo.Margin = new System.Windows.Forms.Padding(2);
+            this.BtnNuevo.Name = "BtnNuevo";
+            this.BtnNuevo.Size = new System.Drawing.Size(105, 49);
+            this.BtnNuevo.TabIndex = 40;
+            this.BtnNuevo.Text = "NUEVO";
+            this.BtnNuevo.UseVisualStyleBackColor = false;
+            this.BtnNuevo.Click += new System.EventHandler(this.BtnNuevo_Click);
             // 
             // FrmMantenimientoEmpresas
             // 
@@ -339,15 +308,15 @@ namespace DocumentsManager.Formularios
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.ClientSize = new System.Drawing.Size(984, 586);
-            this.Controls.Add(this.BtnGrabar);
             this.Controls.Add(this.BtnCancelar);
+            this.Controls.Add(this.BtnGrabar);
             this.Controls.Add(this.BtnEliminar);
             this.Controls.Add(this.BtnModificar);
             this.Controls.Add(this.BtnNuevo);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.DgvEmpresas);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "FrmMantenimientoEmpresas";
             this.Text = "Mantenimiento de Empresas";
             this.Load += new System.EventHandler(this.FrmMantenimientoEmpresas_Load);
@@ -357,16 +326,12 @@ namespace DocumentsManager.Formularios
             this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.DgvEmpresas)).EndInit();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
         #endregion
 
-        private Bunifu.Framework.UI.BunifuThinButton2 BtnGrabar;
-        private Bunifu.Framework.UI.BunifuThinButton2 BtnCancelar;
-        private Bunifu.Framework.UI.BunifuThinButton2 BtnEliminar;
-        private Bunifu.Framework.UI.BunifuThinButton2 BtnModificar;
-        private Bunifu.Framework.UI.BunifuThinButton2 BtnNuevo;
         private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.Button BtnFiltroBuscar;
         private System.Windows.Forms.TextBox TxtFiltroNombre;
@@ -377,5 +342,12 @@ namespace DocumentsManager.Formularios
         private System.Windows.Forms.Label LblNombre;
         private System.Windows.Forms.Label LblCodigo;
         private System.Windows.Forms.DataGridView DgvEmpresas;
+        private System.Windows.Forms.Button BtnCancelar;
+        private System.Windows.Forms.Button BtnGrabar;
+        private System.Windows.Forms.Button BtnEliminar;
+        private System.Windows.Forms.Button BtnModificar;
+        private System.Windows.Forms.Button BtnNuevo;
+        private System.Windows.Forms.TextBox TxtRuc;
+        private System.Windows.Forms.Label label1;
     }
 }

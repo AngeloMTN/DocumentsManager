@@ -36,8 +36,8 @@ namespace DocumentsManager.Clases
 
         public class Empleados
         {
-            public int EmpId { get; set; }
-            public string EmpNombre { get; set; }
+            public int EplId { get; set; }
+            public string EplNombre { get; set; }
         }
 
 
@@ -172,8 +172,8 @@ namespace DocumentsManager.Clases
             {
                 Empleados pEmpleados = new Empleados
                 {
-                    EmpId = Convert.ToInt32(dr[0]),
-                    EmpNombre = Convert.ToString(dr[1])
+                    EplId = Convert.ToInt32(dr[0]),
+                    EplNombre = Convert.ToString(dr[1])
                 };
                 lista.Add(pEmpleados);
             }

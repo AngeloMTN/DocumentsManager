@@ -29,8 +29,8 @@ namespace DocumentsManager.Clases
             string cadenaSql = null;
             cadenaSql += "SELECT ";
             cadenaSql += "\"eplId\" AS EmpId, ";
-            cadenaSql += "\"eplCedula\" AS Cedula, ";
-            cadenaSql += "\"eplNombre\" AS Nombre, ";
+            cadenaSql += "TRIM(\"eplCedula\") AS Cedula, ";
+            cadenaSql += "TRIM(\"eplNombre\") AS Nombre, ";
             cadenaSql += "\"eplFechaEntrada\" AS Entrada, ";
             cadenaSql += "\"eplAniosAntiguedad\" AS Antiguedad, ";
             cadenaSql += "\"eplDiasPendiente\" AS DiasPendiente ";
@@ -48,7 +48,9 @@ namespace DocumentsManager.Clases
             cadenaSql += "\"Empleados\".\"eplFechaEntrada\" AS FechaEntrada, ";
             cadenaSql += "\"Vacaciones\".\"vacFechaSalida\" AS Salida, ";
             cadenaSql += "\"Vacaciones\".\"vacFechaRetorno\" AS Retorno, ";
-            cadenaSql += "\"Vacaciones\".\"vacDiasTomados\" AS DiasTomados, ";
+            cadenaSql += "\"Vacaciones\".\"vacDiasPendiente\" AS Pendiente, ";
+            cadenaSql += "\"Vacaciones\".\"vacDiasTomados\" AS Tomados, ";
+            cadenaSql += "\"Vacaciones\".\"vacDiasSaldo\" AS Saldo, ";
             cadenaSql += "\"Vacaciones\".\"vacObservaciones\" AS Observaciones ";
             cadenaSql += "FROM \"Vacaciones\" ";
             cadenaSql += "INNER JOIN \"Empleados\" ON \"Vacaciones\".\"vacCedula\" = \"Empleados\".\"eplCedula\" ";
@@ -56,29 +58,29 @@ namespace DocumentsManager.Clases
             return cadenaSql;
         }
 
-        public string ConsultaSqlPeriodosVacaciones()
-        {
-            string cadenaSql = null;
-            cadenaSql += "SELECT \"perDesdeHasta\" AS Periodo, ";
-            cadenaSql += "\"perDiasPorAnio\" AS DiasXAnio, ";
-            cadenaSql += "\"perDiasPorTomar\" AS DiasXTomar, ";
-            cadenaSql += "\"perDiasPorTomar\" * 0 AS Solicita, ";
-            cadenaSql += "\"perObservaciones\" AS Observaciones ";
-            cadenaSql += "FROM \"VacacionesPeriodos\" ";
-            return cadenaSql;
-        }
+        ////public string ConsultaSqlPeriodosVacaciones()
+        ////{
+        ////    string cadenaSql = null;
+        ////    cadenaSql += "SELECT \"perDesdeHasta\" AS Periodo, ";
+        ////    cadenaSql += "\"perDiasPorAnio\" AS DiasXAnio, ";
+        ////    cadenaSql += "\"perDiasPorTomar\" AS DiasXTomar, ";
+        ////    cadenaSql += "\"perDiasPorTomar\" * 0 AS Solicita, ";
+        ////    cadenaSql += "\"perObservaciones\" AS Observaciones ";
+        ////    cadenaSql += "FROM \"VacacionesPeriodos\" ";
+        ////    return cadenaSql;
+        ////}
 
-        public string ConsultaSqlPeriodosDiasAdi()
-        {
-            string cadenaSql = null;
-            cadenaSql += "SELECT \"perId\" AS Id, ";
-            cadenaSql += "\"perDesdeHasta\" AS Periodo, "; 
-            cadenaSql += "\"perDiasPorAnio\" AS DiasXAnio, ";
-            cadenaSql += "\"perDiasPorTomar\" AS DiasXTomar, ";
-            cadenaSql += "\"perObservaciones\" AS Observaciones ";
-            cadenaSql += "FROM \"VacacionesPeriodos\" ";
-            return cadenaSql;
-        }
+        ////public string ConsultaSqlPeriodosDiasAdi()
+        ////{
+        ////    string cadenaSql = null;
+        ////    cadenaSql += "SELECT \"perId\" AS Id, ";
+        ////    cadenaSql += "\"perDesdeHasta\" AS Periodo, "; 
+        ////    cadenaSql += "\"perDiasPorAnio\" AS DiasXAnio, ";
+        ////    cadenaSql += "\"perDiasPorTomar\" AS DiasXTomar, ";
+        ////    cadenaSql += "\"perObservaciones\" AS Observaciones ";
+        ////    cadenaSql += "FROM \"VacacionesPeriodos\" ";
+        ////    return cadenaSql;
+        ////}
 
         public string ConsultaSqlDetalleVacaciones()
         {
@@ -104,15 +106,15 @@ namespace DocumentsManager.Clases
             cadenaSql += "\"Vacaciones\".\"vacFechaSalida\", ";
             cadenaSql += "\"Vacaciones\".\"vacFechaRetorno\", ";
             cadenaSql += "\"Vacaciones\".\"vacDiasPendiente\", ";
+            cadenaSql += "ABS(\"Vacaciones\".\"vacDiasTomados\") AS vacDiasTomados, ";
+            cadenaSql += "\"Vacaciones\".\"vacDiasSaldo\", ";
             cadenaSql += "\"Vacaciones\".\"vacObservaciones\", ";
+            cadenaSql += "\"Empresas\".\"empRuc\", ";
+            cadenaSql += "\"Empresas\".\"empNombre\", ";
             cadenaSql += "\"Vacaciones\".\"vacFechaProceso\" ";
-            //cadenaSql += "\"VacacionesDetalle\".\"dtvPeriodo\", ";
-            //cadenaSql += "\"VacacionesDetalle\".\"dtvDiasPorAnio\", ";
-            //cadenaSql += "\"VacacionesDetalle\".\"dtvDiasPorTomar\", ";
-            //cadenaSql += "\"VacacionesDetalle\".\"dtvDiasTomados\" ";
             cadenaSql += "FROM \"Empleados\" ";
             cadenaSql += "JOIN \"Vacaciones\" ON \"Empleados\".\"eplCedula\" = \"Vacaciones\".\"vacCedula\" ";
-            cadenaSql += "JOIN \"VacacionesDetalle\" ON \"VacacionesDetalle\".\"vacId\" = \"Vacaciones\".\"vacId\" ";
+            cadenaSql += "JOIN \"Empresas\" ON \"Empleados\".\"eplRucPatronal\" = \"Empresas\".\"empRuc\" ";
             return cadenaSql;
         }
 
@@ -144,33 +146,33 @@ namespace DocumentsManager.Clases
             return ds.Tables["tabla"];
         }
 
-        public DataTable MostrarDatosPeriodosVacaciones(string cedula)
-        {
-            conexion.Open();
-            string cadenaSql = ConsultaSqlPeriodosVacaciones();
-            cadenaSql += "WHERE \"perCedula\" = '" + cedula + "' AND \"perDiasPorTomar\" <> 0 ";
-            cadenaSql += "ORDER BY \"perId\" ";
-            NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
-            NpgsqlDataAdapter da = new NpgsqlDataAdapter(cmd);
-            ds = new DataSet();
-            da.Fill(ds, "tabla");
-            conexion.Close();
-            return ds.Tables["tabla"];
-        }
+        ////public DataTable MostrarDatosPeriodosVacaciones(string cedula)
+        ////{
+        ////    conexion.Open();
+        ////    string cadenaSql = ConsultaSqlPeriodosVacaciones();
+        ////    cadenaSql += "WHERE \"perCedula\" = '" + cedula + "' AND \"perDiasPorTomar\" <> 0 ";
+        ////    cadenaSql += "ORDER BY \"perId\" ";
+        ////    NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
+        ////    NpgsqlDataAdapter da = new NpgsqlDataAdapter(cmd);
+        ////    ds = new DataSet();
+        ////    da.Fill(ds, "tabla");
+        ////    conexion.Close();
+        ////    return ds.Tables["tabla"];
+        ////}
 
-        public DataTable MostrarDatosPeriodoDiasAdi(string cedula)
-        {
-            conexion.Open();
-            string cadenaSql = ConsultaSqlPeriodosDiasAdi();
-            cadenaSql += "WHERE \"perCedula\" = '" + cedula + "' AND \"perDiasPorTomar\" > 0";
-            //cadenaSql += "WHERE perCedula = '" + cedula + "'";
-            NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
-            NpgsqlDataAdapter da = new NpgsqlDataAdapter(cmd);
-            ds = new DataSet();
-            da.Fill(ds, "tabla");
-            conexion.Close();
-            return ds.Tables["tabla"];
-        }
+        ////public DataTable MostrarDatosPeriodoDiasAdi(string cedula)
+        ////{
+        ////    conexion.Open();
+        ////    string cadenaSql = ConsultaSqlPeriodosDiasAdi();
+        ////    cadenaSql += "WHERE \"perCedula\" = '" + cedula + "' AND \"perDiasPorTomar\" > 0";
+        ////    //cadenaSql += "WHERE perCedula = '" + cedula + "'";
+        ////    NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
+        ////    NpgsqlDataAdapter da = new NpgsqlDataAdapter(cmd);
+        ////    ds = new DataSet();
+        ////    da.Fill(ds, "tabla");
+        ////    conexion.Close();
+        ////    return ds.Tables["tabla"];
+        ////}
 
         public DataTable MostrarDatosDetalleVacaciones(string dtvId)
         {
@@ -423,30 +425,30 @@ namespace DocumentsManager.Clases
             return lista;
         }
 
-        public static List<PeriodoVacaciones> CargarComboBoxPeriodo(string cedula)
-        {
-            List<PeriodoVacaciones> lista = new List<PeriodoVacaciones>();
-            NpgsqlConnection conexion = ClsObtenerConexion.Conexion();
-            conexion.Open();
-            string cadenaSql = null;
-            cadenaSql += "SELECT \"perId\", \"perDesdeHasta\" AS Periodo ";
-            cadenaSql += "FROM \"VacacionesPeriodos\" ";
-            cadenaSql += "WHERE \"perCedula\" = '" + cedula + "' ";
-            NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
-            NpgsqlDataReader dr = cmd.ExecuteReader();
-            while (dr.Read())
-            {
-                PeriodoVacaciones pPeriodos = new PeriodoVacaciones
-                {
-                    PerId = Convert.ToInt32(dr[0]),
-                    PerDesdeHasta = Convert.ToString(dr[1])
-                };
-                lista.Add(pPeriodos);
-            }
-            dr.Close();
-            conexion.Close();
-            return lista;
-        }
+        ////public static List<PeriodoVacaciones> CargarComboBoxPeriodo(string cedula)
+        ////{
+        ////    List<PeriodoVacaciones> lista = new List<PeriodoVacaciones>();
+        ////    NpgsqlConnection conexion = ClsObtenerConexion.Conexion();
+        ////    conexion.Open();
+        ////    string cadenaSql = null;
+        ////    cadenaSql += "SELECT \"perId\", \"perDesdeHasta\" AS Periodo ";
+        ////    cadenaSql += "FROM \"VacacionesPeriodos\" ";
+        ////    cadenaSql += "WHERE \"perCedula\" = '" + cedula + "' ";
+        ////    NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
+        ////    NpgsqlDataReader dr = cmd.ExecuteReader();
+        ////    while (dr.Read())
+        ////    {
+        ////        PeriodoVacaciones pPeriodos = new PeriodoVacaciones
+        ////        {
+        ////            PerId = Convert.ToInt32(dr[0]),
+        ////            PerDesdeHasta = Convert.ToString(dr[1])
+        ////        };
+        ////        lista.Add(pPeriodos);
+        ////    }
+        ////    dr.Close();
+        ////    conexion.Close();
+        ////    return lista;
+        ////}
 
         public static List<Empleados> CargarComboBoxFiltroRegistroNombre()
         {
@@ -474,40 +476,41 @@ namespace DocumentsManager.Clases
             return lista;
         }
 
-        public static List<PeriodoVacaciones> CargarComboBoxPeriodoVacaciones(string cedula)
-        {
-            List<PeriodoVacaciones> lista = new List<PeriodoVacaciones>();
-            NpgsqlConnection conexion = ClsObtenerConexion.Conexion();
-            conexion.Open();
-            string cadenaSql = null;
-            cadenaSql += "SELECT \"perId\", \"perDesdeHasta\"||' | '||\"perDiasPorTomar\" AS DiasPorTomar ";
-            cadenaSql += "FROM \"VacacionesPeriodos\" ";
-            cadenaSql += "WHERE \"perCedula\" = '" + cedula + "' AND \"perDiasPorTomar\" > 0 ";
-            cadenaSql += "ORDER BY \"perId\" ";
-            NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
-            NpgsqlDataReader dr = cmd.ExecuteReader();
-            while (dr.Read())
-            {
-                PeriodoVacaciones pPeriodoVacaciones = new PeriodoVacaciones
-                {
-                    PerId = Convert.ToInt32(dr[0]),
-                    PerDesdeHasta = Convert.ToString(dr[1])
-                };
-                lista.Add(pPeriodoVacaciones);
-            }
-            dr.Close();
-            conexion.Close();
-            return lista;
-        }
+        ////public static List<PeriodoVacaciones> CargarComboBoxPeriodoVacaciones(string cedula)
+        ////{
+        ////    List<PeriodoVacaciones> lista = new List<PeriodoVacaciones>();
+        ////    NpgsqlConnection conexion = ClsObtenerConexion.Conexion();
+        ////    conexion.Open();
+        ////    string cadenaSql = null;
+        ////    cadenaSql += "SELECT \"perId\", \"perDesdeHasta\"||' | '||\"perDiasPorTomar\" AS DiasPorTomar ";
+        ////    cadenaSql += "FROM \"VacacionesPeriodos\" ";
+        ////    cadenaSql += "WHERE \"perCedula\" = '" + cedula + "' AND \"perDiasPorTomar\" > 0 ";
+        ////    cadenaSql += "ORDER BY \"perId\" ";
+        ////    NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
+        ////    NpgsqlDataReader dr = cmd.ExecuteReader();
+        ////    while (dr.Read())
+        ////    {
+        ////        PeriodoVacaciones pPeriodoVacaciones = new PeriodoVacaciones
+        ////        {
+        ////            PerId = Convert.ToInt32(dr[0]),
+        ////            PerDesdeHasta = Convert.ToString(dr[1])
+        ////        };
+        ////        lista.Add(pPeriodoVacaciones);
+        ////    }
+        ////    dr.Close();
+        ////    conexion.Close();
+        ////    return lista;
+        ////}
 
         public bool InsertarVacaciones(string secId,
                                        string vacCedula,
                                        DateTime vacFechaSalida,
                                        DateTime vacFechaRetorno,
-                                       string vacDiasPendientes,
+                                       string vacDiasPendiente,
                                        string vacDiasTomados,
                                        string vacObservaciones,
-                                       int totalDP)
+                                       Decimal totalDP, 
+                                       bool diasAdi)
         {
             conexion.Open();
             cadenaSql = null;
@@ -516,24 +519,45 @@ namespace DocumentsManager.Clases
             cadenaSql += "\"vacCedula\", ";
             cadenaSql += "\"vacFechaSalida\", ";
             cadenaSql += "\"vacFechaRetorno\", ";
-            cadenaSql += "\"vacDiasPendientes\", ";
+            cadenaSql += "\"vacDiasPendiente\", ";
             cadenaSql += "\"vacDiasTomados\", ";
+            cadenaSql += "\"vacDiasSaldo\", ";
             cadenaSql += "\"vacObservaciones\", ";
             cadenaSql += "\"vacFechaProceso\" ";
             cadenaSql += ") ";
             cadenaSql += "VALUES('";
             cadenaSql += secId + "', '";
             cadenaSql += vacCedula + "', '";
-            cadenaSql += vacFechaSalida.ToString() + "', '";
-            cadenaSql += vacFechaRetorno.ToString() + "', '";
-            cadenaSql += vacDiasPendientes + "', '";
-            cadenaSql += Convert.ToInt32(vacDiasTomados) * -1 + "', '";
+
+            if (diasAdi)
+            {
+                cadenaSql += Convert.ToDateTime("1900/01/01") + "', '";
+                cadenaSql += Convert.ToDateTime("1900/01/01") + "', '";
+            }
+            else
+            {
+                cadenaSql += vacFechaSalida.ToString() + "', '";
+                cadenaSql += vacFechaRetorno.ToString() + "', '";
+            }
+
+            cadenaSql += vacDiasPendiente + "', '";
+
+            if (diasAdi)
+            {
+                cadenaSql += Convert.ToDecimal(vacDiasTomados) + "', '";
+                cadenaSql += totalDP + "', '";
+            }
+            else
+            {
+                cadenaSql += Convert.ToDecimal(vacDiasTomados) * -1 + "', '";
+                cadenaSql += totalDP + "', '";
+            }
             cadenaSql += vacObservaciones + "', '";
             cadenaSql += DateTime.Today + "'";
             cadenaSql += "); ";
             cadenaSql += "UPDATE \"Empleados\" SET ";
-            cadenaSql += "\"eplDiasPendiente\" = '" + Convert.ToInt32(totalDP) + "' ";
-            cadenaSql += "WHERE \"eplCedula\" = '" + vacCedula + "';";
+            cadenaSql += "\"eplDiasPendiente\" = " + Convert.ToDecimal(totalDP);
+            cadenaSql += " WHERE \"eplCedula\" = '" + vacCedula + "';";
             NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
             int filasAfectadas = cmd.ExecuteNonQuery();
             conexion.Close();
@@ -543,44 +567,45 @@ namespace DocumentsManager.Clases
                 return false;
         }
 
-        //public bool InsertarVacacionesDetalle(string dtvId,
-        //                                      string secId,
-        //                                      string dtvPeriodo,
-        //                                      string dtvDiasPorAnio,
-        //                                      string dtvDiasPorTomar,
-        //                                      string dtvDiasTomados,
-        //                                      string cedula)
-        //{
-        //    conexion.Open();
-        //    cadenaSql = null;
-        //    cadenaSql += "INSERT INTO \"VacacionesDetalle\" (";
-        //    cadenaSql += "\"dtvId\", ";
-        //    cadenaSql += "\"vacId\", ";
-        //    cadenaSql += "\"dtvPeriodo\", ";
-        //    cadenaSql += "\"dtvDiasPorAnio\", ";
-        //    cadenaSql += "\"dtvDiasPorTomar\", ";
-        //    cadenaSql += "\"dtvDiasTomados\" ";
-        //    cadenaSql += ") ";
-        //    cadenaSql += "VALUES('";
-        //    cadenaSql += dtvId + "', '";
-        //    cadenaSql += secId + "', '";
-        //    cadenaSql += dtvPeriodo + "', '";
-        //    cadenaSql += dtvDiasPorAnio + "', '";
-        //    cadenaSql += dtvDiasPorTomar + "', '";
-        //    cadenaSql += dtvDiasTomados + "'";
-        //    cadenaSql += "); ";
-        //    cadenaSql += "UPDATE \"VacacionesPeriodos\" SET ";
-        //    cadenaSql += "\"perDiasPorTomar\" = \"perDiasPorTomar\" - '" + Convert.ToInt32(dtvDiasTomados) + "' ";
-        //    cadenaSql += "WHERE \"perDesdeHasta\" = '" + dtvPeriodo + "' AND ";
-        //    cadenaSql += "\"perCedula\" = '" + cedula + "';" ;
-        //    NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
-        //    int filasAfectadas = cmd.ExecuteNonQuery();
-        //    conexion.Close();
-        //    if (filasAfectadas > 0)
-        //        return true;
-        //    else
-        //        return false;
-        //}
+
+        ////public bool InsertarVacacionesDetalle(string dtvId,
+        ////                                      string secId,
+        ////                                      string dtvPeriodo,
+        ////                                      string dtvDiasPorAnio,
+        ////                                      string dtvDiasPorTomar,
+        ////                                      string dtvDiasTomados,
+        ////                                      string cedula)
+        ////{
+        ////    conexion.Open();
+        ////    cadenaSql = null;
+        ////    cadenaSql += "INSERT INTO \"VacacionesDetalle\" (";
+        ////    cadenaSql += "\"dtvId\", ";
+        ////    cadenaSql += "\"vacId\", ";
+        ////    cadenaSql += "\"dtvPeriodo\", ";
+        ////    cadenaSql += "\"dtvDiasPorAnio\", ";
+        ////    cadenaSql += "\"dtvDiasPorTomar\", ";
+        ////    cadenaSql += "\"dtvDiasTomados\" ";
+        ////    cadenaSql += ") ";
+        ////    cadenaSql += "VALUES('";
+        ////    cadenaSql += dtvId + "', '";
+        ////    cadenaSql += secId + "', '";
+        ////    cadenaSql += dtvPeriodo + "', '";
+        ////    cadenaSql += dtvDiasPorAnio + "', '";
+        ////    cadenaSql += dtvDiasPorTomar + "', '";
+        ////    cadenaSql += dtvDiasTomados + "'";
+        ////    cadenaSql += "); ";
+        ////    cadenaSql += "UPDATE \"VacacionesPeriodos\" SET ";
+        ////    cadenaSql += "\"perDiasPorTomar\" = \"perDiasPorTomar\" - '" + Convert.ToInt32(dtvDiasTomados) + "' ";
+        ////    cadenaSql += "WHERE \"perDesdeHasta\" = '" + dtvPeriodo + "' AND ";
+        ////    cadenaSql += "\"perCedula\" = '" + cedula + "';" ;
+        ////    NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
+        ////    int filasAfectadas = cmd.ExecuteNonQuery();
+        ////    conexion.Close();
+        ////    if (filasAfectadas > 0)
+        ////        return true;
+        ////    else
+        ////        return false;
+        ////}
 
         //public bool InsertarVacacionesPeriodos(string perId,
         //                               string perDesdeHasta,
@@ -619,15 +644,15 @@ namespace DocumentsManager.Clases
         //}
 
         public bool Actualizar(string vacId,
-                       DateTime vacFechaSalida,
-                       DateTime vacFechaRetorno,
+                       //DateTime vacFechaSalida,
+                       //DateTime vacFechaRetorno,
                        string vacObservaciones)
         {
             conexion.Open();
             cadenaSql = null;
             cadenaSql += "UPDATE \"Vacaciones\" SET ";
-            cadenaSql += "\"vacFechaSalida\" = '" + vacFechaSalida.ToString() + "', ";
-            cadenaSql += "\"vacFechaRetorno\" = '" + vacFechaRetorno.ToString() + "', ";
+            //cadenaSql += "\"vacFechaSalida\" = '" + vacFechaSalida.ToString() + "', ";
+            //cadenaSql += "\"vacFechaRetorno\" = '" + vacFechaRetorno.ToString() + "', ";
             cadenaSql += "\"vacObservaciones\" = '" + vacObservaciones + "' ";
             cadenaSql += "WHERE \"vacId\" = '" + vacId + "'";
             NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
@@ -639,46 +664,46 @@ namespace DocumentsManager.Clases
                 return false;
         }
 
-        public bool ActualizarVacacionesPeriodos(string perId,
-                       string perDesdeHasta,
-                       string perDiasPorAnio,
-                       string perDiasPorTomar,
-                       string perObservaciones,
-                       int diasAdiOld,
-                       string cedula)
-        {
-            conexion.Open();
-            cadenaSql = null;
-            cadenaSql += "UPDATE \"VacacionesPeriodos\" SET ";
-            cadenaSql += "\"perDesdeHasta\" = '" + perDesdeHasta + "', ";
-            cadenaSql += "\"perDiasPorAnio\" = '" + perDiasPorAnio + "', ";
-            cadenaSql += "\"perDiasPorTomar\" = '" + perDiasPorTomar + "', ";
-            cadenaSql += "\"perObservaciones\" = '" + perObservaciones + "' ";
-            cadenaSql += "WHERE \"perId\" = '" + perId + "'; ";
-            cadenaSql += "UPDATE \"Empleados\" SET \"eplDiasPendiente\" = \"eplDiasPendiente\" + " + perDiasPorTomar + " - " + diasAdiOld + " WHERE \"eplCedula\" = '" + cedula + "'; ";
-            NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
-            int filasAfectadas = cmd.ExecuteNonQuery();
-            conexion.Close();
-            if (filasAfectadas > 0)
-                return true;
-            else
-                return false;
-        }
+        //public bool ActualizarVacacionesPeriodos(string perId,
+        //               string perDesdeHasta,
+        //               string perDiasPorAnio,
+        //               string perDiasPorTomar,
+        //               string perObservaciones,
+        //               int diasAdiOld,
+        //               string cedula)
+        //{
+        //    conexion.Open();
+        //    cadenaSql = null;
+        //    cadenaSql += "UPDATE \"VacacionesPeriodos\" SET ";
+        //    cadenaSql += "\"perDesdeHasta\" = '" + perDesdeHasta + "', ";
+        //    cadenaSql += "\"perDiasPorAnio\" = '" + perDiasPorAnio + "', ";
+        //    cadenaSql += "\"perDiasPorTomar\" = '" + perDiasPorTomar + "', ";
+        //    cadenaSql += "\"perObservaciones\" = '" + perObservaciones + "' ";
+        //    cadenaSql += "WHERE \"perId\" = '" + perId + "'; ";
+        //    cadenaSql += "UPDATE \"Empleados\" SET \"eplDiasPendiente\" = \"eplDiasPendiente\" + " + perDiasPorTomar + " - " + diasAdiOld + " WHERE \"eplCedula\" = '" + cedula + "'; ";
+        //    NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
+        //    int filasAfectadas = cmd.ExecuteNonQuery();
+        //    conexion.Close();
+        //    if (filasAfectadas > 0)
+        //        return true;
+        //    else
+        //        return false;
+        //}
 
-        public bool EliminarDiasAdicionales(string perId, string cedula, Int32 diasAdi)
-        {
-            conexion.Open();
-            cadenaSql = null;
-            cadenaSql += "DELETE FROM \"VacacionesPeriodos\" WHERE \"perId\" = " + perId + "; ";
-            cadenaSql += "UPDATE \"Empleados\" SET \"eplDiasPendiente\" = \"eplDiasPendiente\" - " + diasAdi + " WHERE \"eplCedula\" = '" + cedula + "'; ";
-            NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
-            int filasAfectadas = cmd.ExecuteNonQuery();
-            conexion.Close();
-            if (filasAfectadas > 0)
-                return true;
-            else
-                return false;
-        }
+        ////public bool EliminarDiasAdicionales(string perId, string cedula, Int32 diasAdi)
+        ////{
+        ////    conexion.Open();
+        ////    cadenaSql = null;
+        ////    cadenaSql += "DELETE FROM \"VacacionesPeriodos\" WHERE \"perId\" = " + perId + "; ";
+        ////    cadenaSql += "UPDATE \"Empleados\" SET \"eplDiasPendiente\" = \"eplDiasPendiente\" - " + diasAdi + " WHERE \"eplCedula\" = '" + cedula + "'; ";
+        ////    NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
+        ////    int filasAfectadas = cmd.ExecuteNonQuery();
+        ////    conexion.Close();
+        ////    if (filasAfectadas > 0)
+        ////        return true;
+        ////    else
+        ////        return false;
+        ////}
 
         public void RecalcularVacaciones()
         {

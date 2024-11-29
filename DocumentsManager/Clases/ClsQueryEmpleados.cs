@@ -1,11 +1,44 @@
 ﻿using Npgsql;
 using System;
+using System.Collections.Generic;
 using System.Data;
 
 namespace DocumentsManager.Clases
 {
     class ClsQueryEmpleados
     {
+        public class Empresas
+        {
+            public int EmpId { get; set; }
+            public string EmpNombre { get; set; }
+        }
+
+        public static List<Empresas> CargarComboBoxEmpresas()
+        {
+            List<Empresas> lista = new List<Empresas>();
+            NpgsqlConnection conexion = ClsObtenerConexion.Conexion();
+            conexion.Open();
+            string cadenaSql = null;
+            cadenaSql += "SELECT \"empId\", \"empRuc\"||' - '||\"empNombre\" AS NombreDeLaEmpresa ";
+            cadenaSql += "FROM \"Empresas\" ";
+            //cadenaSql += "ORDER BY SUBSTR(empNombre, POSITION(' - ' IN empNombre))";
+            NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
+            NpgsqlDataReader dr = cmd.ExecuteReader();
+            while (dr.Read())
+            {
+                Empresas pEmpresas = new Empresas
+                {
+                    EmpId = Convert.ToInt32(dr[0]),
+                    EmpNombre = Convert.ToString(dr[1])
+                };
+                lista.Add(pEmpresas);
+            }
+            dr.Close();
+            conexion.Close();
+            //cb.SelectedIndex = 1;
+            return lista;
+        }
+
         string cadenaSql;
         readonly NpgsqlConnection conexion = ClsObtenerConexion.Conexion();
         private DataSet ds;
@@ -14,8 +47,9 @@ namespace DocumentsManager.Clases
         {
             conexion.Open();
             string cadenaSql = null;
-            cadenaSql += "SELECT \"eplId\" AS EmpId, \"eplCedula\" AS Cedula, \"eplNombre\" AS NombreDelEmpleado, \"eplFechaEntrada\" AS FechaEntrada, \"eplEstado\" AS Estado ";
+            cadenaSql += "SELECT \"eplId\" AS EplId, \"eplCedula\" AS Cedula, \"eplNombre\" AS NombreDelEmpleado, \"eplFechaEntrada\" AS FechaEntrada, \"eplEstado\" AS Estado, \"eplRucPatronal\" AS RucPatronal, \"empNombre\" AS Patrono ";
             cadenaSql += "FROM \"Empleados\" ";
+            cadenaSql += "INNER JOIN \"Empresas\" ON \"Empleados\".\"eplRucPatronal\" = \"Empresas\".\"empRuc\" "; ;
             cadenaSql += "ORDER BY \"eplNombre\" ";
             NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
             NpgsqlDataAdapter da = new NpgsqlDataAdapter(cmd);
@@ -29,8 +63,9 @@ namespace DocumentsManager.Clases
         {
             conexion.Open();
             string cadenaSql = null;
-            cadenaSql += "SELECT \"eplId\" AS EmpId, \"eplCedula\" AS Cedula, \"eplNombre\" AS NombreDelEmpleado, \"eplFechaEntrada\" AS FechaEntrada, \"eplEstado\" AS Estado ";
+            cadenaSql += "SELECT \"eplId\" AS EplId, \"eplCedula\" AS Cedula, \"eplNombre\" AS NombreDelEmpleado, \"eplFechaEntrada\" AS FechaEntrada, \"eplEstado\" AS Estado, \"eplRucPatronal\" AS RucPatronal, \"empNombre\" AS Patrono ";
             cadenaSql += "FROM \"Empleados\" ";
+            cadenaSql += "INNER JOIN \"Empresas\" ON \"Empleados\".\"eplRucPatronal\" = \"Empresas\".\"empRuc\" "; ;
             if (nombre != "")
             {
                 cadenaSql += "WHERE \"eplNombre\" ILIKE '%{0}%' ";
@@ -59,7 +94,7 @@ namespace DocumentsManager.Clases
             return secId;
         }
 
-        public bool Insertar(string empId, string empCedula, string empNombre, string empFechaEntrada, string empEstado)
+        public bool Insertar(string eplId, string eplCedula, string eplNombre, string eplFechaEntrada, string eplEstado, string eplRucPatronal)
         {
             conexion.Open();
             cadenaSql = null;
@@ -68,14 +103,16 @@ namespace DocumentsManager.Clases
             cadenaSql += "\"eplCedula\", ";
             cadenaSql += "\"eplNombre\", ";
             cadenaSql += "\"eplFechaEntrada\", ";
+            cadenaSql += "\"eplRucPatronal\", ";
             cadenaSql += "\"eplEstado\" ";
             cadenaSql += ")";
             cadenaSql += "VALUES('";
-            cadenaSql += empId + "', '";
-            cadenaSql += empCedula + "', '";
-            cadenaSql += empNombre + "', '";
-            cadenaSql += empFechaEntrada.ToString() + "', '";
-            cadenaSql += empEstado + "')";
+            cadenaSql += eplId + "', '";
+            cadenaSql += eplCedula + "', '";
+            cadenaSql += eplNombre + "', '";
+            cadenaSql += eplFechaEntrada.ToString() + "', '";
+            cadenaSql += eplRucPatronal + "', '";
+            cadenaSql += eplEstado + "')";
             NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
             int filasAfectadas = cmd.ExecuteNonQuery();
             conexion.Close();
@@ -98,16 +135,17 @@ namespace DocumentsManager.Clases
                 return false;
         }
 
-        public bool Actualizar(string empId, string empCedula, string empNombre, DateTime empFechaEntrada, string empEstado)
+        public bool Actualizar(string eplId, string eplCedula, string eplNombre, DateTime eplFechaEntrada, string eplEstado, string eplRucPatronal)
         {
             conexion.Open();
             cadenaSql = null;
             cadenaSql += "UPDATE \"Empleados\" SET ";
-            cadenaSql += "\"eplCedula\" = '" + empCedula + "', ";
-            cadenaSql += "\"eplNombre\" = '" + empNombre + "', ";
-            cadenaSql += "\"eplFechaEntrada\" = '" + empFechaEntrada.ToString() + "', ";
-            cadenaSql += "\"eplEstado\" = '" + empEstado + "' ";
-            cadenaSql += "WHERE \"eplId\" = '" + empId + "'";
+            cadenaSql += "\"eplCedula\" = '" + eplCedula + "', ";
+            cadenaSql += "\"eplNombre\" = '" + eplNombre + "', ";
+            cadenaSql += "\"eplFechaEntrada\" = '" + eplFechaEntrada.ToString() + "', ";
+            cadenaSql += "\"eplRucPatronal\" = '" + eplRucPatronal.ToString() + "', ";
+            cadenaSql += "\"eplEstado\" = '" + eplEstado + "' ";
+            cadenaSql += "WHERE \"eplId\" = '" + eplId + "'";
             NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
             int filasAfectadas = cmd.ExecuteNonQuery();
             conexion.Close();

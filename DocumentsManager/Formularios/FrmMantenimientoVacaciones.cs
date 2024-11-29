@@ -60,15 +60,18 @@ namespace DocumentsManager.Formularios
             DtpRegistroFechaSalida.Value = DateTime.Today;
             DtpDetalleFechaSalida.Value = DateTime.Today;
             DtpDetalleFechaRetorno.Value = DateTime.Today;
+            TxtDiasAdicionales.Text = "";
 
             sql.RecalcularVacaciones();
 
             DgvResumenVacaciones.DataSource = sql.MostrarDatosResumenVacaciones();
 
-            DgvDetalleVacaciones.DataSource = sql.MostrarDatosVacaciones();
+            //DgvDetalleVacaciones.DataSource = sql.MostrarDatosVacaciones();
 
-            BtnDiasAdiGrabar.Visible = false;
-            BtnDiasAdiCancelar.Visible = true;
+            BtnDiasAdiImprimir.Visible = false;
+            BtnDiasAdiCancelar.Visible = false;
+            TxtDiasAdiObservaciones.Enabled = false;
+            TxtDiasAdicionales.Enabled = false;
         }
 
         private void BtnFiltroEmpleadoBuscar_Click(object sender, EventArgs e)
@@ -90,7 +93,7 @@ namespace DocumentsManager.Formularios
             {
                 DtpRegistroFechaSalida.Enabled = true;
                 DtpRegistroFechaRetorno.Enabled = true;
-                BtnImprimirSolicitud.Visible = true;
+                //BtnImprimirSolicitud.Visible = true;
 
                 string[] ced = CmbSolicitudNombre.Text.ToString().Trim().Split('-');
                 cedula = ced[0].Trim();
@@ -126,15 +129,15 @@ namespace DocumentsManager.Formularios
             DialogResult resp = MessageBox.Show("Confirma la impresión de la Solicitud de Vacaciiones..., una vez impreso NO se podra Anular...?", "Advertencia!", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (resp == DialogResult.Yes)
             {
-                int sumaDT = Convert.ToInt32(TxtRegistroDiasPorTomar.Text.Trim());
-                int sumaDxT = Convert.ToInt32(TxtRegistroDiasTomados.Text.Trim());
+                Decimal sumaDxT = Convert.ToDecimal(TxtRegistroDiasPorTomar.Text.Trim());
+                Decimal sumaDT = Convert.ToDecimal(TxtRegistroDiasTomados.Text.Trim());
 
                 //foreach (DataGridViewRow row in DgvRegistroVacaciones.Rows)
                 //{
                 //    sumaDxT += Convert.ToInt32(row.Cells[2].Value);
                 //    sumaDT += Convert.ToInt32(row.Cells[3].Value);
                 //}
-                int totalDP = sumaDxT - sumaDT;
+                Decimal totalDP = sumaDxT - sumaDT;
 
                 //Grabar datos del Grid en la BDD
                 string secMax = sql.SecuenciaIdVacaciones();
@@ -144,6 +147,7 @@ namespace DocumentsManager.Formularios
                 string[] ced = CmbSolicitudNombre.Text.ToString().Trim().Split('-');
                 string cedula = ced[0].Trim();
                 string nombre = ced[1].Trim();
+                bool diasAdi = false;
 
                 try
                 {
@@ -154,26 +158,8 @@ namespace DocumentsManager.Formularios
                                             TxtRegistroDiasPorTomar.Text.Trim(),
                                             TxtRegistroDiasTomados.Text.Trim(),
                                             TxtRegistroObservaciones.Text.Trim(),
-                                            totalDP);
+                                            totalDP, diasAdi);
 
-                    //foreach (DataGridViewRow row in DgvRegistroVacaciones.Rows)
-                    //{
-                    //    if (Convert.ToInt32(row.Cells[3].Value) > 0)
-                    //    {
-                    //        string secMaxDet = sql.SecuenciaIdVacacionesDetalle();
-                    //        Int32 secNewDet = Convert.ToInt32(secMaxDet) + 1;
-
-                    //        sql.InsertarVacacionesDetalle(secNewDet.ToString(),
-                    //                                        secNew.ToString(),
-                    //                                        Convert.ToString(row.Cells[0].Value),
-                    //                                        Convert.ToInt32(row.Cells[1].Value).ToString(),
-                    //                                        Convert.ToInt32(row.Cells[2].Value).ToString(),
-                    //                                        Convert.ToInt32(row.Cells[3].Value).ToString(),
-                    //                                        cedula);
-                    //    }
-                    //}
-
-                    //MessageBox.Show("Datos Insertados OK... Generando el reporte de Solicitud de Vacaciones", "Inserción", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 catch (Exception)
                 {
@@ -196,16 +182,15 @@ namespace DocumentsManager.Formularios
                         EplNombre = Convert.ToString(tablaResultado.Rows[i]["eplNombre"]),
                         EplFechaEntrada = Convert.ToDateTime(tablaResultado.Rows[i]["eplFechaEntrada"]),
                         EplAniosAntiguedad = Convert.ToString(tablaResultado.Rows[i]["eplAniosAntiguedad"]),
-                        //EplDiasPendiente = Convert.ToInt32(tablaResultado.Rows[i]["eplDiasPendiente"]),
                         VacFechaSalida = Convert.ToDateTime(tablaResultado.Rows[i]["vacFechaSalida"]),
                         VacFechaRetorno = Convert.ToDateTime(tablaResultado.Rows[i]["vacFechaRetorno"]),
-                        VacDiasPendiente = Convert.ToInt32(tablaResultado.Rows[i]["vacDiasPendiente"]),
+                        VacDiasPendiente = Convert.ToDecimal(tablaResultado.Rows[i]["vacDiasPendiente"]),
+                        VacDiasTomados = Convert.ToDecimal(tablaResultado.Rows[i]["vacDiasTomados"]),
+                        VacDiasSaldo = Convert.ToDecimal(tablaResultado.Rows[i]["vacDiasSaldo"]),
                         VacObservaciones = Convert.ToString(tablaResultado.Rows[i]["vacObservaciones"]),
+                        EmpRuc = Convert.ToString(tablaResultado.Rows[i]["empRuc"]),
+                        EmpNombre = Convert.ToString(tablaResultado.Rows[i]["empNombre"]),
                         VacFechaProceso = Convert.ToDateTime(tablaResultado.Rows[i]["vacFechaProceso"]),
-                        ////DtvPeriodo = Convert.ToString(tablaResultado.Rows[i]["dtvPeriodo"]),
-                        ////DtvDiasPorAnio = Convert.ToInt32(tablaResultado.Rows[i]["dtvDiasPorAnio"]),
-                        ////DtvDiasPorTomar = Convert.ToInt32(tablaResultado.Rows[i]["dtvDiasPorTomar"]),
-                        ////DtvDiasTomados = Convert.ToInt32(tablaResultado.Rows[i]["dtvDiasTomados"])
                     };
 
                     rpt.DatosVS.Add(data);
@@ -224,7 +209,7 @@ namespace DocumentsManager.Formularios
             {
                 TimeSpan dias = DtpRegistroFechaRetorno.Value - DtpRegistroFechaSalida.Value;
                 TxtRegistroDiasTomados.Text = (dias.Days).ToString();
-                if (Convert.ToInt32(dias.Days) > Convert.ToInt32(TxtRegistroDiasPorTomar.Text))
+                if (Convert.ToDecimal(dias.Days) > Convert.ToDecimal(TxtRegistroDiasPorTomar.Text))
                 {
                     MessageBox.Show("Los Dias Solicitados sobrepasan a los Dias por Tomar...", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     //DtpRegistroFechaSalida.Focus();
@@ -243,7 +228,7 @@ namespace DocumentsManager.Formularios
             {
                 TimeSpan dias = DtpRegistroFechaRetorno.Value - DtpRegistroFechaSalida.Value;
                 TxtRegistroDiasTomados.Text = (dias.Days).ToString();
-                if (Convert.ToInt32(dias.Days) > Convert.ToInt32(TxtRegistroDiasPorTomar.Text))
+                if (Convert.ToDecimal(dias.Days) > Convert.ToDecimal(TxtRegistroDiasPorTomar.Text))
                 {
                     MessageBox.Show("Los Dias Solicitados sobrepasan a los Dias por Tomar...", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     //DtpRegistroFechaRetorno.Focus();
@@ -287,31 +272,33 @@ namespace DocumentsManager.Formularios
                     //int indexreg = CmbSolicitudNombre.FindString(Convert.ToString(fila.Cells[1].Value).Trim());
                     //CmbSolicitudNombre.SelectedIndex = indexreg;
                     //DtpDetalleFechaEntrada.Value = Convert.ToDateTime(fila.Cells[3].Value);
-                    //DtpDetalleFechaSalida.Value = Convert.ToDateTime(fila.Cells[4].Value);
-                    //DtpDetalleFechaRetorno.Value = Convert.ToDateTime(fila.Cells[5].Value);
-                    //TxtDetalleDiasTomados.Text = Convert.ToString(fila.Cells[6].Value);
-                    TxtDetalleObservaciones.Text = Convert.ToString(fila.Cells[7].Value);
-                    //TxtDetalleAniosAntiguedad.Text = Convert.ToString(fila.Cells[8].Value);
-                    //TxtDetalleDiasPorAnio.Text = Convert.ToString(fila.Cells[9].Value);
-                    //TxtDetalleDiasPorTomar.Text = Convert.ToString(fila.Cells[10].Value);
-                    TimeSpan dias = DtpDetalleFechaRetorno.Value - DtpDetalleFechaSalida.Value;
-                    TxtDetalleTotalDias.Text = (dias.Days).ToString();
+                    DtpDetalleFechaSalida.Value = Convert.ToDateTime(fila.Cells[4].Value);
+                    DtpDetalleFechaRetorno.Value = Convert.ToDateTime(fila.Cells[5].Value);
+                    TxtDetalleDiasPendiente.Text = Convert.ToString(fila.Cells[6].Value);
+                    TxtDetalleDiasTomados.Text = Convert.ToString(fila.Cells[7].Value);
+                    TxtDetalleDiasSaldo.Text = Convert.ToString(fila.Cells[7].Value);
+                    TxtDetalleObservaciones.Text = Convert.ToString(fila.Cells[9].Value);
+                    //TxtDetalleAniosAntiguedad.Text = Convert.ToString(fila.Cells[10].Value);
+                    //TxtDetalleDiasPorAnio.Text = Convert.ToString(fila.Cells[11].Value);
+                    //TxtDetalleDiasPorTomar.Text = Convert.ToString(fila.Cells[12].Value);
+                    //TimeSpan dias = DtpDetalleFechaRetorno.Value - DtpDetalleFechaSalida.Value;
+                    //TxtDetalleTotalDias.Text = (dias.Days).ToString();
 
                     //Limpiar el Grid
-                    DgvDetallePeriodos.Rows.Clear();
+                    //DgvDetallePeriodos.Rows.Clear();
 
                     //Carga el Grid con los datos del periodo(s)
-                    DataTable tablaCargada = sql.MostrarDatosDetalleVacaciones(TxtDetalleId.Text.Trim());
+                    ////DataTable tablaCargada = sql.MostrarDatosDetalleVacaciones(TxtDetalleId.Text.Trim());
 
-                    foreach (DataRow item in tablaCargada.Rows)
-                    {
-                        int n = DgvDetallePeriodos.Rows.Add();
-                        DgvDetallePeriodos.Rows[n].Cells[0].Value = item[0].ToString();
-                        DgvDetallePeriodos.Rows[n].Cells[1].Value = item[1].ToString();
-                        DgvDetallePeriodos.Rows[n].Cells[2].Value = item[2].ToString();
-                        DgvDetallePeriodos.Rows[n].Cells[3].Value = item[3].ToString();
-                        DgvDetallePeriodos.Rows[n].Cells[4].Value = item[4].ToString();
-                    }
+                    ////foreach (DataRow item in tablaCargada.Rows)
+                    ////{
+                    ////    int n = DgvDetallePeriodos.Rows.Add();
+                    ////    DgvDetallePeriodos.Rows[n].Cells[0].Value = item[0].ToString();
+                    ////    DgvDetallePeriodos.Rows[n].Cells[1].Value = item[1].ToString();
+                    ////    DgvDetallePeriodos.Rows[n].Cells[2].Value = item[2].ToString();
+                    ////    DgvDetallePeriodos.Rows[n].Cells[3].Value = item[3].ToString();
+                    ////    DgvDetallePeriodos.Rows[n].Cells[4].Value = item[4].ToString();
+                    ////}
                 }
                 else
                 {
@@ -319,66 +306,9 @@ namespace DocumentsManager.Formularios
                 }
 
                 BtnDetalleModificar.Visible = true;
-                BtnDetalleGrabar.Visible = true;
+                //BtnDetalleGrabar.Visible = true;
                 BtnDetalleCancelar.Visible = true;
-                BtnImprimirSolicitud.Visible = true;
-            }
-        }
-
-        private void TxtRegistroDiasTomados_TextChanged(object sender, EventArgs e)
-        {
-            if (TxtRegistroDiasTomados.Text.Trim() != "" && TxtRegistroDiasTomados.Text.Trim() != "0")
-            {
-                ////int sumaDT = 0;
-                ////int sumaDxT = 0;
-
-                //Limpiar el Grid
-                ////DgvRegistroVacaciones.Rows.Clear();
-
-                //Carga el Grid con los datos del periodo(s)
-                ////DataTable tablaCargada = sql.MostrarDatosPeriodosVacaciones(cedula);
-                ////var rangoDias = Convert.ToInt32(TxtRegistroDiasTomados.Text);
-
-                ////foreach (DataRow item in tablaCargada.Rows)
-                ////{
-                ////    int n = DgvRegistroVacaciones.Rows.Add();
-                ////    DgvRegistroVacaciones.Rows[n].Cells[0].Value = item[0].ToString();
-                ////    DgvRegistroVacaciones.Rows[n].Cells[1].Value = item[1].ToString();
-                ////    DgvRegistroVacaciones.Rows[n].Cells[2].Value = item[2].ToString();
-                ////    if (rangoDias > 0)
-                ////    {
-                ////        if (rangoDias >= Convert.ToInt32(item[2]))
-                ////        {
-                ////            DgvRegistroVacaciones.Rows[n].Cells[3].Value = item[2].ToString();
-                ////            rangoDias -= Convert.ToInt32(item[2]);
-                ////        }
-                ////        else
-                ////        {
-                ////            DgvRegistroVacaciones.Rows[n].Cells[3].Value = rangoDias.ToString();
-                ////            rangoDias -= Convert.ToInt32(item[2]);
-                ////        }
-                ////    }
-                ////    else
-                ////        DgvRegistroVacaciones.Rows[n].Cells[3].Value = 0;
-                ////    DgvRegistroVacaciones.Rows[n].Cells[4].Value = item[4].ToString();
-                ////}
-
-                ////foreach (DataGridViewRow row in DgvRegistroVacaciones.Rows)
-                ////{
-                ////    sumaDxT += Convert.ToInt32(row.Cells[2].Value);
-                ////    sumaDT += Convert.ToInt32(row.Cells[3].Value);
-                ////}
-
-                if (Convert.ToInt32(TxtRegistroDiasTomados.Text.Trim()) > 0)
-                {
-                    //TxtRegistroDiasPorTomar.Text = (sumaDxT - sumaDT).ToString();
-                    BtnImprimirSolicitud.Visible = true;
-                }
-                else
-                {
-                    //TxtRegistroDiasPorTomar.Text = (sumaDxT - sumaDT).ToString();
-                    BtnImprimirSolicitud.Visible = false;
-                }
+                //BtnImprimirSolicitud.Visible = true;
             }
         }
 
@@ -421,14 +351,16 @@ namespace DocumentsManager.Formularios
                         _ = ant.Split(' ');
                         //TxtRegistroAniosAntiguedad.Text = ant.Trim();
                         //DtpRegistroFechaEntrada.Value = Convert.ToDateTime(Row.Cells["Entrada"].Value);
-                        TxtRegistroDiasAdiPorTomar.Text = Convert.ToString(Row.Cells["DiasPendiente"].Value).Trim();
+                        TxtDiasAdiPorTomar.Text = Convert.ToString(Row.Cells["DiasPendiente"].Value).Trim();
                         break;
                     }
                 }
 
                 TxtDiasAdiObservaciones.Enabled = true;
                 TxtDiasAdicionales.Enabled = true;
-                BtnDiasAdiGrabar.Visible = true;
+                TxtDiasAdicionales.Enabled = true;
+                BtnDiasAdiCancelar.Visible = true;
+                //BtnDiasAdiImprimir.Visible = true;
 
                 //Cargar ComboBox de Periodos
                 ////CmbDiasAdiPeriodo.DataSource = ClsQueryVacaciones.CargarComboBoxPeriodo(cedula);
@@ -506,7 +438,7 @@ namespace DocumentsManager.Formularios
             if (DtpDetalleFechaSalida.Value <= DtpDetalleFechaRetorno.Value)
             {
                 TimeSpan dias = DtpDetalleFechaRetorno.Value - DtpDetalleFechaSalida.Value;
-                TxtDetalleTotalDias.Text = (dias.Days).ToString();
+                TxtDetalleDiasPendiente.Text = (dias.Days).ToString();
                 //if (Convert.ToInt32(dias.Days) > Convert.ToInt32(TxtRegistroDiasPorTomar.Text))
                 //{
                 //    MessageBox.Show("El Rango de Fechas sobrepasa a los Dias Tomados...", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -525,7 +457,7 @@ namespace DocumentsManager.Formularios
             if (DtpDetalleFechaRetorno.Value >= DtpDetalleFechaSalida.Value)
             {
                 TimeSpan dias = DtpDetalleFechaRetorno.Value - DtpDetalleFechaSalida.Value;
-                TxtDetalleTotalDias.Text = (dias.Days).ToString();
+                TxtDetalleDiasPendiente.Text = (dias.Days).ToString();
                 //if (Convert.ToInt32(dias.Days) > Convert.ToInt32(TxtRegistroDiasPorTomar.Text))
                 //{
                 //    MessageBox.Show("Dias Solicitados sobrepasa a los Dias Pendientes...", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -571,8 +503,8 @@ namespace DocumentsManager.Formularios
         private void BtnDetalleGrabar_Click(object sender, EventArgs e)
         {
             if (sql.Actualizar(TxtDetalleId.Text,
-                   Convert.ToDateTime(DtpDetalleFechaSalida.Value),
-                   Convert.ToDateTime(DtpDetalleFechaRetorno.Value),
+                   //Convert.ToDateTime(DtpDetalleFechaSalida.Value),
+                   //Convert.ToDateTime(DtpDetalleFechaRetorno.Value),
                    TxtDetalleObservaciones.Text))
             {
                 DgvDetalleVacaciones.DataSource = sql.MostrarDatosVacaciones();
@@ -599,7 +531,7 @@ namespace DocumentsManager.Formularios
             TxtDetalleObservaciones.Text = "";
 
             //Limpiar el Grid
-            DgvDetallePeriodos.Rows.Clear();
+            //DgvDetallePeriodos.Rows.Clear();
 
         }
 
@@ -614,8 +546,8 @@ namespace DocumentsManager.Formularios
                 groupBox1.Enabled = false;
                 DgvDetalleVacaciones.Enabled = false;
 
-                DtpDetalleFechaSalida.Enabled = true;
-                DtpDetalleFechaRetorno.Enabled = true;
+                DtpDetalleFechaSalida.Enabled = false;
+                DtpDetalleFechaRetorno.Enabled = false;
                 TxtDetalleObservaciones.Enabled = true;
 
             }
@@ -627,7 +559,7 @@ namespace DocumentsManager.Formularios
 
         private void BtnDetalleCancelar_Click(object sender, EventArgs e)
         {
-            BtnDetalleModificar.Visible = true;
+            BtnDetalleModificar.Visible = false;
             BtnDetalleGrabar.Visible = false;
             BtnDetalleCancelar.Visible = false;
             groupBox1.Enabled = true;
@@ -640,37 +572,38 @@ namespace DocumentsManager.Formularios
             TxtDetalleId.Text = "";
             DtpDetalleFechaSalida.Value = DateTime.Today;
             DtpDetalleFechaRetorno.Value = DateTime.Today;
-            TxtDetalleTotalDias.Text = "";
+            TxtDetalleDiasPendiente.Text = "";
             TxtDetalleObservaciones.Text = "";
 
             //Limpiar el Grid
-            DgvDetallePeriodos.Rows.Clear();
+            //DgvDetallePeriodos.Rows.Clear();
 
         }
 
-        private void BtnDiasAdiNuevo_Click(object sender, EventArgs e)
-        {
-            opcion = "add";
+        ////private void BtnDiasAdiNuevo_Click(object sender, EventArgs e)
+        ////{
+        ////    opcion = "add";
 
-            BtnDiasAdiGrabar.Visible = true;
-            BtnDiasAdiCancelar.Visible = true;
+        ////    BtnDiasAdiImprimir.Visible = true;
 
-            CmbDiasAdiNombre.Enabled = false;
+        ////    BtnDiasAdiCancelar.Visible = true;
 
-            TxtDiasAdiId.Text = "";
-            ////CmbDiasAdiPeriodo.SelectedIndex = -1;
-            ////TxtDiasAdiDiasXAnio.Text = "";
-            TxtDiasAdicionales.Text = "";
-            TxtDiasAdiObservaciones.Text = "";
+        ////    CmbDiasAdiNombre.Enabled = false;
 
-            ////CmbDiasAdiPeriodo.Enabled = true;
-            ////TxtDiasAdiDiasXAnio.Enabled = false;
-            TxtDiasAdicionales.Enabled = true;
-            TxtDiasAdiObservaciones.Enabled = true;
+        ////    TxtDiasAdiId.Text = "";
+        ////    ////CmbDiasAdiPeriodo.SelectedIndex = -1;
+        ////    ////TxtDiasAdiDiasXAnio.Text = "";
+        ////    TxtDiasAdicionales.Text = "";
+        ////    TxtDiasAdiObservaciones.Text = "";
 
-            ////DgvDiasAdiVacaciones.Enabled = false;
+        ////    ////CmbDiasAdiPeriodo.Enabled = true;
+        ////    ////TxtDiasAdiDiasXAnio.Enabled = false;
+        ////    TxtDiasAdicionales.Enabled = true;
+        ////    TxtDiasAdiObservaciones.Enabled = true;
 
-        }
+        ////    ////DgvDiasAdiVacaciones.Enabled = false;
+
+        ////}
 
         ////private void BtnDiasAdiModificar_Click(object sender, EventArgs e)
         ////{
@@ -750,132 +683,140 @@ namespace DocumentsManager.Formularios
 
         ////}
 
-        private void BtnDiasAdiGrabar_Click(object sender, EventArgs e)
-        {
-            //if (opcion == "add")
-            //{
-                if (CmbDiasAdiNombre.Text.Trim() != "")
-                {
-                    string secMax = sql.SecuenciaIdVacaciones();
-                    int totalDP = 0;
-
-                    Int32 secNew = Convert.ToInt32(secMax) + 1;
-                    string[] ced = CmbDiasAdiNombre.Text.ToString().Trim().Split('-');
-                    var cedula = ced[0].Trim();
-
-                    if (sql.InsertarVacaciones(secNew.ToString(),
-                                     cedula,
-                                     DateTime.Today,
-                                     DateTime.Today,
-                                     TxtRegistroDiasAdiPorTomar.Text.Trim(),
-                                     TxtDiasAdicionales.Text.Trim(),
-                                     TxtDiasAdiObservaciones.Text.Trim(),
-                                     totalDP))
-                    {
-                        //Limpiar el Grid
-                        //DgvDiasAdiVacaciones.Rows.Clear();
-
-                        //Carga el Grid con los datos del periodo(s)
-                        //DataTable tablaCargada = sql.MostrarDatosPeriodoDiasAdi(cedula);
-
-                        ////foreach (DataRow item in tablaCargada.Rows)
-                        ////{
-                        ////    int n = DgvDiasAdiVacaciones.Rows.Add();
-                        ////    DgvDiasAdiVacaciones.Rows[n].Cells[0].Value = item[0].ToString();
-                        ////    DgvDiasAdiVacaciones.Rows[n].Cells[1].Value = item[1].ToString();
-                        ////    DgvDiasAdiVacaciones.Rows[n].Cells[2].Value = item[2].ToString();
-                        ////    DgvDiasAdiVacaciones.Rows[n].Cells[3].Value = item[3].ToString();
-                        ////    DgvDiasAdiVacaciones.Rows[n].Cells[4].Value = item[4].ToString();
-                        ////}
-
-                        TxtDiasAdiId.Text = "";
-                        TxtDiasAdicionales.Text = "";
-                        TxtDiasAdiObservaciones.Text = "";
-
-                        CmbDiasAdiNombre.Enabled = true;
-                        TxtDiasAdicionales.Enabled = false;
-                        TxtDiasAdiObservaciones.Enabled = false;
-
-                        BtnDiasAdiGrabar.Visible = false;
-                        BtnDiasAdiCancelar.Visible = true;
-
-                        DgvResumenVacaciones.DataSource = sql.MostrarDatosResumenVacaciones();
-
-                        MessageBox.Show("Datos Insertados OK...", "Inserción", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    }
-                    else
-                    {
-                        MessageBox.Show("Error al Insertar datos...", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
-               //}
-            }
-
-            ////if (opcion == "upd")
-            ////{
-            ////    string[] ced = CmbDiasAdiNombre.Text.ToString().Trim().Split('-');
-            ////    var cedula = ced[0].Trim();
-
-            ////    if (sql.ActualizarVacacionesPeriodos(TxtDiasAdiId.Text,
-            ////                                         CmbDiasAdiPeriodo.Text,
-            ////                                         TxtDiasAdiDiasXAnio.Text,
-            ////                                         TxtDiasAdicionales.Text,
-            ////                                         TxtDiasAdiObservaciones.Text,
-            ////                                         diasAdiOld,
-            ////                                         cedula))
-            ////    {
-            ////        //Limpiar el Grid
-            ////        DgvDiasAdiVacaciones.Rows.Clear();
-
-            ////        //Carga el Grid con los datos del periodo(s)
-            ////        DataTable tablaCargada = sql.MostrarDatosPeriodoDiasAdi(cedula);
-
-            ////        foreach (DataRow item in tablaCargada.Rows)
-            ////        {
-            ////            int n = DgvDiasAdiVacaciones.Rows.Add();
-            ////            DgvDiasAdiVacaciones.Rows[n].Cells[0].Value = item[0].ToString();
-            ////            DgvDiasAdiVacaciones.Rows[n].Cells[1].Value = item[1].ToString();
-            ////            DgvDiasAdiVacaciones.Rows[n].Cells[2].Value = item[2].ToString();
-            ////            DgvDiasAdiVacaciones.Rows[n].Cells[3].Value = item[3].ToString();
-            ////            DgvDiasAdiVacaciones.Rows[n].Cells[4].Value = item[4].ToString();
-            ////        }
-
-            ////        CmbDiasAdiNombre.Enabled = true;
-            ////        CmbDiasAdiPeriodo.Enabled = false;
-            ////        TxtDiasAdiDiasXAnio.Enabled = false;
-            ////        TxtDiasAdicionales.Enabled = false;
-            ////        TxtDiasAdiObservaciones.Enabled = false;
-            ////        BtnDiasAdiGrabar.Visible = false;
-
-            ////        DgvResumenVacaciones.DataSource = sql.MostrarDatosResumenVacaciones();
-
-            ////        MessageBox.Show("Datos Modificados OK...", "Modificación", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            ////    }
-            ////    else
-            ////    {
-            ////        MessageBox.Show("Error al Modificar datos...", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            ////    }
-            ////}
-
-        }
 
         private void BtnDiasAdiCancelar_Click(object sender, EventArgs e)
         {
-            BtnDiasAdiGrabar.Visible = false;
-            BtnDiasAdiCancelar.Visible = true;
+            BtnDiasAdiImprimir.Visible = false;
+            BtnDiasAdiCancelar.Visible = false;
 
             CmbDiasAdiNombre.Enabled = true;
             TxtDiasAdicionales.Enabled = false;
             TxtDiasAdiObservaciones.Enabled = false;
 
             TxtDiasAdiId.Text = "";
+            TxtDiasAdiPorTomar.Text = "";
             CmbDiasAdiNombre.SelectedIndex = -1;
             TxtDiasAdicionales.Text = "";
             TxtDiasAdiObservaciones.Text = "";
 
         }
 
-        private void BtnResumenReportes_Click(object sender, EventArgs e)
+        private void BtnDiasAdiImprimir_Click(object sender, EventArgs e)
         {
+            DialogResult resp = MessageBox.Show("Confirma la impresión de la Solicitud de Dias Adicionales...?", "Advertencia!", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (resp == DialogResult.Yes)
+            {
+                Decimal sumaDxT = Convert.ToDecimal(TxtDiasAdiPorTomar.Text.Trim());
+                Decimal sumaDA = Convert.ToDecimal(TxtDiasAdicionales.Text.Trim());
+                Decimal totalDP = sumaDxT + sumaDA;
+
+                string secMax = sql.SecuenciaIdVacaciones();
+                Int32 secNew = Convert.ToInt32(secMax) + 1;
+                string[] ced = CmbDiasAdiNombre.Text.ToString().Trim().Split('-');
+                var cedula = ced[0].Trim();
+                bool diasAdi = true;
+
+                try
+                {
+                    sql.InsertarVacaciones(secNew.ToString(),
+                                        cedula,
+                                        DateTime.Today,
+                                        DateTime.Today,
+                                        TxtDiasAdiPorTomar.Text.Trim(),
+                                        TxtDiasAdicionales.Text.Trim(),
+                                        TxtDiasAdiObservaciones.Text.Trim(),
+                                        totalDP, diasAdi);
+                }
+                catch
+                {
+                    MessageBox.Show("Error al Insertar datos...", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+
+                //Imprimir solicitud
+
+                FrmReporteVacacionesSolicitud rpt = new FrmReporteVacacionesSolicitud();
+
+                //Cargar el DataSet DsVacacionesSolicitud
+                DataTable tablaResultado = sql.MostrarSolicitud(secNew);
+
+                for (int i = 0; i < tablaResultado.Rows.Count; i++)
+                {
+                    ClsDatosVacacionesSolicitud data = new ClsDatosVacacionesSolicitud
+                    {
+                        VacId = Convert.ToInt32(tablaResultado.Rows[i]["vacId"]),
+                        EplCedula = Convert.ToString(tablaResultado.Rows[i]["eplCedula"]),
+                        EplNombre = Convert.ToString(tablaResultado.Rows[i]["eplNombre"]),
+                        EplFechaEntrada = Convert.ToDateTime(tablaResultado.Rows[i]["eplFechaEntrada"]),
+                        EplAniosAntiguedad = Convert.ToString(tablaResultado.Rows[i]["eplAniosAntiguedad"]),
+                        VacFechaSalida = Convert.ToDateTime(tablaResultado.Rows[i]["vacFechaSalida"]),
+                        VacFechaRetorno = Convert.ToDateTime(tablaResultado.Rows[i]["vacFechaRetorno"]),
+                        VacDiasPendiente = Convert.ToDecimal(tablaResultado.Rows[i]["vacDiasPendiente"]),
+                        VacDiasTomados = Convert.ToDecimal(tablaResultado.Rows[i]["vacDiasTomados"]),
+                        VacDiasSaldo = Convert.ToDecimal(tablaResultado.Rows[i]["vacDiasSaldo"]),
+                        VacObservaciones = Convert.ToString(tablaResultado.Rows[i]["vacObservaciones"]),
+                        EmpRuc = Convert.ToString(tablaResultado.Rows[i]["empRuc"]),
+                        EmpNombre = Convert.ToString(tablaResultado.Rows[i]["empNombre"]),
+                        VacFechaProceso = Convert.ToDateTime(tablaResultado.Rows[i]["vacFechaProceso"]),
+                    };
+
+                    rpt.DatosVS.Add(data);
+                }
+                rpt.ShowDialog();
+
+                BtnDiasAdiCancelar.PerformClick();
+                DgvResumenVacaciones.DataSource = sql.MostrarDatosResumenVacaciones();
+            }
+        }
+
+        private void TxtDiasAdicionales_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            ClsObtenerConexion.ValidarNumeros(e);
+        }
+
+        private void TxtDiasAdicionales_TextChanged(object sender, EventArgs e)
+        {
+            if (TxtDiasAdicionales.Text.Trim() != "" && TxtDiasAdicionales.Text.Trim() != "0")
+            {
+                if (Convert.ToDecimal(TxtDiasAdicionales.Text.Trim()) > 0)
+                {
+                    BtnDiasAdiImprimir.Visible = true;
+                }
+                else
+                {
+                    BtnDiasAdiImprimir.Visible = false;
+                }
+            }
+            else 
+            {
+                BtnDiasAdiImprimir.Visible = false;
+            }
+        }
+
+        private void TxtRegistroObservaciones_TextChanged(object sender, EventArgs e)
+        {
+            if (TxtRegistroObservaciones.Text == "")
+            {
+                BtnImprimirSolicitud.Visible = false;
+                MessageBox.Show("Es necesario ingresar una referencia para el documento...", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            else
+            {
+                BtnImprimirSolicitud.Visible = true;
+            }
+        }
+
+        private void TxtDiasAdiObservaciones_Validated(object sender, EventArgs e)
+        {
+            if (TxtDiasAdiObservaciones.Text == "")
+            {
+                BtnImprimirSolicitud.Visible = false;
+                MessageBox.Show("Es necesario ingresar una referencia para el documento...", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                TxtDiasAdiObservaciones.Focus();
+            }
+            else
+            {
+                //BtnDiasAdiImprimir.Visible = true;
+            }
 
         }
     }

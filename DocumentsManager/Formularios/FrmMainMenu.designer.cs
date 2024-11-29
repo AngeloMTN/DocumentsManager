@@ -53,6 +53,7 @@
             this.PnlWraper = new System.Windows.Forms.Panel();
             this.ColapzarBancos = new System.Windows.Forms.Timer(this.components);
             this.ColapzarTablas = new System.Windows.Forms.Timer(this.components);
+            this.BtnEmpresas = new System.Windows.Forms.Button();
             this.PnlMenuTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.PbxMinimizar)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.PbxSalir)).BeginInit();
@@ -154,6 +155,7 @@
             // 
             // PnlTablasSubMenu
             // 
+            this.PnlTablasSubMenu.Controls.Add(this.BtnEmpresas);
             this.PnlTablasSubMenu.Controls.Add(this.BtnAreas);
             this.PnlTablasSubMenu.Controls.Add(this.BtnProveedores);
             this.PnlTablasSubMenu.Controls.Add(this.BtnEmpleados);
@@ -161,7 +163,7 @@
             this.PnlTablasSubMenu.Location = new System.Drawing.Point(6, 200);
             this.PnlTablasSubMenu.Margin = new System.Windows.Forms.Padding(2);
             this.PnlTablasSubMenu.Name = "PnlTablasSubMenu";
-            this.PnlTablasSubMenu.Size = new System.Drawing.Size(136, 130);
+            this.PnlTablasSubMenu.Size = new System.Drawing.Size(136, 174);
             this.PnlTablasSubMenu.TabIndex = 12;
             // 
             // BtnAreas
@@ -331,6 +333,23 @@
             this.PnlWraper.Size = new System.Drawing.Size(1056, 621);
             this.PnlWraper.TabIndex = 2;
             // 
+            // BtnEmpresas
+            // 
+            this.BtnEmpresas.AutoSize = true;
+            this.BtnEmpresas.BackColor = System.Drawing.Color.Transparent;
+            this.BtnEmpresas.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.BtnEmpresas.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnEmpresas.ForeColor = System.Drawing.Color.White;
+            this.BtnEmpresas.Location = new System.Drawing.Point(8, 120);
+            this.BtnEmpresas.Margin = new System.Windows.Forms.Padding(2);
+            this.BtnEmpresas.Name = "BtnEmpresas";
+            this.BtnEmpresas.Size = new System.Drawing.Size(127, 31);
+            this.BtnEmpresas.TabIndex = 16;
+            this.BtnEmpresas.Text = "■  Empresas";
+            this.BtnEmpresas.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.BtnEmpresas.UseVisualStyleBackColor = false;
+            this.BtnEmpresas.Click += new System.EventHandler(this.BtnEmpresas_Click);
+            // 
             // FrmMainMenu
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -402,6 +421,7 @@
         private System.Windows.Forms.Button BtnProveedores;
         private System.Windows.Forms.Button BtnAreas;
         private System.Windows.Forms.Button BtnVacaciones;
+        private System.Windows.Forms.Button BtnEmpresas;
         ////private Bunifu.Framework.UI.BunifuFlatButton BtnCargarArchivo;
         ////private Bunifu.Framework.UI.BunifuFlatButton BtnMovimientos;
         ////private Bunifu.Framework.UI.BunifuFlatButton BtnBancos;

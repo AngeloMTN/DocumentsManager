@@ -43,7 +43,8 @@ namespace DocumentsManager.Formularios
                 {
                     DataGridViewRow fila = DgvEmpresas.Rows[e.RowIndex];
                     TxtCodigo.Text = Convert.ToString(fila.Cells[0].Value);
-                    TxtNombre.Text = Convert.ToString(fila.Cells[1].Value);
+                    TxtRuc.Text = Convert.ToString(fila.Cells[1].Value);
+                    TxtNombre.Text = Convert.ToString(fila.Cells[2].Value);
 
                     TxtNombre.Enabled = false;
                 }
@@ -67,10 +68,13 @@ namespace DocumentsManager.Formularios
             BtnCancelar.Visible = true;
             BtnModificar.Visible = false;
 
+            TxtRuc.Enabled = true;
             TxtNombre.Enabled = true;
 
             TxtCodigo.Text = "";
+            TxtRuc.Text = "";
             TxtNombre.Text = "";
+
         }
 
         private void BtnModificar_Click(object sender, EventArgs e)
@@ -83,12 +87,14 @@ namespace DocumentsManager.Formularios
             BtnCancelar.Visible = true;
             BtnModificar.Visible = false;
 
+            TxtRuc.Enabled = true;
             TxtNombre.Enabled = true;
+
         }
 
         private void BtnEliminar_Click(object sender, EventArgs e)
         {
-            DialogResult resp = MessageBox.Show("Confirma que desea Eliminar el Nivel...?", "", MessageBoxButtons.YesNo);
+            DialogResult resp = MessageBox.Show("Confirma que desea Eliminar la Empresa...?", "", MessageBoxButtons.YesNo);
             if (resp == DialogResult.Yes)
             {
                 if (TxtCodigo.Text.Trim() != "")
@@ -98,6 +104,7 @@ namespace DocumentsManager.Formularios
                         DgvEmpresas.DataSource = sql.MostrarDatos();
 
                         TxtCodigo.Text = "";
+                        TxtRuc.Text = "";
                         TxtNombre.Text = "";
 
                         MessageBox.Show("Datos Eliminados OK...", "Eliminación", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -114,27 +121,16 @@ namespace DocumentsManager.Formularios
             }
         }
 
-        private void BtnCancelar_Click(object sender, EventArgs e)
-        {
-            BtnNuevo.Visible = true;
-            BtnEliminar.Visible = true;
-            BtnGrabar.Visible = false;
-            BtnCancelar.Visible = false;
-            BtnModificar.Visible = true;
-
-            TxtNombre.Enabled = false;
-        }
-
         private void BtnGrabar_Click(object sender, EventArgs e)
         {
             if (opcion == "add")
             {
-                if (TxtCodigo.Text.Trim() != "")
+                if (TxtRuc.Text.Trim() != "" && TxtNombre.Text.Trim() != "")
                 {
                     string secMax = sql.SecuenciaId();
                     Int32 secNew = Convert.ToInt32(secMax) + 1;
 
-                    if (sql.Insertar(secNew.ToString(), TxtNombre.Text))
+                    if (sql.Insertar(secNew.ToString(), TxtRuc.Text.Trim(), TxtNombre.Text.Trim()))
                     {
                         DgvEmpresas.DataSource = sql.MostrarDatos();
                         MessageBox.Show("Datos Insertados OK...", "Inserción", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -154,7 +150,7 @@ namespace DocumentsManager.Formularios
             {
                 if (TxtCodigo.Text.Trim() != "")
                 {
-                    if (sql.Actualizar(TxtCodigo.Text, TxtNombre.Text))
+                    if (sql.Actualizar(TxtCodigo.Text.Trim(), TxtRuc.Text.Trim(), TxtNombre.Text.Trim()))
                     {
                         DgvEmpresas.DataSource = sql.MostrarDatos();
                         MessageBox.Show("Datos Modificados OK...", "Modificación", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -176,10 +172,25 @@ namespace DocumentsManager.Formularios
             BtnCancelar.Visible = false;
             BtnModificar.Visible = true;
 
+            TxtRuc.Enabled = false;
             TxtNombre.Enabled = false;
 
             TxtCodigo.Text = "";
+            TxtRuc.Text = "";
             TxtNombre.Text = "";
+
+        }
+
+        private void BtnCancelar_Click(object sender, EventArgs e)
+        {
+            BtnNuevo.Visible = true;
+            BtnEliminar.Visible = true;
+            BtnGrabar.Visible = false;
+            BtnCancelar.Visible = false;
+            BtnModificar.Visible = true;
+
+            TxtRuc.Enabled = false;
+            TxtNombre.Enabled = false;
 
         }
     }

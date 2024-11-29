@@ -140,12 +140,6 @@ namespace DocumentsManager.Formularios
             OcultarSubMenu();
         }
 
-        ////private void BtnEmpresas_Click(object sender, EventArgs e)
-        ////{
-        ////    AbrirFormularioHijo(new FrmMantenimientoEmpresas());
-        ////    OcultarSubMenu();
-        ////}
-
         private void BtnPlanCuentas_Click(object sender, EventArgs e)
         {
             AbrirFormularioHijo(new FrmMantenimientoPlanCuentas());
@@ -172,6 +166,13 @@ namespace DocumentsManager.Formularios
 
         }
 
+        private void BtnEmpresas_Click(object sender, EventArgs e)
+        {
+            {
+                AbrirFormularioHijo(new FrmMantenimientoEmpresas());
+                OcultarSubMenu();
+            }
+        }
         ////private void BtnUsuarios_Click(object sender, EventArgs e)
         ////{
         ////    //AbrirFormularioHijo(new FrmMantenimientoUsuarios());

@@ -1,12 +1,5 @@
 ﻿using DocumentsManager.Clases;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace DocumentsManager.Formularios
@@ -19,6 +12,11 @@ namespace DocumentsManager.Formularios
         public FrmMantenimientoEmpleados()
         {
             InitializeComponent();
+
+            CmbEmpresas.DataSource = ClsQueryEmpleados.CargarComboBoxEmpresas();
+            CmbEmpresas.DisplayMember = "empNombre";
+            CmbEmpresas.ValueMember = "empId";
+
         }
 
         private void FrmMantenimientoEmpleados_Load(object sender, EventArgs e)
@@ -28,6 +26,7 @@ namespace DocumentsManager.Formularios
             BtnCancelar.Visible = false;
 
             CmbEstado.SelectedIndex = 0;
+            CmbEmpresas.SelectedIndex = -1;
         }
 
         private void BtnFiltroBuscar_Click(object sender, EventArgs e)
@@ -77,6 +76,7 @@ namespace DocumentsManager.Formularios
             TxtNombre.Enabled = true;
             DtpFechaEntrada.Enabled = true;
             CmbEstado.Enabled = true;
+            CmbEmpresas.Enabled = true;
         }
 
         private void BtnEliminar_Click(object sender, EventArgs e)
@@ -130,6 +130,7 @@ namespace DocumentsManager.Formularios
             TxtCedula.Enabled = false;
             TxtNombre.Enabled = false;
             DtpFechaEntrada.Enabled = false;
+            CmbEmpresas.Enabled = false;
             CmbEstado.Enabled = false;
 
             TxtId.Text = "";
@@ -137,6 +138,7 @@ namespace DocumentsManager.Formularios
             TxtNombre.Text = "";
             DtpFechaEntrada.Value = DateTime.Today;
             CmbEstado.SelectedIndex = 0;
+            CmbEmpresas.SelectedIndex = -1;
         }
 
         private void BtnGrabar_Click(object sender, EventArgs e)
@@ -145,6 +147,9 @@ namespace DocumentsManager.Formularios
             {
                 if (TxtCedula.Text.Trim() != "")
                 {
+                    string[] rucp = CmbEmpresas.Text.ToString().Trim().Split(' ');
+                    string rucpatronal = rucp[0];
+
                     string secMax = sql.SecuenciaId();
                     Int32 secNew = Convert.ToInt32(secMax) + 1;
                     string estado = "";
@@ -161,7 +166,7 @@ namespace DocumentsManager.Formularios
                             break;
                     }
 
-                    if (sql.Insertar(secNew.ToString(), TxtCedula.Text.Trim(), TxtNombre.Text.Trim(), DtpFechaEntrada.Value.ToString(), estado))
+                    if (sql.Insertar(secNew.ToString(), TxtCedula.Text.Trim(), TxtNombre.Text.Trim(), DtpFechaEntrada.Value.ToString(), estado, rucpatronal))
                     {
                         DgvEmpleados.DataSource = sql.MostrarDatos();
                         MessageBox.Show("Datos Insertados OK...", "Inserción", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -181,6 +186,9 @@ namespace DocumentsManager.Formularios
             {
                 if (TxtId.Text.Trim() != "")
                 {
+                    string[] rucp = CmbEmpresas.Text.ToString().Trim().Split(' ');
+                    string rucpatronal = rucp[0];
+
                     string estado = "";
                     switch (CmbEstado.SelectedIndex)
                     {
@@ -195,7 +203,7 @@ namespace DocumentsManager.Formularios
                             break;
                     }
 
-                    if (sql.Actualizar(TxtId.Text.Trim(), TxtCedula.Text.Trim(), TxtNombre.Text.Trim(), DtpFechaEntrada.Value, estado))
+                    if (sql.Actualizar(TxtId.Text.Trim(), TxtCedula.Text.Trim(), TxtNombre.Text.Trim(), DtpFechaEntrada.Value, estado, rucpatronal))
                     {
                         DgvEmpleados.DataSource = sql.MostrarDatos();
                         MessageBox.Show("Datos Modificados OK...", "Modificación", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -220,12 +228,14 @@ namespace DocumentsManager.Formularios
             TxtCedula.Enabled = false;
             TxtNombre.Enabled = false;
             DtpFechaEntrada.Enabled = false;
+            CmbEmpresas.Enabled = false;
             CmbEstado.Enabled = false;
 
             TxtId.Text = "";
             TxtCedula.Text = "";
             TxtNombre.Text = "";
             DtpFechaEntrada.Value = DateTime.Today;
+            CmbEmpresas.SelectedIndex = -1;
         }
 
         private void DgvEmpleados_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -253,6 +263,8 @@ namespace DocumentsManager.Formularios
                             CmbEstado.SelectedIndex = 2;
                             break;
                     }
+                    int indexemp = CmbEmpresas.FindString(Convert.ToString(fila.Cells[5].Value).Trim());
+                    CmbEmpresas.SelectedIndex = indexemp;
 
                     TxtNombre.Enabled = false;
                 }
