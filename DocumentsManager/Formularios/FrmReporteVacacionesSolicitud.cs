@@ -38,7 +38,6 @@ namespace DocumentsManager.Formularios
             {
                 RpvVacacionesSolicitud.RefreshReport();
             }
-
         }
     }
 }

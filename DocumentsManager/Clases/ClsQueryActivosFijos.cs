@@ -96,6 +96,7 @@ namespace DocumentsManager.Clases
         {
             conexion.Open();
             string cadenaSql = ConsultaSql();
+            cadenaSql += "WHERE TRIM(\"ActivosFijos\".\"actNombre\") = 'ACTIVO' ";
             cadenaSql += "ORDER BY \"ActivosFijos\".\"actNombre\" ";
             NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
             NpgsqlDataAdapter da = new NpgsqlDataAdapter(cmd);

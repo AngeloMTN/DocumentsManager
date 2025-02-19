@@ -55,6 +55,7 @@ namespace DocumentsManager.Formularios
             TxtNombre.Enabled = true;
             DtpFechaEntrada.Enabled = true;
             CmbEstado.Enabled = true;
+            CmbEmpresas.Enabled = true;
 
             TxtId.Text = "";
             TxtCedula.Text = "";

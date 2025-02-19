@@ -103,6 +103,7 @@ namespace DocumentsManager.Clases
             cadenaSql += "\"eplCedula\", ";
             cadenaSql += "\"eplNombre\", ";
             cadenaSql += "\"eplFechaEntrada\", ";
+            cadenaSql += "\"eplDiasPendiente\", ";
             cadenaSql += "\"eplRucPatronal\", ";
             cadenaSql += "\"eplEstado\" ";
             cadenaSql += ")";
@@ -111,6 +112,7 @@ namespace DocumentsManager.Clases
             cadenaSql += eplCedula + "', '";
             cadenaSql += eplNombre + "', '";
             cadenaSql += eplFechaEntrada.ToString() + "', '";
+            cadenaSql += "0" + "', '";
             cadenaSql += eplRucPatronal + "', '";
             cadenaSql += eplEstado + "')";
             NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);

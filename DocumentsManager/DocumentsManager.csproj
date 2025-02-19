@@ -16,6 +16,21 @@
     <NuGetPackageImportStamp>
     </NuGetPackageImportStamp>
     <TargetFrameworkProfile />
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -35,6 +50,12 @@
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <NoWin32Manifest>true</NoWin32Manifest>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>Imagenes\IconoApp.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Bunifu.Licensing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=f89b4760ba7dcb6b, processorArchitecture=MSIL">
@@ -219,6 +240,12 @@
     <Compile Include="Formularios\FrmReporteActivosFijos.Designer.cs">
       <DependentUpon>FrmReporteActivosFijos.cs</DependentUpon>
     </Compile>
+    <Compile Include="Formularios\FrmReporteVacacionesDetalle.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\FrmReporteVacacionesDetalle.Designer.cs">
+      <DependentUpon>FrmReporteVacacionesDetalle.cs</DependentUpon>
+    </Compile>
     <Compile Include="Formularios\FrmReporteVacacionesSolicitud.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -260,6 +287,9 @@
     <EmbeddedResource Include="Formularios\FrmReporteActivosFijos.resx">
       <DependentUpon>FrmReporteActivosFijos.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\FrmReporteVacacionesDetalle.resx">
+      <DependentUpon>FrmReporteVacacionesDetalle.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Formularios\FrmReporteVacacionesSolicitud.resx">
       <DependentUpon>FrmReporteVacacionesSolicitud.cs</DependentUpon>
     </EmbeddedResource>
@@ -287,14 +317,26 @@
     </Compile>
     <None Include="Reportes\RptDocumentos.rdlc" />
     <None Include="Reportes\RptMovimientos.rdlc" />
-    <None Include="Reportes\RptVacacionesDetalle.rdlc" />
+    <EmbeddedResource Include="Reportes\RptVacacionesDetalle.rdlc" />
     <EmbeddedResource Include="Reportes\RptActivosFijos.rdlc" />
+    <EmbeddedResource Include="Reportes\RptDetalleVacaciones.rdlc" />
     <EmbeddedResource Include="Reportes\RptVacacionesSolicitud.rdlc" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.8">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.8 %28x86 y x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
   <ItemGroup>
     <Content Include="IconoApp.ico" />
     <Content Include="Imagenes\Businessman_48px.png" />

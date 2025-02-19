@@ -10,12 +10,12 @@ namespace DocumentsManager.Formularios
             InitializeComponent();
             PersonalizarDisenio();
 
-            ////if (usuario == "contabilidad")
-            ////{
+            if (usuario == "asistente" || usuario == "auditoria")
+            {
             ////    BtnDocumentos.Enabled = false;
             ////    BtnBancos.Enabled = false;
-            ////    BtnActivosFijos.Enabled = false;
-            ////}
+                BtnActivosFijos.Enabled = false;
+            }
         }
 
         private void PbxSalir_Click(object sender, EventArgs e)
