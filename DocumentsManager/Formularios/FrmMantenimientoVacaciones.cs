@@ -17,6 +17,8 @@ namespace DocumentsManager.Formularios
         public int diasAdiOld = 0;
 
         readonly ClsQueryVacaciones sql = new ClsQueryVacaciones();
+        readonly ClsEjecutarStoreProcedure sp = new ClsEjecutarStoreProcedure();
+
         public FrmMantenimientoVacaciones()
         {
             InitializeComponent();
@@ -64,74 +66,83 @@ namespace DocumentsManager.Formularios
             DtpDetalleFechaHasta.Value = DateTime.Today;
             TxtDiasAdicionales.Text = "";
 
+            //Llama al Procedimiento almacenado (SP_Gestionar_Vacaciones)
+            //el cual calcula la siguientes informacion:
+            //Recalcula la antiguedad del empleado.
+            //Separa solo los años y almacena en la tabla Empleados.
+            //Recalcula dias adicionales por anio.
+            //Carga las vacaciones cuando se cumple el año
+
+            sp.GestionarVacaciones();
+
             //Recalcula la antiguedad del empleado
-            sql.RecalcularAntiguedadEmpleado();
+            //sql.RecalcularAntiguedadEmpleado();
 
             //Cargar el DataGrid
             DgvResumenVacaciones.DataSource = sql.MostrarDatosResumenVacaciones();
 
             //Separa solo los años y almacena en la tabla Empleados
-            foreach (DataGridViewRow Row in DgvResumenVacaciones.Rows)
-            {
-                string valorcedula = Convert.ToString(Row.Cells["Cedula"].Value).Trim();
-                string valorantiguedad = Convert.ToString(Row.Cells["Antiguedad"].Value).Trim();
-                bool existe = false;
-                string dato = "0";
-                string[] vector = valorantiguedad.ToString().Trim().Split(' ');
+            //foreach (DataGridViewRow Row in DgvResumenVacaciones.Rows)
+            //{
+            //    string valorcedula = Convert.ToString(Row.Cells["Cedula"].Value).Trim();
+            //    string valorantiguedad = Convert.ToString(Row.Cells["Antiguedad"].Value).Trim();
+            //    bool existe = false;
+            //    string dato = "0";
+            //    string[] vector = valorantiguedad.ToString().Trim().Split(' ');
 
-                foreach (var elemento in vector)
-                {
-                    if (elemento == "years" || elemento == "year")
-                    {
-                        dato = vector[0];
-                        existe = true;
-                        break;
-                    }
-                }
+            //    foreach (var elemento in vector)
+            //    {
+            //        if (elemento == "years" || elemento == "year")
+            //        {
+            //            dato = vector[0];
+            //            existe = true;
+            //            break;
+            //        }
+            //    }
 
-                if (existe == true)
-                    dato = vector[0];
-                else
-                    dato = "0";
+            //    if (existe == true)
+            //        dato = vector[0];
+            //    else
+            //        dato = "0";
 
-                sql.SeparaSoloAnioAntiguedad(valorcedula, dato);
+            //    sql.SeparaSoloAnioAntiguedad(valorcedula, dato);
 
-            }
+            //}
 
             //Cargar el DataGrid
-            DgvResumenVacaciones.DataSource = sql.MostrarDatosResumenVacaciones();
+            //DgvResumenVacaciones.DataSource = sql.MostrarDatosResumenVacaciones();
 
             //Recalcula dias adicionales por anio
-            foreach (DataGridViewRow Row in DgvResumenVacaciones.Rows)
-            {
-                string valorcedula = Convert.ToString(Row.Cells["Cedula"].Value).Trim();
-                string aniosantiguedad = Convert.ToString(Row.Cells["SoloAnios"].Value).Trim();
-                string diasadixanio = sql.ConsultarDiasAdicionalesPorAnio(aniosantiguedad);
+            //foreach (DataGridViewRow Row in DgvResumenVacaciones.Rows)
+            //{
+            //    string valorcedula = Convert.ToString(Row.Cells["Cedula"].Value).Trim();
+            //    string aniosantiguedad = Convert.ToString(Row.Cells["SoloAnios"].Value).Trim();
+            //    string diasadixanio = sql.ConsultarDiasAdicionalesPorAnio(aniosantiguedad);
 
-                sql.ObtenerDiasAdiPorAnio(valorcedula, diasadixanio);
-            }
+            //    sql.ObtenerDiasAdiPorAnio(valorcedula, diasadixanio);
+            //}
 
 
             //Carga las vacaciones cuando se cumple el año
             //IMPORTANTE: cuando inicia un nuevo año hay que reeplazar en la tabla Empleados
             //            atributo eplCargaAnual con (false) a todos los empleados, desde
             //            el PgAdmin
-            foreach (DataGridViewRow Row in DgvResumenVacaciones.Rows)
-            {
-                string valorcedula = Convert.ToString(Row.Cells["Cedula"].Value).Trim();
-                string diasadixanio = Convert.ToString(Row.Cells["DiasAdiPorAnio"].Value).Trim();
-                string diaspendiente = Convert.ToString(Row.Cells["DiasPendiente"].Value).Trim();
-                DateTime ingreso = Convert.ToDateTime(Row.Cells["Entrada"].Value);
-                bool cargaanual = Convert.ToBoolean(Row.Cells["CargaAnual"].Value);
+            //foreach (DataGridViewRow Row in DgvResumenVacaciones.Rows)
+            //{
+            //    string valorcedula = Convert.ToString(Row.Cells["Cedula"].Value).Trim();
+            //    string diasadixanio = Convert.ToString(Row.Cells["DiasAdiPorAnio"].Value).Trim();
+            //    string diaspendiente = Convert.ToString(Row.Cells["DiasPendiente"].Value).Trim();
+            //    DateTime ingreso = Convert.ToDateTime(Row.Cells["Entrada"].Value);
+            //    bool cargaanual = Convert.ToBoolean(Row.Cells["CargaAnual"].Value);
 
-                if (cargaanual == false)
-                {
-                    if (DateTime.Now.Month >= ingreso.Month   && DateTime.Now.Day >= ingreso.Day)
-                    {
-                        sql.CargarDiasVacacionesPeriodo(valorcedula, diasadixanio, diaspendiente);
-                    }
-                }
-            }
+            //    if (cargaanual == false)
+            //    {
+            //        if (DateTime.Now.Month >= ingreso.Month   && DateTime.Now.Day >= ingreso.Day)
+            //        {
+            //            sql.CargarDiasVacacionesPeriodo(valorcedula, diasadixanio, diaspendiente);
+            //        }
+            //    }
+            //}
 
             BtnDiasAdiImprimir.Visible = false;
             BtnDiasAdiCancelar.Visible = false;
