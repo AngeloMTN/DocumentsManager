@@ -49,6 +49,10 @@ namespace DocumentsManager.Formularios
             CmbEmpresas.DisplayMember = "empNombre";
             CmbEmpresas.ValueMember = "empId";
 
+            CmbFiltroCustodio.DataSource = ClsQueryActivosFijos.CargarComboBoxCustodios();
+            CmbFiltroCustodio.DisplayMember = "eplNombre";
+            CmbFiltroCustodio.ValueMember = "eplId";
+
             //Aumento 2023-05-15
             CmbFiltroEstado.DisplayMember = "Text";
             CmbFiltroEstado.ValueMember = "Value";
@@ -788,6 +792,7 @@ namespace DocumentsManager.Formularios
         {
             string filtroNivel1 = CmbFiltroArea.Text.Substring(0, CmbFiltroArea.Text.IndexOf("-") - 1).Trim();
             string filtroNivel2 = CmbFiltroEstado.SelectedIndex.ToString();
+            string filtroNivel3 = CmbFiltroCustodio.Text.Substring(0, CmbFiltroCustodio.Text.IndexOf("-") - 1).Trim();
             switch (Convert.ToString(filtroNivel2))
             {
                 case "0":
@@ -804,7 +809,7 @@ namespace DocumentsManager.Formularios
                     break;
             }
 
-            DgvActivosFijos.DataSource = sql.Buscar(TxtFiltroNombre.Text.ToUpper(), filtroNivel1, filtroNivel2);
+            DgvActivosFijos.DataSource = sql.Buscar(TxtFiltroNombre.Text.ToUpper(), filtroNivel1, filtroNivel2, filtroNivel3);
 
         }
 

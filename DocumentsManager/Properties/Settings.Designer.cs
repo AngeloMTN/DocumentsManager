@@ -12,7 +12,7 @@ namespace DocumentsManager.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "17.11.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "17.13.0.0")]
     internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase {
         
         private static Settings defaultInstance = ((Settings)(global::System.Configuration.ApplicationSettingsBase.Synchronized(new Settings())));
@@ -25,7 +25,7 @@ namespace DocumentsManager.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("D:\\CarpetaPublica\\DIGITALIZACION\\FotosAF\\")]
+        [global::System.Configuration.DefaultSettingValueAttribute("DATA\\Imagenes\\")]
         public string RutaFotoActivoFijo {
             get {
                 return ((string)(this["RutaFotoActivoFijo"]));
@@ -37,7 +37,7 @@ namespace DocumentsManager.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("D:\\CarpetaPublica\\DIGITALIZACION\\")]
+        [global::System.Configuration.DefaultSettingValueAttribute("DATA\\")]
         public string RutaDocumentoDigitalizado {
             get {
                 return ((string)(this["RutaDocumentoDigitalizado"]));
@@ -49,8 +49,7 @@ namespace DocumentsManager.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("Server=localhost;Port=5432;User Id=postgres;Password=admin;Database=DocumentsMana" +
-            "ger")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Server=localhost;Port=5432;User Id=postgres;Password=admin;Database=Test")]
         public string DocumentsManagerConnectionString {
             get {
                 return ((string)(this["DocumentsManagerConnectionString"]));

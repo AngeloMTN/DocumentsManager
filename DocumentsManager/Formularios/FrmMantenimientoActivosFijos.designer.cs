@@ -118,6 +118,8 @@ namespace DocumentsManager.Formularios
             this.TxtTotalDepreAcumulada = new System.Windows.Forms.TextBox();
             this.LblTotalDepreDiaria = new System.Windows.Forms.Label();
             this.TxtTotalDepreDiaria = new System.Windows.Forms.TextBox();
+            this.CmbFiltroCustodio = new System.Windows.Forms.ComboBox();
+            this.LblFiltroCustodio = new System.Windows.Forms.Label();
             this.tabControl1.SuspendLayout();
             this.TpgListado.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -174,6 +176,8 @@ namespace DocumentsManager.Formularios
             // 
             // groupBox2
             // 
+            this.groupBox2.Controls.Add(this.LblFiltroCustodio);
+            this.groupBox2.Controls.Add(this.CmbFiltroCustodio);
             this.groupBox2.Controls.Add(this.CmbFiltroEstado);
             this.groupBox2.Controls.Add(this.LblFiltroEstado);
             this.groupBox2.Controls.Add(this.BtnFiltroBuscar);
@@ -186,7 +190,7 @@ namespace DocumentsManager.Formularios
             this.groupBox2.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Padding = new System.Windows.Forms.Padding(2);
-            this.groupBox2.Size = new System.Drawing.Size(753, 79);
+            this.groupBox2.Size = new System.Drawing.Size(894, 79);
             this.groupBox2.TabIndex = 23;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Filtros:";
@@ -195,7 +199,7 @@ namespace DocumentsManager.Formularios
             // 
             this.CmbFiltroEstado.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.CmbFiltroEstado.FormattingEnabled = true;
-            this.CmbFiltroEstado.Location = new System.Drawing.Point(461, 14);
+            this.CmbFiltroEstado.Location = new System.Drawing.Point(471, 14);
             this.CmbFiltroEstado.Margin = new System.Windows.Forms.Padding(2);
             this.CmbFiltroEstado.Name = "CmbFiltroEstado";
             this.CmbFiltroEstado.Size = new System.Drawing.Size(163, 25);
@@ -204,7 +208,7 @@ namespace DocumentsManager.Formularios
             // LblFiltroEstado
             // 
             this.LblFiltroEstado.AutoSize = true;
-            this.LblFiltroEstado.Location = new System.Drawing.Point(404, 17);
+            this.LblFiltroEstado.Location = new System.Drawing.Point(417, 18);
             this.LblFiltroEstado.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.LblFiltroEstado.Name = "LblFiltroEstado";
             this.LblFiltroEstado.Size = new System.Drawing.Size(51, 17);
@@ -214,11 +218,11 @@ namespace DocumentsManager.Formularios
             // BtnFiltroBuscar
             // 
             this.BtnFiltroBuscar.BackColor = System.Drawing.Color.SteelBlue;
-            this.BtnFiltroBuscar.Font = new System.Drawing.Font("Century Gothic", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BtnFiltroBuscar.Location = new System.Drawing.Point(662, 18);
+            this.BtnFiltroBuscar.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnFiltroBuscar.Location = new System.Drawing.Point(815, 23);
             this.BtnFiltroBuscar.Margin = new System.Windows.Forms.Padding(2);
             this.BtnFiltroBuscar.Name = "BtnFiltroBuscar";
-            this.BtnFiltroBuscar.Size = new System.Drawing.Size(81, 49);
+            this.BtnFiltroBuscar.Size = new System.Drawing.Size(69, 38);
             this.BtnFiltroBuscar.TabIndex = 3;
             this.BtnFiltroBuscar.Text = "BUSCAR";
             this.BtnFiltroBuscar.UseVisualStyleBackColor = false;
@@ -1262,6 +1266,26 @@ namespace DocumentsManager.Formularios
             this.TxtTotalDepreDiaria.TabIndex = 33;
             this.TxtTotalDepreDiaria.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
+            // CmbFiltroCustodio
+            // 
+            this.CmbFiltroCustodio.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.CmbFiltroCustodio.FormattingEnabled = true;
+            this.CmbFiltroCustodio.Location = new System.Drawing.Point(469, 43);
+            this.CmbFiltroCustodio.Margin = new System.Windows.Forms.Padding(2);
+            this.CmbFiltroCustodio.Name = "CmbFiltroCustodio";
+            this.CmbFiltroCustodio.Size = new System.Drawing.Size(331, 25);
+            this.CmbFiltroCustodio.TabIndex = 10;
+            // 
+            // LblFiltroCustodio
+            // 
+            this.LblFiltroCustodio.AutoSize = true;
+            this.LblFiltroCustodio.Location = new System.Drawing.Point(404, 47);
+            this.LblFiltroCustodio.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.LblFiltroCustodio.Name = "LblFiltroCustodio";
+            this.LblFiltroCustodio.Size = new System.Drawing.Size(64, 17);
+            this.LblFiltroCustodio.TabIndex = 11;
+            this.LblFiltroCustodio.Text = "Custodio:";
+            // 
             // FrmMantenimientoActivosFijos
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1383,5 +1407,7 @@ namespace DocumentsManager.Formularios
         private System.Windows.Forms.Button BtnCancelar;
         private System.Windows.Forms.TextBox TxtCantidad;
         private System.Windows.Forms.Label LblCantidad;
+        private System.Windows.Forms.Label LblFiltroCustodio;
+        private System.Windows.Forms.ComboBox CmbFiltroCustodio;
     }
 }

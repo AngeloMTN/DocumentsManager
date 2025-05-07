@@ -47,6 +47,12 @@ namespace DocumentsManager.Clases
             public string EmpNombre { get; set; }
         }
 
+        public class Custodios
+        {
+            public int EplId { get; set; }
+            public string EplNombre { get; set; }
+        }
+
         public string ConsultaSql()
         {
             string cadenaSql = null;
@@ -165,7 +171,7 @@ namespace DocumentsManager.Clases
             conexion.Open();
             string cadenaSql = null;
             cadenaSql += "SELECT \"eplId\", \"eplCedula\"||' - '||\"eplNombre\" AS NombreDelEmpleado ";
-            cadenaSql += "FROM \"Empleados\" ";
+            cadenaSql += "FROM \"Empleados\" WHERE \"eplId\" > 0 ";
             cadenaSql += "ORDER BY SUBSTR(\"eplNombre\", POSITION(' - ' IN \"eplNombre\"))";
             NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
             NpgsqlDataReader dr = cmd.ExecuteReader();
@@ -237,46 +243,98 @@ namespace DocumentsManager.Clases
             return lista;
         }
 
-        public DataTable Buscar(string nombre, string area, string estado)
+        public static List<Custodios> CargarComboBoxCustodios()
+        {
+            List<Custodios> lista = new List<Custodios>();
+            NpgsqlConnection conexion = ClsObtenerConexion.Conexion();
+            conexion.Open();
+            string cadenaSql = null;
+            cadenaSql += "SELECT \"eplId\", \"eplCedula\"||' - '||\"eplNombre\" AS NombreDelEmpleado ";
+            cadenaSql += "FROM \"Empleados\" ";
+            cadenaSql += "WHERE \"eplRucPatronal\" != '1705488029001' ";
+            cadenaSql += "ORDER BY SUBSTR(\"eplNombre\", POSITION(' - ' IN \"eplNombre\"))";
+            NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
+            NpgsqlDataReader dr = cmd.ExecuteReader();
+            while (dr.Read())
+            {
+                Custodios pCustodios = new Custodios
+                {
+                    EplId = Convert.ToInt32(dr[0]),
+                    EplNombre = Convert.ToString(dr[1])
+                };
+                lista.Add(pCustodios);
+            }
+            dr.Close();
+            conexion.Close();
+            //cb.SelectedIndex = 0;
+            return lista;
+        }
+
+
+        public DataTable Buscar(string nombre, string area, string estado, string custodio)
         {
             conexion.Open();
             string cadenaSql = ConsultaSql();
 
-            if (nombre != "" && area != "0" && estado != "<<< TODOS >>>")
-                cadenaSql += "WHERE UPPER(\"ActivosFijos\".\"actNombre\") LIKE '%{0}%' AND \"Areas\".\"areId\" = '{1}' AND \"ActivosFijos\".\"actEstado\" LIKE '{2}%' ";
+            if (nombre != "" && area != "0" && estado != "<<< TODOS >>>" && custodio != "0")
+                cadenaSql += "WHERE UPPER(\"ActivosFijos\".\"actNombre\") LIKE '%{0}%' AND \"Areas\".\"areId\" = '{1}' AND \"ActivosFijos\".\"actEstado\" LIKE '{2}%' AND \"ActivosFijos\".\"eplCedula\" LIKE '{3}%' ";
             else
             {
-                if (nombre != "" && area != "0" && estado == "<<< TODOS >>>")
-                    cadenaSql += "WHERE UPPER(\"ActivosFijos\".\"actNombre\") LIKE '%{0}%' AND \"Areas\".\"areId\" = '{2}' ";
+                if (nombre != "" && area != "0" && estado != "<<< TODOS >>>" && custodio == "0")
+                    cadenaSql += "WHERE UPPER(\"ActivosFijos\".\"actNombre\") LIKE '%{0}%' AND \"Areas\".\"areId\" = '{1}' AND \"ActivosFijos\".\"actEstado\" LIKE '{2}%' ";
                 else
                 {
-                    if (nombre != "" && area == "0" && estado == "<<< TODOS >>>")
-                        cadenaSql += "WHERE UPPER(\"ActivosFijos\".\"actNombre\") LIKE '%{0}%' ";
+                    if (nombre != "" && area != "0" && estado == "<<< TODOS >>>" && custodio == "0")
+                        cadenaSql += "WHERE UPPER(\"ActivosFijos\".\"actNombre\") LIKE '%{0}%' AND \"Areas\".\"areId\" = '{1}' ";
                     else
                     {
-                        if (nombre != "" && area == "0" && estado != "<<< TODOS >>>")
-                            cadenaSql += "WHERE UPPER(\"ActivosFijos\".\"actNombre\") LIKE UPPER('%{0}%') AND \"ActivosFijos\".\"actEstado\" LIKE '{2}%' ";
+                        if (nombre != "" && area == "0" && estado == "<<< TODOS >>>" && custodio == "0")
+                            cadenaSql += "WHERE UPPER(\"ActivosFijos\".\"actNombre\") LIKE '%{0}%' ";
                         else
                         {
-                            if (nombre == "" && area != "0" && estado != "<<< TODOS >>>")
-                                cadenaSql += "WHERE \"Areas\".\"areId\" = '{1}' AND \"ActivosFijos\".\"actEstado\" LIKE '{2}%' ";
+                            if (nombre != "" && area == "0" && estado != "<<< TODOS >>>" && custodio == "0")
+                                cadenaSql += "WHERE UPPER(\"ActivosFijos\".\"actNombre\") LIKE '%{0}%' AND \"ActivosFijos\".\"actEstado\" LIKE '{2}%' ";
                             else
                             {
-                                if (nombre == "" && area != "0" && estado == "<<< TODOS >>>")
-                                    cadenaSql += "WHERE \"Areas\".\"areId\" = '{1}' ";
+                                if (nombre != "" && area == "0" && estado == "<<< TODOS >>>" && custodio != "0")
+                                    cadenaSql += "WHERE UPPER(\"ActivosFijos\".\"actNombre\") LIKE '%{0}%' AND \"ActivosFijos\".\"eplCedula\" LIKE '{3}%' ";
                                 else
                                 {
-                                    if (nombre == "" && area == "0" && estado != "<<< TODOS >>>")
-                                        cadenaSql += "WHERE \"ActivosFijos\".\"actEstado\" LIKE '{2}%' ";
+                                    if (nombre == "" && area == "0" && estado == "<<< TODOS >>>" && custodio == "0")
+                                        cadenaSql += "WHERE UPPER(\"ActivosFijos\".\"actNombre\") LIKE UPPER('%{0}%') ";
+                                    else
+                                    {
+                                        if (nombre == "" && area == "0" && estado == "<<< TODOS >>>" && custodio != "0")
+                                            cadenaSql += "WHERE \"ActivosFijos\".\"eplCedula\" LIKE '{3}%'  ";
+                                        else
+                                        {
+                                            if (nombre == "" && area == "0" && estado != "<<< TODOS >>>" && custodio != "0")
+                                                cadenaSql += "WHERE \"ActivosFijos\".\"actEstado\" LIKE '{2}%' AND \"ActivosFijos\".\"eplCedula\" LIKE '{3}%' ";
+                                            else
+                                            {
+                                                if (nombre == "" && area != "0" && estado != "<<< TODOS >>>" && custodio != "0")
+                                                    cadenaSql += "WHERE \"Areas\".\"areId\" = '{1}' AND \"ActivosFijos\".\"actEstado\" LIKE '{2}%' AND \"ActivosFijos\".\"eplCedula\" LIKE '{3}%' ";
+                                                else
+                                                {
+                                                    if (nombre == "" && area != "0" && estado != "<<< TODOS >>>" && custodio == "0")
+                                                        cadenaSql += "WHERE \"Areas\".\"areId\" = '{1}' AND \"ActivosFijos\".\"actEstado\" LIKE '{2}%' ";
+                                                    else
+                                                    {
+                                                        if (nombre == "" && area == "0" && estado != "<<< TODOS >>>" && custodio == "0")
+                                                            cadenaSql += "WHERE \"ActivosFijos\".\"actEstado\" LIKE '{2}%' ";
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }
                     }
                 }
             }
-
             cadenaSql += "ORDER BY \"ActivosFijos\".\"actNombre\" ";
-            NpgsqlCommand cmd = new NpgsqlCommand(string.Format(cadenaSql, nombre, area, estado), conexion);
+            NpgsqlCommand cmd = new NpgsqlCommand(string.Format(cadenaSql, nombre, area, estado, custodio), conexion);
             NpgsqlDataAdapter da = new NpgsqlDataAdapter(cmd);
             ds = new DataSet();
             da.Fill(ds, "tabla");
