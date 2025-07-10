@@ -6,9 +6,12 @@ using Microsoft.VisualBasic.FileIO;
 using System;
 using System.Data;
 using System.Diagnostics;
+using System.Diagnostics.Eventing.Reader;
+using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 
 namespace DocumentsManager.Formularios
@@ -23,6 +26,7 @@ namespace DocumentsManager.Formularios
         public string nodHH = null;
         public string nodHHnew = null;
         public string archExt = null;
+        public string extension = null;
 
         readonly ClsQueryDocumentos sql = new ClsQueryDocumentos();
         public DataSet dsNodos = null;
@@ -31,6 +35,44 @@ namespace DocumentsManager.Formularios
         {
             InitializeComponent();
 
+        }
+
+        private void FrmMantenimientoDocumentos_Load(object sender, EventArgs e)
+        {
+            TvwNodosCarpetas.HideSelection = false;
+            TvwCarpetas.HideSelection = false;
+            TvwCarpetas.Enabled = false;
+            TvwCarpetasMasivo.HideSelection = false;
+
+            //Corregido 2020-10-01
+            DataGridViewButtonColumn botonVerFoto = new DataGridViewButtonColumn
+            {
+                HeaderText = "DOC",
+                Name = "boton",
+                Text = "Ver",
+                UseColumnTextForButtonValue = true
+            };
+            DgvDocumentos.Columns.Add(botonVerFoto);
+            //--
+
+            DgvDocumentos.DataSource = sql.MostrarDatos();
+            dsNodos = sql.CargarNodosCarpetas();
+            CrearNodosDelPadre(0, null);
+            CrearNodosPapa(0, null);
+            CrearNodosPapaMasivo(0, null);
+            //TvwNodosCarpetas.ExpandAll();
+
+            BtnModificar.Visible = false;
+            BtnEliminar.Visible = false;
+            BtnGrabar.Visible = false;
+            BtnCancelar.Visible = false;
+
+            //BtnVisualizar.Enabled = false;
+            BtnCargarDocumento.Enabled = false;
+
+            //DtpFechaDocumento.Value = Convert.ToDateTime("1900/01/01");
+            DtpFechaDocumento.Value = Convert.ToDateTime(DateTime.Today);
+            CmbEstado.SelectedIndex = 0;
         }
 
         private void DgvDocumentos_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -60,6 +102,12 @@ namespace DocumentsManager.Formularios
                     TxtExtencion.Text = Convert.ToString(fila.Cells[9].Value);
                     archExt = TxtExtencion.Text.Trim();
                     TvwCarpetas.ExpandAll();
+
+                    //Localiza el nodo donde esta almacenado el documento para que se pueda visualizar en el 
+                    //mantenimiento del documento
+                    TreeNode foundNode = FindNodeByTag(TvwCarpetas.Nodes, nodHH);
+                    TvwCarpetas.SelectedNode = foundNode;
+                    foundNode.EnsureVisible();
 
                     DtpFechaDocumento.Enabled = false;
                     TxtNombre.Enabled = false;
@@ -116,41 +164,6 @@ namespace DocumentsManager.Formularios
             }
         }
 
-        private void FrmMantenimientoDocumentos_Load(object sender, EventArgs e)
-        {
-            TvwNodosCarpetas.HideSelection = false;
-            TvwCarpetas.HideSelection = false;
-            TvwCarpetasMasivo.HideSelection = false;
-
-            //Corregido 2020-10-01
-            DataGridViewButtonColumn botonVerFoto = new DataGridViewButtonColumn
-            {
-                HeaderText = "DOC",
-                Name = "boton",
-                Text = "Ver",
-                UseColumnTextForButtonValue = true
-            };
-            DgvDocumentos.Columns.Add(botonVerFoto);
-            //--
-
-            DgvDocumentos.DataSource = sql.MostrarDatos();
-            dsNodos = sql.CargarNodosCarpetas();
-            CrearNodosDelPadre(0, null);
-            CrearNodosPapa(0, null);
-            CrearNodosPapaMasivo(0, null);
-            //TvwNodosCarpetas.ExpandAll();
-
-            BtnModificar.Visible = false;
-            BtnEliminar.Visible = false;
-            BtnGrabar.Visible = false;
-            BtnCancelar.Visible = false;
-
-            //BtnVisualizar.Enabled = false;
-
-            DtpFechaDocumento.Value = Convert.ToDateTime("1900/01/01");
-            CmbEstado.SelectedIndex = 0;
-        }
-
         private void TxtNombre_KeyPress(object sender, KeyPressEventArgs e)
         {
             ClsObtenerConexion.ValidarCaracteres(e);
@@ -167,21 +180,26 @@ namespace DocumentsManager.Formularios
 
             BtnNuevo.Visible = false;
             BtnEliminar.Visible = false;
-            BtnGrabar.Visible = true;
+            //BtnGrabar.Visible = true;
             BtnCancelar.Visible = true;
             BtnModificar.Visible = false;
-            BtnReportes.Visible = false;
+            //BtnReportes.Visible = false;
 
             DtpFechaDocumento.Enabled = true;
             TxtNombre.Enabled = true;
             TxtReferencia.Enabled = true;
             TxtUbicacionFisica.Enabled = true;
             CmbEstado.Enabled = true;
+            BtnCargarDocumento.Enabled = true;
             TxtFiltroNombre.Enabled = false;
+            TvwCarpetas.Enabled = true;
+            TvwCarpetas.Focus();
+            TxtNombre.Focus();
 
             TxtId.Text = "";
             TxtArchivo.Text = "";
-            DtpFechaDocumento.Value = Convert.ToDateTime("1900/01/01");
+            //DtpFechaDocumento.Value = Convert.ToDateTime("1900/01/01");
+            DtpFechaDocumento.Value = Convert.ToDateTime(DateTime.Today);
             TxtNombre.Text = "";
             TxtReferencia.Text = "";
             TxtUbicacionFisica.Text = "";
@@ -201,7 +219,7 @@ namespace DocumentsManager.Formularios
                 BtnGrabar.Visible = true;
                 BtnCancelar.Visible = true;
                 BtnModificar.Visible = false;
-                BtnReportes.Visible = false;
+                //BtnReportes.Visible = false;
 
                 DtpFechaDocumento.Enabled = true;
                 TxtNombre.Enabled = true;
@@ -209,12 +227,15 @@ namespace DocumentsManager.Formularios
                 TxtUbicacionFisica.Enabled = true;
                 CmbEstado.Enabled = true;
                 TxtFiltroNombre.Enabled = false;
+                BtnCargarDocumento.Enabled = false;
+                TvwCarpetas.Enabled = true;
 
             }
             else
             {
                 MessageBox.Show("Primero seleccione cualquier fila dando click para proceder con la Modificacion...", "Modificar", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
+
         }
 
         private void BtnEliminar_Click(object sender, EventArgs e)
@@ -261,6 +282,11 @@ namespace DocumentsManager.Formularios
 
         private void BtnGrabar_Click(object sender, EventArgs e)
         {
+            if(nodHHnew != null)
+            {
+
+            }
+
             Computer myComputer = new Computer();
             if (opcion == "add")
             {
@@ -271,24 +297,11 @@ namespace DocumentsManager.Formularios
                 Int32 secNew = Convert.ToInt32(secMax) + 1;
                 string archivo = "D" + string.Format("{0:000000}", secNew);
                 string estado = "";
-                string extencion = "";
 
                 if (CmbEstado.SelectedIndex == 0)
                     estado = "ACTIVO";
                 else
                     estado = "INACTIVO";
-
-                //Asignar el nombre correspondiente al archivo con su respectiva extención.
-                OpenFileDialog ofd = new OpenFileDialog
-                {
-                    //Filter = "Archivos|*.pdf|Todos|*.*"
-                    Filter = "Archivos Todos(*.*)|*.*"
-                };
-                var resultado = ofd.ShowDialog();
-                if (resultado == DialogResult.OK)
-                {
-                    extencion = ofd.FileName.Substring(ofd.FileName.IndexOf("."));
-                }
 
                 if (sql.Insertar(secNew.ToString(),
                                  DtpFechaDocumento.Value,
@@ -298,46 +311,13 @@ namespace DocumentsManager.Formularios
                                  archivo,
                                  estado,
                                  nodHHnew,
-                                 extencion))
+                                 extension))
                 {
                     TxtId.Text = secNew.ToString();
                     TxtArchivo.Text = archivo;
                     DgvDocumentos.DataSource = sql.MostrarDatos();
                     MessageBox.Show("Datos Insertados OK...", "Inserción", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                    if (resultado == DialogResult.OK)
-                    {
-                        //string extencion = ofd.FileName.Substring(ofd.FileName.IndexOf("."));
-                        string nomArch = ofd.SafeFileName;
-                        string oldName = ofd.FileName;
-                        string newName = rutaArchivo + nomArch;
-
-                        //Validar que el archivo NO exista en la carpeta DIGITALIZADOS para poder crearlo 
-                        var _Files = from file in new DirectoryInfo(rutaArchivo).GetFiles()
-                                        where file.Name.Equals(Convert.ToString(TxtArchivo.Text).Trim() + extencion)
-                                        select file;
-
-                        if (_Files.Count() == 0)
-                        {
-                            myComputer.FileSystem.MoveFile(oldName, newName);
-                            myComputer.FileSystem.RenameFile(newName, archivo + extencion);
-                            MessageBox.Show("El archivo se guardo OK...", "Creación Archivo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        }
-                        else
-                        {
-                            MessageBox.Show("El archivo [" + archivo + extencion + "ya existe en la carpeta DIGITALIZADOS, revisar con el administrador del sistema", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        }
-                    }
-                    else
-                    {
-                        MessageBox.Show("No se guardo el archivo...", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
                 }
-                else
-                {
-                    MessageBox.Show("Error al Insertar datos...", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
-                //cmbNivel1.Enabled = false;
             }
 
             if (opcion == "upd")
@@ -363,42 +343,6 @@ namespace DocumentsManager.Formularios
                 {
                     DgvDocumentos.DataSource = sql.MostrarDatos();
                     MessageBox.Show("Datos Modificados OK...", "Modificación", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                    //Asignar el nombre correspondiente al archivo jpg
-                    OpenFileDialog ofd = new OpenFileDialog
-                    {
-                        Filter = "Archivos|Todos|*.*"
-                    };
-                    var resultado = ofd.ShowDialog();
-
-                    if (resultado == DialogResult.OK)
-                    {
-                        string extencion = ofd.FileName.Substring(ofd.FileName.IndexOf("."));
-                        string nomArch = ofd.SafeFileName;
-                        string oldName = ofd.FileName;
-                        string newName = rutaArchivo + nomArch;
-
-                        //Validar que el archivo no exista para poder crearlo en caso de que selecciono
-                        //Cancelar en el cuadro de dialogo que se selecciona el documento
-                        var _Files = from file in new DirectoryInfo(rutaArchivo).GetFiles()
-                                     where file.Name.Equals(Convert.ToString(TxtArchivo.Text).Trim() + extencion)
-                                     select file;
-
-                        if (_Files.Count() == 0)
-                        {
-                            myComputer.FileSystem.MoveFile(oldName, newName);
-                            myComputer.FileSystem.RenameFile(newName, TxtArchivo.Text.Trim() + extencion);
-                            MessageBox.Show("El archivo se guardo OK...", "Creación Archivo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        }
-                        else
-                        {
-                            MessageBox.Show("El archivo [" + TxtArchivo.Text.Trim() + extencion + "] ya existe en la carpeta DIGITALIZADOS, revisar con el administrador del sistema", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        }
-                    }
-                    else
-                    {
-                        MessageBox.Show("No se guardo el Archivo...", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
                 }
                 else
                 {
@@ -411,7 +355,7 @@ namespace DocumentsManager.Formularios
             BtnGrabar.Visible = false;
             BtnCancelar.Visible = false;
             BtnModificar.Visible = false;
-            BtnReportes.Visible = true;
+            //BtnReportes.Visible = true;
 
             DtpFechaDocumento.Enabled = false;
             TxtNombre.Enabled = false;
@@ -419,7 +363,10 @@ namespace DocumentsManager.Formularios
             TxtUbicacionFisica.Enabled = false;
             CmbEstado.Enabled = false;
             TxtFiltroNombre.Enabled = true;
+            TvwCarpetas.Enabled = false;
+
             opcion = "";
+            nodHHnew = null;
 
         }
 
@@ -430,7 +377,7 @@ namespace DocumentsManager.Formularios
             BtnGrabar.Visible = false;
             BtnCancelar.Visible = false;
             BtnModificar.Visible = true;
-            BtnReportes.Visible = true;
+            //BtnReportes.Visible = true;
 
             DtpFechaDocumento.Enabled = false;
             TxtNombre.Enabled = false;
@@ -438,11 +385,18 @@ namespace DocumentsManager.Formularios
             TxtUbicacionFisica.Enabled = false;
             CmbEstado.Enabled = false;
             TxtFiltroNombre.Enabled = true;
+            BtnCargarDocumento.Enabled = false;
+            TvwCarpetas.Enabled=false;
 
-            DtpFechaDocumento.Value = Convert.ToDateTime("1900/01/01");
+            //DtpFechaDocumento.Value = Convert.ToDateTime("1900/01/01");
+            DtpFechaDocumento.Value = Convert.ToDateTime(DateTime.Today);
             CmbEstado.SelectedIndex = 0;
+            BtnCargarDocumento.BackColor = Color.White;
+            BtnCargarDocumento.Text = "Cargar Documento";
+
             //Sirve para activar/desactivar el control TreeView de Carpetas en Mantenimiento
             opcion = "";
+
         }
 
         private void BtnReportes_Click(object sender, EventArgs e)
@@ -503,103 +457,6 @@ namespace DocumentsManager.Formularios
 
         //}
 
-        private void BtnCargar_Click(object sender, EventArgs e)
-        {
-            if (nodHHnew != null)
-            {
-                BtnCargar.Visible = false;
-
-                Computer myComputer = new Computer();
-                LblTotalArchivos.Text = "";
-                LbxListaArchivos.Items.Clear();
-
-                using (var fldrDlg = new FolderBrowserDialog())
-                {
-                    if (fldrDlg.ShowDialog() == DialogResult.OK)
-                    {
-                        folder = fldrDlg.SelectedPath;
-
-                        //Busca en todos los subdirectorios internos
-                        //var _Files = from file in new DirectoryInfo(folder).GetFiles(chek, System.IO.SearchOption.AllDirectories)
-
-                        //Solo busca en el directorio actual
-                        var _Files = from file in new DirectoryInfo(folder).GetFiles("*.*")
-                                     select file;
-
-                        foreach (var file in _Files)
-                        {
-                            LbxListaArchivos.Items.Add(file);
-                        }
-                        LblTotalArchivos.Text = "Se Cargarán [ " + _Files.Count().ToString() + " ] Archivos";
-                        if (_Files.Count() > 0)
-                            BtnSubirBdd.Visible = true;
-                        else
-                            BtnCargar.Visible = true;
-                    }
-                    else
-                    {
-                        BtnCargar.Visible = true;
-                    }
-                }
-            }
-            else
-            {
-                MessageBox.Show("Primero seleccione la Carpeta Destino...", "Cargar", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-        }
-
-        private void BtnSubirBdd_Click(object sender, EventArgs e)
-        {
-            BtnSubirBdd.Visible = false;
-            Computer myComputer = new Computer();
-            foreach (var file in LbxListaArchivos.Items)
-            {
-                string secMax = sql.SecuenciaId();
-                if (secMax == "")
-                    secMax = "0";
-
-                Int32 secNew = Convert.ToInt32(secMax) + 1;
-                string archivo = "D" + string.Format("{0:000000}", secNew);
-                string extencion = file.ToString().Substring(file.ToString().IndexOf("."));
-                string nombreDoc = file.ToString().Substring(0, file.ToString().IndexOf("."));
-                string rutaOrigen = folder + "\\";
-                string oldName = folder + "\\" + file;
-                string newName = rutaArchivo + archivo + extencion;
-                string nomArch = file.ToString();
-
-                if (sql.InsertarMasivo(secNew.ToString(),
-                                 Convert.ToDateTime("1900/01/01"),
-                                 nombreDoc,
-                                 "",
-                                 "",
-                                 archivo,
-                                 "ACTIVO", 
-                                 nodHHnew,
-                                 extencion))
-                {
-                    //Posiblemente se deba validar que no exista en la ruta destino (rutaArchivo)
-
-                    //Busca el archivo en la ruta origen y en caso de que exista copia en la ruta destino.
-                    var _Arch = from arch in new DirectoryInfo(rutaOrigen).GetFiles()
-                                 where arch.Name.Equals(nomArch)
-                                 select arch;
-
-                    if (_Arch.Count() == 1)
-                    {
-                        myComputer.FileSystem.CopyFile(oldName, newName);
-                    }
-                    else
-                    {
-                        MessageBox.Show("No existe la Imagen del Archivo...", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
-                }
-            }
-
-            MessageBox.Show("La Carga Masiva se guardo OK...", "Carga Masiva Archivos", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            LbxListaArchivos.Items.Clear();
-            BtnCargar.Visible = true;
-        }
-
         public void CrearNodosDelPadre(int indicePadre, TreeNode nodoPadre)
         {
             //Creamos un DataView con los Nodos Hijos que dependen del Nodo Padre pasado como parametro
@@ -613,7 +470,8 @@ namespace DocumentsManager.Formularios
                 TreeNode nuevoNodo = new TreeNode
                 {
                     Text = dataRowCurrent["carNombre"].ToString().Trim(),
-                    Name = dataRowCurrent["carIdHijo"].ToString().Trim()
+                    Name = dataRowCurrent["carIdHijo"].ToString().Trim(),
+                    Tag = dataRowCurrent["carIdHijo"].ToString().Trim()
                 };
 
                 //Si el parametro nodoPadre es nulo es porque es la primera llamada, son
@@ -648,7 +506,8 @@ namespace DocumentsManager.Formularios
                 TreeNode nuevoNodo = new TreeNode
                 {
                     Text = dataRowCurrent["carNombre"].ToString().Trim(),
-                    Name = dataRowCurrent["carIdHijo"].ToString().Trim()
+                    Name = dataRowCurrent["carIdHijo"].ToString().Trim(),
+                    Tag = dataRowCurrent["carIdHijo"].ToString().Trim()
                 };
 
                 //Si el parametro nodoPadre es nulo es porque es la primera llamada, son
@@ -692,7 +551,8 @@ namespace DocumentsManager.Formularios
                 TreeNode nuevoNodo = new TreeNode
                 {
                     Text = dataRowCurrent["carNombre"].ToString().Trim(),
-                    Name = dataRowCurrent["carIdHijo"].ToString().Trim()
+                    Name = dataRowCurrent["carIdHijo"].ToString().Trim(),
+                    Tag = dataRowCurrent["carIdHijo"].ToString().Trim()
                 };
 
                 //Si el parametro nodoPadre es nulo es porque es la primera llamada, son
@@ -707,9 +567,156 @@ namespace DocumentsManager.Formularios
             }
         }
 
+        public TreeNode FindNodeByTag(TreeNodeCollection nodes, object tag)
+        {
+            //Localiza el nodo donde esta almacenado el documento
+            foreach (TreeNode node in nodes)
+            {
+                if (node.Tag != null && node.Tag.Equals(tag))
+                    return node;
+
+                TreeNode foundNode = FindNodeByTag(node.Nodes, tag);
+                if (foundNode != null)
+                    return foundNode;
+            }
+            return null;
+        }
+
+
         private void TvwCarpetasMasivo_AfterSelect(object sender, TreeViewEventArgs e)
         {
             nodHHnew = TvwCarpetasMasivo.SelectedNode.Name.Trim();
+        }
+
+        private void BtnCargar_Click(object sender, EventArgs e)
+        {
+            if (nodHHnew != null)
+            {
+                BtnCargaMasiva.Visible = false;
+
+                Computer myComputer = new Computer();
+                LblTotalArchivos.Text = "";
+                LbxListaArchivos.Items.Clear();
+
+                using (var fldrDlg = new FolderBrowserDialog())
+                {
+                    if (fldrDlg.ShowDialog() == DialogResult.OK)
+                    {
+                        folder = fldrDlg.SelectedPath;
+
+                        //Busca en todos los subdirectorios internos
+                        //var _Files = from file in new DirectoryInfo(folder).GetFiles(chek, System.IO.SearchOption.AllDirectories)
+
+                        //Solo busca en el directorio actual
+                        var _Files = from file in new DirectoryInfo(folder).GetFiles("*.*")
+                                     select file;
+
+                        foreach (var file in _Files)
+                        {
+                            LbxListaArchivos.Items.Add(file);
+                        }
+                        LblTotalArchivos.Text = "Se Cargarán [ " + _Files.Count().ToString() + " ] Archivos";
+                        if (_Files.Count() > 0)
+                            BtnSubirBdd.Visible = true;
+                        else
+                            BtnCargaMasiva.Visible = true;
+                    }
+                    else
+                    {
+                        BtnCargaMasiva.Visible = true;
+                    }
+                }
+            }
+            else
+            {
+                MessageBox.Show("Primero seleccione la Carpeta Destino...", "Cargar", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+
+        }
+
+        private void BtnSubirBdd_Click(object sender, EventArgs e)
+        {
+            BtnSubirBdd.Visible = false;
+            Computer myComputer = new Computer();
+            foreach (var file in LbxListaArchivos.Items)
+            {
+                string secMax = sql.SecuenciaId();
+                if (secMax == "")
+                    secMax = "0";
+
+                Int32 secNew = Convert.ToInt32(secMax) + 1;
+                string archivo = "D" + string.Format("{0:000000}", secNew);
+                string extencion = file.ToString().Substring(file.ToString().IndexOf("."));
+                string nombreDoc = file.ToString().Substring(0, file.ToString().IndexOf("."));
+                string rutaOrigen = folder + "\\";
+                string oldName = folder + "\\" + file;
+                string newName = rutaArchivo + archivo + extencion;
+                string nomArch = file.ToString();
+
+                if (sql.InsertarMasivo(secNew.ToString(),
+                                 Convert.ToDateTime("1900/01/01"),
+                                 nombreDoc,
+                                 "",
+                                 "",
+                                 archivo,
+                                 "ACTIVO",
+                                 nodHHnew,
+                                 extencion))
+                {
+                    //Posiblemente se deba validar que no exista en la ruta destino (rutaArchivo)
+
+                    //Busca el archivo en la ruta origen y en caso de que exista copia en la ruta destino.
+                    var _Arch = from arch in new DirectoryInfo(rutaOrigen).GetFiles()
+                                where arch.Name.Equals(nomArch)
+                                select arch;
+
+                    if (_Arch.Count() == 1)
+                    {
+                        myComputer.FileSystem.CopyFile(oldName, newName);
+                    }
+                    else
+                    {
+                        MessageBox.Show("No existe la Imagen del Archivo...", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+            }
+
+            MessageBox.Show("La Carga Masiva se guardo OK...", "Carga Masiva Archivos", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            LbxListaArchivos.Items.Clear();
+            BtnCargaMasiva.Visible = true;
+
+        }
+
+        private void BtnCargarDocumento_Click(object sender, EventArgs e)
+        {
+            //Asignar el nombre correspondiente al archivo con su respectiva extención.
+            OpenFileDialog ofd = new OpenFileDialog
+            {
+                //Filter = "Archivos|*.pdf|Todos|*.*"
+                Filter = "Archivos Todos(*.*)|*.*"
+            };
+            var resultado = ofd.ShowDialog();
+            if (resultado == DialogResult.OK)
+            {
+                BtnCargarDocumento.BackColor = Color.PaleGreen;
+                BtnCargarDocumento.Text = "Documento cargado...!";
+                extension = ofd.FileName.Substring(ofd.FileName.IndexOf("."));
+                BtnGrabar.Visible = true;
+            }
+            else
+            {
+                BtnCargarDocumento.BackColor = Color.White;
+            }
+
+         }
+
+        private void TxtNombre_Validated(object sender, EventArgs e)
+        {
+            if (TxtNombre.Text == "")
+            {
+                MessageBox.Show("Es necesario ingresar el nombre del documento...", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                TxtNombre.Focus();
+            }
         }
     }
 }

@@ -98,6 +98,7 @@ namespace DocumentsManager.Formularios
             TxtNombre.Text = "";
             TxtNombre.Enabled = true;
 
+
         }
 
         private void BtnModificar_Click(object sender, EventArgs e)
@@ -111,6 +112,7 @@ namespace DocumentsManager.Formularios
             BtnModificar.Visible = false;
 
             TxtNombre.Enabled = true;
+
 
         }
 
@@ -141,27 +143,6 @@ namespace DocumentsManager.Formularios
                 else
                     MessageBox.Show("Error: No se puede Eliminar porque existe registro(s) Relacionados en la tabla Documentos", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
-        }
-
-        private void BtnCancelar_Click(object sender, EventArgs e)
-        {
-            BtnNuevo.Visible = true;
-            BtnEliminar.Visible = true;
-            BtnGrabar.Visible = false;
-            BtnCancelar.Visible = false;
-            BtnModificar.Visible = true;
-            GbxCarpeta.Visible = false;
-
-            TxtNodoPadre.Enabled = false;
-            TxtNodoHijo.Enabled = false;
-            TxtNombre.Enabled = false;
-
-            TxtNodoPadre.Text = "";
-            TxtNodoHijo.Text = "";
-            TxtNombre.Text = "";
-
-            RecargarTreeView(opcion);
         }
 
         private void BtnGrabar_Click(object sender, EventArgs e)
@@ -224,7 +205,30 @@ namespace DocumentsManager.Formularios
             opcion = "";
 
             RecargarTreeView(opcion);
+
         }
+
+        private void BtnCancelar_Click(object sender, EventArgs e)
+        {
+            BtnNuevo.Visible = true;
+            BtnEliminar.Visible = true;
+            BtnGrabar.Visible = false;
+            BtnCancelar.Visible = false;
+            BtnModificar.Visible = true;
+            GbxCarpeta.Visible = false;
+
+            TxtNodoPadre.Enabled = false;
+            TxtNodoHijo.Enabled = false;
+            TxtNombre.Enabled = false;
+
+            TxtNodoPadre.Text = "";
+            TxtNodoHijo.Text = "";
+            TxtNombre.Text = "";
+
+            RecargarTreeView(opcion);
+
+        }
+
 
         private void TvwNodosCarpetas_AfterSelect(object sender, TreeViewEventArgs e)
         {
@@ -290,5 +294,6 @@ namespace DocumentsManager.Formularios
                 TxtNombre.Text = "";
             }
         }
+
     }
 }

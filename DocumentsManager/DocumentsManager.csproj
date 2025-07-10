@@ -203,11 +203,23 @@
     <Compile Include="Formularios\FrmMantenimientoAreas.designer.cs">
       <DependentUpon>FrmMantenimientoAreas.cs</DependentUpon>
     </Compile>
+    <Compile Include="Formularios\FrmMantenimientoCarpetas.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\FrmMantenimientoCarpetas.designer.cs">
+      <DependentUpon>FrmMantenimientoCarpetas.cs</DependentUpon>
+    </Compile>
     <Compile Include="Formularios\FrmMantenimientoCodigoCuentas.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Formularios\FrmMantenimientoCodigoCuentas.designer.cs">
       <DependentUpon>FrmMantenimientoCodigoCuentas.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\FrmMantenimientoDocumentos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\FrmMantenimientoDocumentos.designer.cs">
+      <DependentUpon>FrmMantenimientoDocumentos.cs</DependentUpon>
     </Compile>
     <Compile Include="Formularios\FrmMantenimientoEmpleados.cs">
       <SubType>Form</SubType>
@@ -271,8 +283,14 @@
     <EmbeddedResource Include="Formularios\FrmMantenimientoAreas.resx">
       <DependentUpon>FrmMantenimientoAreas.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\FrmMantenimientoCarpetas.resx">
+      <DependentUpon>FrmMantenimientoCarpetas.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Formularios\FrmMantenimientoCodigoCuentas.resx">
       <DependentUpon>FrmMantenimientoCodigoCuentas.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Formularios\frmMantenimientoDocumentos.resx">
+      <DependentUpon>FrmMantenimientoDocumentos.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Formularios\FrmMantenimientoEmpleados.resx">
       <DependentUpon>FrmMantenimientoEmpleados.cs</DependentUpon>

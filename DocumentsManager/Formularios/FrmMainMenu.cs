@@ -10,12 +10,12 @@ namespace DocumentsManager.Formularios
             InitializeComponent();
             PersonalizarDisenio();
 
-            if (usuario == "asistente" || usuario == "auditoria")
-            {
-            ////    BtnDocumentos.Enabled = false;
-            ////    BtnBancos.Enabled = false;
-                BtnActivosFijos.Enabled = false;
-            }
+            //if (usuario == "asistente" || usuario == "auditoria")
+            //{
+            //////    BtnDocumentos.Enabled = false;
+            //////    BtnBancos.Enabled = false;
+            //    BtnActivosFijos.Enabled = false;
+            //}
         }
 
         private void PbxSalir_Click(object sender, EventArgs e)
@@ -81,12 +81,12 @@ namespace DocumentsManager.Formularios
                 subMenu.Visible = false;
         }
 
+        private void BtnDocumentos_Click(object sender, EventArgs e)
+        {
+            AbrirFormularioHijo(new FrmMantenimientoDocumentos());
+            //AbrirFormularioHijo(new FrmNodosCarpetas());
 
-        ////private void BtnDocumentos_Click(object sender, EventArgs e)
-        ////{
-        ////    AbrirFormularioHijo(new FrmMantenimientoDocumentos());
-        ////    //AbrirFormularioHijo(new FrmNodosCarpetas());
-        ////}
+        }
 
         ////private void BtnBancos_Click(object sender, EventArgs e)
         ////{
@@ -122,11 +122,12 @@ namespace DocumentsManager.Formularios
             MostrarSubMenu(PnlTablasSubMenu);
         }
 
-        ////private void BtnCarpetas_Click(object sender, EventArgs e)
-        ////{
-        ////    AbrirFormularioHijo(new FrmMantenimientoCarpetas());
-        ////    OcultarSubMenu();
-        ////}
+        private void BtnCarpetas_Click(object sender, EventArgs e)
+        {
+            AbrirFormularioHijo(new FrmMantenimientoCarpetas());
+            OcultarSubMenu();
+
+        }
 
         ////private void BtnCodigoCuentas_Click(object sender, EventArgs e)
         ////{
@@ -173,6 +174,7 @@ namespace DocumentsManager.Formularios
                 OcultarSubMenu();
             }
         }
+
         ////private void BtnUsuarios_Click(object sender, EventArgs e)
         ////{
         ////    //AbrirFormularioHijo(new FrmMantenimientoUsuarios());

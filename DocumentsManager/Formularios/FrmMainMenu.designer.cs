@@ -36,8 +36,10 @@
             this.LblDashBoard = new System.Windows.Forms.Label();
             this.PbxMenuSidebar = new System.Windows.Forms.PictureBox();
             this.PnlSidebarWraper = new System.Windows.Forms.Panel();
+            this.BtnDocumentos = new System.Windows.Forms.Button();
             this.BtnVacaciones = new System.Windows.Forms.Button();
             this.PnlTablasSubMenu = new System.Windows.Forms.Panel();
+            this.BtnEmpresas = new System.Windows.Forms.Button();
             this.BtnAreas = new System.Windows.Forms.Button();
             this.BtnProveedores = new System.Windows.Forms.Button();
             this.BtnEmpleados = new System.Windows.Forms.Button();
@@ -53,7 +55,7 @@
             this.PnlWraper = new System.Windows.Forms.Panel();
             this.ColapzarBancos = new System.Windows.Forms.Timer(this.components);
             this.ColapzarTablas = new System.Windows.Forms.Timer(this.components);
-            this.BtnEmpresas = new System.Windows.Forms.Button();
+            this.BtnCarpetas = new System.Windows.Forms.Button();
             this.PnlMenuTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.PbxMinimizar)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.PbxSalir)).BeginInit();
@@ -124,6 +126,7 @@
             // PnlSidebarWraper
             // 
             this.PnlSidebarWraper.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(150)))), ((int)(((byte)(38)))), ((int)(((byte)(70)))));
+            this.PnlSidebarWraper.Controls.Add(this.BtnDocumentos);
             this.PnlSidebarWraper.Controls.Add(this.BtnVacaciones);
             this.PnlSidebarWraper.Controls.Add(this.PnlTablasSubMenu);
             this.PnlSidebarWraper.Controls.Add(this.BtnTablas);
@@ -137,6 +140,22 @@
             this.PnlSidebarWraper.Size = new System.Drawing.Size(144, 621);
             this.PnlSidebarWraper.TabIndex = 1;
             // 
+            // BtnDocumentos
+            // 
+            this.BtnDocumentos.AutoSize = true;
+            this.BtnDocumentos.BackColor = System.Drawing.Color.Transparent;
+            this.BtnDocumentos.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.BtnDocumentos.Font = new System.Drawing.Font("Century Gothic", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnDocumentos.ForeColor = System.Drawing.Color.White;
+            this.BtnDocumentos.Location = new System.Drawing.Point(1, 84);
+            this.BtnDocumentos.Margin = new System.Windows.Forms.Padding(2);
+            this.BtnDocumentos.Name = "BtnDocumentos";
+            this.BtnDocumentos.Size = new System.Drawing.Size(141, 41);
+            this.BtnDocumentos.TabIndex = 14;
+            this.BtnDocumentos.Text = "DOCUMENTOS";
+            this.BtnDocumentos.UseVisualStyleBackColor = false;
+            this.BtnDocumentos.Click += new System.EventHandler(this.BtnDocumentos_Click);
+            // 
             // BtnVacaciones
             // 
             this.BtnVacaciones.AutoSize = true;
@@ -144,7 +163,7 @@
             this.BtnVacaciones.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.BtnVacaciones.Font = new System.Drawing.Font("Century Gothic", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnVacaciones.ForeColor = System.Drawing.Color.White;
-            this.BtnVacaciones.Location = new System.Drawing.Point(0, 120);
+            this.BtnVacaciones.Location = new System.Drawing.Point(1, 164);
             this.BtnVacaciones.Margin = new System.Windows.Forms.Padding(2);
             this.BtnVacaciones.Name = "BtnVacaciones";
             this.BtnVacaciones.Size = new System.Drawing.Size(141, 41);
@@ -155,16 +174,34 @@
             // 
             // PnlTablasSubMenu
             // 
+            this.PnlTablasSubMenu.Controls.Add(this.BtnCarpetas);
             this.PnlTablasSubMenu.Controls.Add(this.BtnEmpresas);
             this.PnlTablasSubMenu.Controls.Add(this.BtnAreas);
             this.PnlTablasSubMenu.Controls.Add(this.BtnProveedores);
             this.PnlTablasSubMenu.Controls.Add(this.BtnEmpleados);
             this.PnlTablasSubMenu.Controls.Add(this.BtnPlanCuentas);
-            this.PnlTablasSubMenu.Location = new System.Drawing.Point(6, 200);
+            this.PnlTablasSubMenu.Location = new System.Drawing.Point(7, 244);
             this.PnlTablasSubMenu.Margin = new System.Windows.Forms.Padding(2);
             this.PnlTablasSubMenu.Name = "PnlTablasSubMenu";
-            this.PnlTablasSubMenu.Size = new System.Drawing.Size(136, 174);
+            this.PnlTablasSubMenu.Size = new System.Drawing.Size(136, 366);
             this.PnlTablasSubMenu.TabIndex = 12;
+            // 
+            // BtnEmpresas
+            // 
+            this.BtnEmpresas.AutoSize = true;
+            this.BtnEmpresas.BackColor = System.Drawing.Color.Transparent;
+            this.BtnEmpresas.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.BtnEmpresas.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnEmpresas.ForeColor = System.Drawing.Color.White;
+            this.BtnEmpresas.Location = new System.Drawing.Point(8, 67);
+            this.BtnEmpresas.Margin = new System.Windows.Forms.Padding(2);
+            this.BtnEmpresas.Name = "BtnEmpresas";
+            this.BtnEmpresas.Size = new System.Drawing.Size(127, 31);
+            this.BtnEmpresas.TabIndex = 16;
+            this.BtnEmpresas.Text = "■  Empresas";
+            this.BtnEmpresas.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.BtnEmpresas.UseVisualStyleBackColor = false;
+            this.BtnEmpresas.Click += new System.EventHandler(this.BtnEmpresas_Click);
             // 
             // BtnAreas
             // 
@@ -173,7 +210,7 @@
             this.BtnAreas.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.BtnAreas.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnAreas.ForeColor = System.Drawing.Color.White;
-            this.BtnAreas.Location = new System.Drawing.Point(8, 90);
+            this.BtnAreas.Location = new System.Drawing.Point(8, 7);
             this.BtnAreas.Margin = new System.Windows.Forms.Padding(2);
             this.BtnAreas.Name = "BtnAreas";
             this.BtnAreas.Size = new System.Drawing.Size(127, 31);
@@ -190,7 +227,7 @@
             this.BtnProveedores.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.BtnProveedores.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnProveedores.ForeColor = System.Drawing.Color.White;
-            this.BtnProveedores.Location = new System.Drawing.Point(8, 60);
+            this.BtnProveedores.Location = new System.Drawing.Point(8, 156);
             this.BtnProveedores.Margin = new System.Windows.Forms.Padding(2);
             this.BtnProveedores.Name = "BtnProveedores";
             this.BtnProveedores.Size = new System.Drawing.Size(127, 31);
@@ -207,7 +244,7 @@
             this.BtnEmpleados.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.BtnEmpleados.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnEmpleados.ForeColor = System.Drawing.Color.White;
-            this.BtnEmpleados.Location = new System.Drawing.Point(8, 30);
+            this.BtnEmpleados.Location = new System.Drawing.Point(8, 97);
             this.BtnEmpleados.Margin = new System.Windows.Forms.Padding(2);
             this.BtnEmpleados.Name = "BtnEmpleados";
             this.BtnEmpleados.Size = new System.Drawing.Size(127, 31);
@@ -224,7 +261,7 @@
             this.BtnPlanCuentas.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.BtnPlanCuentas.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnPlanCuentas.ForeColor = System.Drawing.Color.White;
-            this.BtnPlanCuentas.Location = new System.Drawing.Point(8, 0);
+            this.BtnPlanCuentas.Location = new System.Drawing.Point(8, 126);
             this.BtnPlanCuentas.Margin = new System.Windows.Forms.Padding(2);
             this.BtnPlanCuentas.Name = "BtnPlanCuentas";
             this.BtnPlanCuentas.Size = new System.Drawing.Size(127, 31);
@@ -241,7 +278,7 @@
             this.BtnTablas.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.BtnTablas.Font = new System.Drawing.Font("Century Gothic", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnTablas.ForeColor = System.Drawing.Color.White;
-            this.BtnTablas.Location = new System.Drawing.Point(-2, 160);
+            this.BtnTablas.Location = new System.Drawing.Point(0, 204);
             this.BtnTablas.Margin = new System.Windows.Forms.Padding(2);
             this.BtnTablas.Name = "BtnTablas";
             this.BtnTablas.Size = new System.Drawing.Size(143, 41);
@@ -258,7 +295,7 @@
             this.BtnActivosFijos.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.BtnActivosFijos.Font = new System.Drawing.Font("Century Gothic", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnActivosFijos.ForeColor = System.Drawing.Color.White;
-            this.BtnActivosFijos.Location = new System.Drawing.Point(0, 80);
+            this.BtnActivosFijos.Location = new System.Drawing.Point(1, 124);
             this.BtnActivosFijos.Margin = new System.Windows.Forms.Padding(2);
             this.BtnActivosFijos.Name = "BtnActivosFijos";
             this.BtnActivosFijos.Size = new System.Drawing.Size(141, 41);
@@ -333,22 +370,22 @@
             this.PnlWraper.Size = new System.Drawing.Size(1056, 621);
             this.PnlWraper.TabIndex = 2;
             // 
-            // BtnEmpresas
+            // BtnCarpetas
             // 
-            this.BtnEmpresas.AutoSize = true;
-            this.BtnEmpresas.BackColor = System.Drawing.Color.Transparent;
-            this.BtnEmpresas.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.BtnEmpresas.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BtnEmpresas.ForeColor = System.Drawing.Color.White;
-            this.BtnEmpresas.Location = new System.Drawing.Point(8, 120);
-            this.BtnEmpresas.Margin = new System.Windows.Forms.Padding(2);
-            this.BtnEmpresas.Name = "BtnEmpresas";
-            this.BtnEmpresas.Size = new System.Drawing.Size(127, 31);
-            this.BtnEmpresas.TabIndex = 16;
-            this.BtnEmpresas.Text = "■  Empresas";
-            this.BtnEmpresas.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.BtnEmpresas.UseVisualStyleBackColor = false;
-            this.BtnEmpresas.Click += new System.EventHandler(this.BtnEmpresas_Click);
+            this.BtnCarpetas.AutoSize = true;
+            this.BtnCarpetas.BackColor = System.Drawing.Color.Transparent;
+            this.BtnCarpetas.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.BtnCarpetas.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnCarpetas.ForeColor = System.Drawing.Color.White;
+            this.BtnCarpetas.Location = new System.Drawing.Point(8, 37);
+            this.BtnCarpetas.Margin = new System.Windows.Forms.Padding(2);
+            this.BtnCarpetas.Name = "BtnCarpetas";
+            this.BtnCarpetas.Size = new System.Drawing.Size(127, 31);
+            this.BtnCarpetas.TabIndex = 17;
+            this.BtnCarpetas.Text = "■  Carpetas";
+            this.BtnCarpetas.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.BtnCarpetas.UseVisualStyleBackColor = false;
+            this.BtnCarpetas.Click += new System.EventHandler(this.BtnCarpetas_Click);
             // 
             // FrmMainMenu
             // 
@@ -422,6 +459,8 @@
         private System.Windows.Forms.Button BtnAreas;
         private System.Windows.Forms.Button BtnVacaciones;
         private System.Windows.Forms.Button BtnEmpresas;
+        private System.Windows.Forms.Button BtnDocumentos;
+        private System.Windows.Forms.Button BtnCarpetas;
         ////private Bunifu.Framework.UI.BunifuFlatButton BtnCargarArchivo;
         ////private Bunifu.Framework.UI.BunifuFlatButton BtnMovimientos;
         ////private Bunifu.Framework.UI.BunifuFlatButton BtnBancos;

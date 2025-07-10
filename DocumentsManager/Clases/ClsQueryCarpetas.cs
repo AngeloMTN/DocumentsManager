@@ -12,15 +12,15 @@ namespace DocumentsManager.Clases
         {
             string cadenaSql = null;
             conexion.Open();
-            cadenaSql += "SELECT \"carIdPadre\", \"carIdHijo\", \"carNombre ";
+            cadenaSql += "SELECT \"carIdPadre\", \"carIdHijo\", \"carNombre\" ";
             cadenaSql += "FROM \"Carpetas\" ";
             if (opcion == "add")
             {
-                cadenaSql += "ORDER BY \"carIdPadre\", \"carIdHijo\", \"carNombre\"";
+                cadenaSql += "ORDER BY \"carIdPadre\", \"carIdHijo\", \"carNombre\" ";
             }
             else
             {
-                cadenaSql += "ORDER BY \"carNombre\"";
+                cadenaSql += "ORDER BY \"carNombre\" ";
             }
             NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
             NpgsqlDataAdapter da = new NpgsqlDataAdapter(cmd);

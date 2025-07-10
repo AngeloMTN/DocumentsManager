@@ -76,7 +76,7 @@
           <Paragraph>
             <TextRuns>
               <TextRun>
-                <Value>=IIf(First(Fields!VacFechaDesde.Value, "DsVacacionesSolicitud")=CDate("1900-01-01"), "Total Días a Favor:","Total Días Tomados:")</Value>
+                <Value>=IIf(First(Fields!VacFechaDesde.Value, "DsVacacionesSolicitud")=CDate("1900-01-01"), "Días a Favor:","Días Solicitados:")</Value>
                 <Style>
                   <FontSize>9pt</FontSize>
                 </Style>

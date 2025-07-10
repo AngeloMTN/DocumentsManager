@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmMantenimientoCarpetas));
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.GbxCarpeta = new System.Windows.Forms.GroupBox();
             this.RbtRaiz = new System.Windows.Forms.RadioButton();
@@ -39,12 +38,12 @@
             this.TxtNodoPadre = new System.Windows.Forms.TextBox();
             this.LblNombre = new System.Windows.Forms.Label();
             this.LblNodoPadre = new System.Windows.Forms.Label();
-            this.BtnNuevo = new Bunifu.Framework.UI.BunifuThinButton2();
-            this.BtnModificar = new Bunifu.Framework.UI.BunifuThinButton2();
-            this.BtnEliminar = new Bunifu.Framework.UI.BunifuThinButton2();
-            this.BtnCancelar = new Bunifu.Framework.UI.BunifuThinButton2();
-            this.BtnGrabar = new Bunifu.Framework.UI.BunifuThinButton2();
             this.TvwNodosCarpetas = new System.Windows.Forms.TreeView();
+            this.BtnCancelar = new System.Windows.Forms.Button();
+            this.BtnGrabar = new System.Windows.Forms.Button();
+            this.BtnEliminar = new System.Windows.Forms.Button();
+            this.BtnModificar = new System.Windows.Forms.Button();
+            this.BtnNuevo = new System.Windows.Forms.Button();
             this.groupBox1.SuspendLayout();
             this.GbxCarpeta.SuspendLayout();
             this.SuspendLayout();
@@ -63,7 +62,7 @@
             this.groupBox1.Margin = new System.Windows.Forms.Padding(2);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Padding = new System.Windows.Forms.Padding(2);
-            this.groupBox1.Size = new System.Drawing.Size(557, 88);
+            this.groupBox1.Size = new System.Drawing.Size(634, 88);
             this.groupBox1.TabIndex = 4;
             this.groupBox1.TabStop = false;
             // 
@@ -72,11 +71,11 @@
             this.GbxCarpeta.Controls.Add(this.RbtRaiz);
             this.GbxCarpeta.Controls.Add(this.RbtRama);
             this.GbxCarpeta.Font = new System.Drawing.Font("Century Gothic", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.GbxCarpeta.Location = new System.Drawing.Point(418, 8);
+            this.GbxCarpeta.Location = new System.Drawing.Point(404, 8);
             this.GbxCarpeta.Margin = new System.Windows.Forms.Padding(2);
             this.GbxCarpeta.Name = "GbxCarpeta";
             this.GbxCarpeta.Padding = new System.Windows.Forms.Padding(2);
-            this.GbxCarpeta.Size = new System.Drawing.Size(131, 41);
+            this.GbxCarpeta.Size = new System.Drawing.Size(141, 41);
             this.GbxCarpeta.TabIndex = 8;
             this.GbxCarpeta.TabStop = false;
             this.GbxCarpeta.Text = "Tipo Carpeta";
@@ -139,7 +138,7 @@
             this.TxtNombre.Margin = new System.Windows.Forms.Padding(2);
             this.TxtNombre.MaxLength = 50;
             this.TxtNombre.Name = "TxtNombre";
-            this.TxtNombre.Size = new System.Drawing.Size(458, 24);
+            this.TxtNombre.Size = new System.Drawing.Size(537, 24);
             this.TxtNombre.TabIndex = 5;
             this.TxtNombre.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TxtNombre_KeyPress);
             // 
@@ -175,136 +174,6 @@
             this.LblNodoPadre.TabIndex = 0;
             this.LblNodoPadre.Text = "NodoPadre:";
             // 
-            // BtnNuevo
-            // 
-            this.BtnNuevo.ActiveBorderThickness = 1;
-            this.BtnNuevo.ActiveCornerRadius = 20;
-            this.BtnNuevo.ActiveFillColor = System.Drawing.Color.SeaGreen;
-            this.BtnNuevo.ActiveForecolor = System.Drawing.Color.White;
-            this.BtnNuevo.ActiveLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnNuevo.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.BtnNuevo.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("BtnNuevo.BackgroundImage")));
-            this.BtnNuevo.ButtonText = "NUEVO";
-            this.BtnNuevo.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.BtnNuevo.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BtnNuevo.ForeColor = System.Drawing.Color.DarkGray;
-            this.BtnNuevo.IdleBorderThickness = 1;
-            this.BtnNuevo.IdleCornerRadius = 20;
-            this.BtnNuevo.IdleFillColor = System.Drawing.Color.Black;
-            this.BtnNuevo.IdleForecolor = System.Drawing.Color.DarkKhaki;
-            this.BtnNuevo.IdleLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnNuevo.Location = new System.Drawing.Point(9, 530);
-            this.BtnNuevo.Margin = new System.Windows.Forms.Padding(4);
-            this.BtnNuevo.Name = "BtnNuevo";
-            this.BtnNuevo.Size = new System.Drawing.Size(105, 49);
-            this.BtnNuevo.TabIndex = 6;
-            this.BtnNuevo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.BtnNuevo.Click += new System.EventHandler(this.BtnNuevo_Click);
-            // 
-            // BtnModificar
-            // 
-            this.BtnModificar.ActiveBorderThickness = 1;
-            this.BtnModificar.ActiveCornerRadius = 20;
-            this.BtnModificar.ActiveFillColor = System.Drawing.Color.SeaGreen;
-            this.BtnModificar.ActiveForecolor = System.Drawing.Color.White;
-            this.BtnModificar.ActiveLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnModificar.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.BtnModificar.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("BtnModificar.BackgroundImage")));
-            this.BtnModificar.ButtonText = "MODIFICAR";
-            this.BtnModificar.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.BtnModificar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BtnModificar.ForeColor = System.Drawing.Color.DarkGray;
-            this.BtnModificar.IdleBorderThickness = 1;
-            this.BtnModificar.IdleCornerRadius = 20;
-            this.BtnModificar.IdleFillColor = System.Drawing.Color.Black;
-            this.BtnModificar.IdleForecolor = System.Drawing.Color.DarkKhaki;
-            this.BtnModificar.IdleLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnModificar.Location = new System.Drawing.Point(122, 530);
-            this.BtnModificar.Margin = new System.Windows.Forms.Padding(4);
-            this.BtnModificar.Name = "BtnModificar";
-            this.BtnModificar.Size = new System.Drawing.Size(105, 49);
-            this.BtnModificar.TabIndex = 7;
-            this.BtnModificar.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.BtnModificar.Click += new System.EventHandler(this.BtnModificar_Click);
-            // 
-            // BtnEliminar
-            // 
-            this.BtnEliminar.ActiveBorderThickness = 1;
-            this.BtnEliminar.ActiveCornerRadius = 20;
-            this.BtnEliminar.ActiveFillColor = System.Drawing.Color.SeaGreen;
-            this.BtnEliminar.ActiveForecolor = System.Drawing.Color.White;
-            this.BtnEliminar.ActiveLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnEliminar.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.BtnEliminar.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("BtnEliminar.BackgroundImage")));
-            this.BtnEliminar.ButtonText = "ELIMINAR";
-            this.BtnEliminar.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.BtnEliminar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BtnEliminar.ForeColor = System.Drawing.Color.DarkGray;
-            this.BtnEliminar.IdleBorderThickness = 1;
-            this.BtnEliminar.IdleCornerRadius = 20;
-            this.BtnEliminar.IdleFillColor = System.Drawing.Color.Black;
-            this.BtnEliminar.IdleForecolor = System.Drawing.Color.DarkKhaki;
-            this.BtnEliminar.IdleLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnEliminar.Location = new System.Drawing.Point(234, 530);
-            this.BtnEliminar.Margin = new System.Windows.Forms.Padding(4);
-            this.BtnEliminar.Name = "BtnEliminar";
-            this.BtnEliminar.Size = new System.Drawing.Size(105, 49);
-            this.BtnEliminar.TabIndex = 8;
-            this.BtnEliminar.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.BtnEliminar.Click += new System.EventHandler(this.BtnEliminar_Click);
-            // 
-            // BtnCancelar
-            // 
-            this.BtnCancelar.ActiveBorderThickness = 1;
-            this.BtnCancelar.ActiveCornerRadius = 20;
-            this.BtnCancelar.ActiveFillColor = System.Drawing.Color.SeaGreen;
-            this.BtnCancelar.ActiveForecolor = System.Drawing.Color.White;
-            this.BtnCancelar.ActiveLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnCancelar.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.BtnCancelar.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("BtnCancelar.BackgroundImage")));
-            this.BtnCancelar.ButtonText = "CANCELAR";
-            this.BtnCancelar.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.BtnCancelar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BtnCancelar.ForeColor = System.Drawing.Color.DarkGray;
-            this.BtnCancelar.IdleBorderThickness = 1;
-            this.BtnCancelar.IdleCornerRadius = 20;
-            this.BtnCancelar.IdleFillColor = System.Drawing.Color.Black;
-            this.BtnCancelar.IdleForecolor = System.Drawing.Color.DarkKhaki;
-            this.BtnCancelar.IdleLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnCancelar.Location = new System.Drawing.Point(346, 530);
-            this.BtnCancelar.Margin = new System.Windows.Forms.Padding(4);
-            this.BtnCancelar.Name = "BtnCancelar";
-            this.BtnCancelar.Size = new System.Drawing.Size(105, 49);
-            this.BtnCancelar.TabIndex = 9;
-            this.BtnCancelar.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.BtnCancelar.Click += new System.EventHandler(this.BtnCancelar_Click);
-            // 
-            // BtnGrabar
-            // 
-            this.BtnGrabar.ActiveBorderThickness = 1;
-            this.BtnGrabar.ActiveCornerRadius = 20;
-            this.BtnGrabar.ActiveFillColor = System.Drawing.Color.SeaGreen;
-            this.BtnGrabar.ActiveForecolor = System.Drawing.Color.White;
-            this.BtnGrabar.ActiveLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnGrabar.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.BtnGrabar.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("BtnGrabar.BackgroundImage")));
-            this.BtnGrabar.ButtonText = "GRABAR";
-            this.BtnGrabar.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.BtnGrabar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BtnGrabar.ForeColor = System.Drawing.Color.DarkGray;
-            this.BtnGrabar.IdleBorderThickness = 1;
-            this.BtnGrabar.IdleCornerRadius = 20;
-            this.BtnGrabar.IdleFillColor = System.Drawing.Color.Black;
-            this.BtnGrabar.IdleForecolor = System.Drawing.Color.DarkKhaki;
-            this.BtnGrabar.IdleLineColor = System.Drawing.Color.SeaGreen;
-            this.BtnGrabar.Location = new System.Drawing.Point(462, 530);
-            this.BtnGrabar.Margin = new System.Windows.Forms.Padding(4);
-            this.BtnGrabar.Name = "BtnGrabar";
-            this.BtnGrabar.Size = new System.Drawing.Size(105, 49);
-            this.BtnGrabar.TabIndex = 10;
-            this.BtnGrabar.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.BtnGrabar.Click += new System.EventHandler(this.BtnGrabar_Click);
-            // 
             // TvwNodosCarpetas
             // 
             this.TvwNodosCarpetas.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(66)))), ((int)(((byte)(91)))));
@@ -313,9 +182,84 @@
             this.TvwNodosCarpetas.Location = new System.Drawing.Point(10, 93);
             this.TvwNodosCarpetas.Margin = new System.Windows.Forms.Padding(2);
             this.TvwNodosCarpetas.Name = "TvwNodosCarpetas";
-            this.TvwNodosCarpetas.Size = new System.Drawing.Size(557, 431);
+            this.TvwNodosCarpetas.Size = new System.Drawing.Size(633, 431);
             this.TvwNodosCarpetas.TabIndex = 29;
             this.TvwNodosCarpetas.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.TvwNodosCarpetas_AfterSelect);
+            // 
+            // BtnCancelar
+            // 
+            this.BtnCancelar.AutoSize = true;
+            this.BtnCancelar.BackColor = System.Drawing.Color.SteelBlue;
+            this.BtnCancelar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnCancelar.ForeColor = System.Drawing.Color.Firebrick;
+            this.BtnCancelar.Location = new System.Drawing.Point(523, 528);
+            this.BtnCancelar.Margin = new System.Windows.Forms.Padding(2);
+            this.BtnCancelar.Name = "BtnCancelar";
+            this.BtnCancelar.Size = new System.Drawing.Size(120, 49);
+            this.BtnCancelar.TabIndex = 34;
+            this.BtnCancelar.Text = "CANCELAR";
+            this.BtnCancelar.UseVisualStyleBackColor = false;
+            this.BtnCancelar.Click += new System.EventHandler(this.BtnCancelar_Click);
+            // 
+            // BtnGrabar
+            // 
+            this.BtnGrabar.AutoSize = true;
+            this.BtnGrabar.BackColor = System.Drawing.Color.SteelBlue;
+            this.BtnGrabar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnGrabar.ForeColor = System.Drawing.Color.LawnGreen;
+            this.BtnGrabar.Location = new System.Drawing.Point(394, 528);
+            this.BtnGrabar.Margin = new System.Windows.Forms.Padding(2);
+            this.BtnGrabar.Name = "BtnGrabar";
+            this.BtnGrabar.Size = new System.Drawing.Size(120, 49);
+            this.BtnGrabar.TabIndex = 33;
+            this.BtnGrabar.Text = "GRABAR";
+            this.BtnGrabar.UseVisualStyleBackColor = false;
+            this.BtnGrabar.Click += new System.EventHandler(this.BtnGrabar_Click);
+            // 
+            // BtnEliminar
+            // 
+            this.BtnEliminar.AutoSize = true;
+            this.BtnEliminar.BackColor = System.Drawing.Color.SteelBlue;
+            this.BtnEliminar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnEliminar.ForeColor = System.Drawing.Color.Black;
+            this.BtnEliminar.Location = new System.Drawing.Point(265, 528);
+            this.BtnEliminar.Margin = new System.Windows.Forms.Padding(2);
+            this.BtnEliminar.Name = "BtnEliminar";
+            this.BtnEliminar.Size = new System.Drawing.Size(120, 49);
+            this.BtnEliminar.TabIndex = 32;
+            this.BtnEliminar.Text = "ELIMINAR";
+            this.BtnEliminar.UseVisualStyleBackColor = false;
+            this.BtnEliminar.Click += new System.EventHandler(this.BtnEliminar_Click);
+            // 
+            // BtnModificar
+            // 
+            this.BtnModificar.AutoSize = true;
+            this.BtnModificar.BackColor = System.Drawing.Color.SteelBlue;
+            this.BtnModificar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnModificar.ForeColor = System.Drawing.Color.Black;
+            this.BtnModificar.Location = new System.Drawing.Point(138, 528);
+            this.BtnModificar.Margin = new System.Windows.Forms.Padding(2);
+            this.BtnModificar.Name = "BtnModificar";
+            this.BtnModificar.Size = new System.Drawing.Size(120, 49);
+            this.BtnModificar.TabIndex = 31;
+            this.BtnModificar.Text = "MODIFICAR";
+            this.BtnModificar.UseVisualStyleBackColor = false;
+            this.BtnModificar.Click += new System.EventHandler(this.BtnModificar_Click);
+            // 
+            // BtnNuevo
+            // 
+            this.BtnNuevo.AutoSize = true;
+            this.BtnNuevo.BackColor = System.Drawing.Color.SteelBlue;
+            this.BtnNuevo.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BtnNuevo.ForeColor = System.Drawing.Color.Black;
+            this.BtnNuevo.Location = new System.Drawing.Point(11, 528);
+            this.BtnNuevo.Margin = new System.Windows.Forms.Padding(2);
+            this.BtnNuevo.Name = "BtnNuevo";
+            this.BtnNuevo.Size = new System.Drawing.Size(120, 49);
+            this.BtnNuevo.TabIndex = 30;
+            this.BtnNuevo.Text = "NUEVO";
+            this.BtnNuevo.UseVisualStyleBackColor = false;
+            this.BtnNuevo.Click += new System.EventHandler(this.BtnNuevo_Click);
             // 
             // FrmMantenimientoCarpetas
             // 
@@ -323,12 +267,12 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.ClientSize = new System.Drawing.Size(980, 582);
-            this.Controls.Add(this.TvwNodosCarpetas);
-            this.Controls.Add(this.BtnGrabar);
             this.Controls.Add(this.BtnCancelar);
+            this.Controls.Add(this.BtnGrabar);
             this.Controls.Add(this.BtnEliminar);
             this.Controls.Add(this.BtnModificar);
             this.Controls.Add(this.BtnNuevo);
+            this.Controls.Add(this.TvwNodosCarpetas);
             this.Controls.Add(this.groupBox1);
             this.ForeColor = System.Drawing.Color.Black;
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D;
@@ -344,6 +288,7 @@
             this.GbxCarpeta.ResumeLayout(false);
             this.GbxCarpeta.PerformLayout();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -353,16 +298,21 @@
         private System.Windows.Forms.TextBox TxtNodoPadre;
         private System.Windows.Forms.Label LblNombre;
         private System.Windows.Forms.Label LblNodoPadre;
-        private Bunifu.Framework.UI.BunifuThinButton2 BtnNuevo;
-        private Bunifu.Framework.UI.BunifuThinButton2 BtnModificar;
-        private Bunifu.Framework.UI.BunifuThinButton2 BtnEliminar;
-        private Bunifu.Framework.UI.BunifuThinButton2 BtnCancelar;
-        private Bunifu.Framework.UI.BunifuThinButton2 BtnGrabar;
+        //private Bunifu.Framework.UI.BunifuThinButton2 BtnNuevo;
+        //private Bunifu.Framework.UI.BunifuThinButton2 BtnModificar;
+        //private Bunifu.Framework.UI.BunifuThinButton2 BtnEliminar;
+        //private Bunifu.Framework.UI.BunifuThinButton2 BtnCancelar;
+        //private Bunifu.Framework.UI.BunifuThinButton2 BtnGrabar;
         private System.Windows.Forms.Label LblNodoHijo;
         private System.Windows.Forms.TextBox TxtNodoHijo;
         private System.Windows.Forms.TreeView TvwNodosCarpetas;
         private System.Windows.Forms.GroupBox GbxCarpeta;
         private System.Windows.Forms.RadioButton RbtRaiz;
         private System.Windows.Forms.RadioButton RbtRama;
+        private System.Windows.Forms.Button BtnCancelar;
+        private System.Windows.Forms.Button BtnGrabar;
+        private System.Windows.Forms.Button BtnEliminar;
+        private System.Windows.Forms.Button BtnModificar;
+        private System.Windows.Forms.Button BtnNuevo;
     }
 }

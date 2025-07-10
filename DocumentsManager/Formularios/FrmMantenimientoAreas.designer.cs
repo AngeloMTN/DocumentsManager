@@ -29,9 +29,9 @@ namespace DocumentsManager.Formularios
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.BtnFiltroBuscar = new System.Windows.Forms.Button();
             this.TxtFiltroNombre = new System.Windows.Forms.TextBox();
@@ -58,11 +58,11 @@ namespace DocumentsManager.Formularios
             this.groupBox2.Controls.Add(this.TxtFiltroNombre);
             this.groupBox2.Controls.Add(this.LblFiltroNombre);
             this.groupBox2.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox2.Location = new System.Drawing.Point(17, 81);
-            this.groupBox2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.groupBox2.Location = new System.Drawing.Point(13, 66);
+            this.groupBox2.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.groupBox2.Size = new System.Drawing.Size(755, 63);
+            this.groupBox2.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.groupBox2.Size = new System.Drawing.Size(566, 51);
             this.groupBox2.TabIndex = 18;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Filtros de búsqueda:";
@@ -71,10 +71,10 @@ namespace DocumentsManager.Formularios
             // 
             this.BtnFiltroBuscar.BackColor = System.Drawing.Color.SteelBlue;
             this.BtnFiltroBuscar.ForeColor = System.Drawing.Color.Black;
-            this.BtnFiltroBuscar.Location = new System.Drawing.Point(659, 16);
-            this.BtnFiltroBuscar.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.BtnFiltroBuscar.Location = new System.Drawing.Point(494, 13);
+            this.BtnFiltroBuscar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.BtnFiltroBuscar.Name = "BtnFiltroBuscar";
-            this.BtnFiltroBuscar.Size = new System.Drawing.Size(91, 39);
+            this.BtnFiltroBuscar.Size = new System.Drawing.Size(68, 32);
             this.BtnFiltroBuscar.TabIndex = 3;
             this.BtnFiltroBuscar.Text = "Buscar...";
             this.BtnFiltroBuscar.UseVisualStyleBackColor = false;
@@ -83,18 +83,19 @@ namespace DocumentsManager.Formularios
             // TxtFiltroNombre
             // 
             this.TxtFiltroNombre.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtFiltroNombre.Location = new System.Drawing.Point(77, 25);
-            this.TxtFiltroNombre.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.TxtFiltroNombre.Location = new System.Drawing.Point(58, 20);
+            this.TxtFiltroNombre.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.TxtFiltroNombre.Name = "TxtFiltroNombre";
-            this.TxtFiltroNombre.Size = new System.Drawing.Size(560, 28);
+            this.TxtFiltroNombre.Size = new System.Drawing.Size(421, 24);
             this.TxtFiltroNombre.TabIndex = 1;
             // 
             // LblFiltroNombre
             // 
             this.LblFiltroNombre.AutoSize = true;
-            this.LblFiltroNombre.Location = new System.Drawing.Point(5, 28);
+            this.LblFiltroNombre.Location = new System.Drawing.Point(4, 23);
+            this.LblFiltroNombre.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.LblFiltroNombre.Name = "LblFiltroNombre";
-            this.LblFiltroNombre.Size = new System.Drawing.Size(72, 20);
+            this.LblFiltroNombre.Size = new System.Drawing.Size(59, 17);
             this.LblFiltroNombre.TabIndex = 0;
             this.LblFiltroNombre.Text = "Nombre:";
             // 
@@ -105,11 +106,11 @@ namespace DocumentsManager.Formularios
             this.groupBox1.Controls.Add(this.LblNombre);
             this.groupBox1.Controls.Add(this.LblCodigo);
             this.groupBox1.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox1.Location = new System.Drawing.Point(17, 5);
-            this.groupBox1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.groupBox1.Location = new System.Drawing.Point(13, 4);
+            this.groupBox1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.groupBox1.Size = new System.Drawing.Size(755, 71);
+            this.groupBox1.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.groupBox1.Size = new System.Drawing.Size(566, 58);
             this.groupBox1.TabIndex = 17;
             this.groupBox1.TabStop = false;
             // 
@@ -117,11 +118,11 @@ namespace DocumentsManager.Formularios
             // 
             this.TxtNombre.Enabled = false;
             this.TxtNombre.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtNombre.Location = new System.Drawing.Point(120, 34);
-            this.TxtNombre.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.TxtNombre.Location = new System.Drawing.Point(90, 28);
+            this.TxtNombre.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.TxtNombre.MaxLength = 50;
             this.TxtNombre.Name = "TxtNombre";
-            this.TxtNombre.Size = new System.Drawing.Size(617, 28);
+            this.TxtNombre.Size = new System.Drawing.Size(464, 24);
             this.TxtNombre.TabIndex = 5;
             // 
             // TxtCodigo
@@ -129,28 +130,30 @@ namespace DocumentsManager.Formularios
             this.TxtCodigo.CharacterCasing = System.Windows.Forms.CharacterCasing.Lower;
             this.TxtCodigo.Enabled = false;
             this.TxtCodigo.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TxtCodigo.Location = new System.Drawing.Point(21, 34);
-            this.TxtCodigo.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.TxtCodigo.Location = new System.Drawing.Point(16, 28);
+            this.TxtCodigo.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.TxtCodigo.MaxLength = 10;
             this.TxtCodigo.Name = "TxtCodigo";
-            this.TxtCodigo.Size = new System.Drawing.Size(67, 28);
+            this.TxtCodigo.Size = new System.Drawing.Size(51, 24);
             this.TxtCodigo.TabIndex = 3;
             // 
             // LblNombre
             // 
             this.LblNombre.AutoSize = true;
-            this.LblNombre.Location = new System.Drawing.Point(117, 15);
+            this.LblNombre.Location = new System.Drawing.Point(88, 12);
+            this.LblNombre.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.LblNombre.Name = "LblNombre";
-            this.LblNombre.Size = new System.Drawing.Size(72, 20);
+            this.LblNombre.Size = new System.Drawing.Size(59, 17);
             this.LblNombre.TabIndex = 1;
             this.LblNombre.Text = "Nombre:";
             // 
             // LblCodigo
             // 
             this.LblCodigo.AutoSize = true;
-            this.LblCodigo.Location = new System.Drawing.Point(19, 14);
+            this.LblCodigo.Location = new System.Drawing.Point(14, 11);
+            this.LblCodigo.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.LblCodigo.Name = "LblCodigo";
-            this.LblCodigo.Size = new System.Drawing.Size(68, 20);
+            this.LblCodigo.Size = new System.Drawing.Size(55, 17);
             this.LblCodigo.TabIndex = 0;
             this.LblCodigo.Text = "Codigo:";
             // 
@@ -161,41 +164,41 @@ namespace DocumentsManager.Formularios
             this.DgvAreas.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(66)))), ((int)(((byte)(91)))));
             this.DgvAreas.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.DgvAreas.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle13.BackColor = System.Drawing.Color.Navy;
-            dataGridViewCellStyle13.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle13.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle13.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle13.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle13.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.DgvAreas.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle13;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.Navy;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.DgvAreas.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.DgvAreas.ColumnHeadersHeight = 30;
             this.DgvAreas.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.DgvAreas.EnableHeadersVisualStyles = false;
             this.DgvAreas.GridColor = System.Drawing.Color.SteelBlue;
-            this.DgvAreas.Location = new System.Drawing.Point(27, 161);
-            this.DgvAreas.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.DgvAreas.Location = new System.Drawing.Point(20, 131);
+            this.DgvAreas.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.DgvAreas.Name = "DgvAreas";
             this.DgvAreas.ReadOnly = true;
-            dataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle14.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(66)))), ((int)(((byte)(91)))));
-            dataGridViewCellStyle14.Font = new System.Drawing.Font("Tahoma", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle14.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle14.SelectionBackColor = System.Drawing.Color.SteelBlue;
-            dataGridViewCellStyle14.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle14.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.DgvAreas.RowHeadersDefaultCellStyle = dataGridViewCellStyle14;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(66)))), ((int)(((byte)(91)))));
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Tahoma", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.SteelBlue;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.DgvAreas.RowHeadersDefaultCellStyle = dataGridViewCellStyle2;
             this.DgvAreas.RowHeadersWidth = 51;
-            dataGridViewCellStyle15.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(66)))), ((int)(((byte)(91)))));
-            dataGridViewCellStyle15.Font = new System.Drawing.Font("Tahoma", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle15.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle15.SelectionBackColor = System.Drawing.Color.SteelBlue;
-            dataGridViewCellStyle15.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle15.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.DgvAreas.RowsDefaultCellStyle = dataGridViewCellStyle15;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(66)))), ((int)(((byte)(91)))));
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Tahoma", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.SteelBlue;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.DgvAreas.RowsDefaultCellStyle = dataGridViewCellStyle3;
             this.DgvAreas.RowTemplate.Height = 24;
             this.DgvAreas.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.DgvAreas.Size = new System.Drawing.Size(755, 490);
+            this.DgvAreas.Size = new System.Drawing.Size(566, 398);
             this.DgvAreas.TabIndex = 16;
             this.DgvAreas.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DgvAreas_CellClick);
             // 
@@ -205,9 +208,10 @@ namespace DocumentsManager.Formularios
             this.BtnCancelar.BackColor = System.Drawing.Color.SteelBlue;
             this.BtnCancelar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnCancelar.ForeColor = System.Drawing.Color.Firebrick;
-            this.BtnCancelar.Location = new System.Drawing.Point(642, 656);
+            this.BtnCancelar.Location = new System.Drawing.Point(482, 533);
+            this.BtnCancelar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.BtnCancelar.Name = "BtnCancelar";
-            this.BtnCancelar.Size = new System.Drawing.Size(140, 60);
+            this.BtnCancelar.Size = new System.Drawing.Size(110, 49);
             this.BtnCancelar.TabIndex = 39;
             this.BtnCancelar.Text = "CANCELAR";
             this.BtnCancelar.UseVisualStyleBackColor = false;
@@ -219,9 +223,10 @@ namespace DocumentsManager.Formularios
             this.BtnGrabar.BackColor = System.Drawing.Color.SteelBlue;
             this.BtnGrabar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnGrabar.ForeColor = System.Drawing.Color.LawnGreen;
-            this.BtnGrabar.Location = new System.Drawing.Point(488, 656);
+            this.BtnGrabar.Location = new System.Drawing.Point(369, 533);
+            this.BtnGrabar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.BtnGrabar.Name = "BtnGrabar";
-            this.BtnGrabar.Size = new System.Drawing.Size(140, 60);
+            this.BtnGrabar.Size = new System.Drawing.Size(105, 49);
             this.BtnGrabar.TabIndex = 38;
             this.BtnGrabar.Text = "GRABAR";
             this.BtnGrabar.UseVisualStyleBackColor = false;
@@ -233,9 +238,10 @@ namespace DocumentsManager.Formularios
             this.BtnEliminar.BackColor = System.Drawing.Color.SteelBlue;
             this.BtnEliminar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnEliminar.ForeColor = System.Drawing.Color.Black;
-            this.BtnEliminar.Location = new System.Drawing.Point(334, 656);
+            this.BtnEliminar.Location = new System.Drawing.Point(256, 533);
+            this.BtnEliminar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.BtnEliminar.Name = "BtnEliminar";
-            this.BtnEliminar.Size = new System.Drawing.Size(140, 60);
+            this.BtnEliminar.Size = new System.Drawing.Size(105, 49);
             this.BtnEliminar.TabIndex = 37;
             this.BtnEliminar.Text = "ELIMINAR";
             this.BtnEliminar.UseVisualStyleBackColor = false;
@@ -247,9 +253,10 @@ namespace DocumentsManager.Formularios
             this.BtnModificar.BackColor = System.Drawing.Color.SteelBlue;
             this.BtnModificar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnModificar.ForeColor = System.Drawing.Color.Black;
-            this.BtnModificar.Location = new System.Drawing.Point(179, 656);
+            this.BtnModificar.Location = new System.Drawing.Point(134, 533);
+            this.BtnModificar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.BtnModificar.Name = "BtnModificar";
-            this.BtnModificar.Size = new System.Drawing.Size(140, 60);
+            this.BtnModificar.Size = new System.Drawing.Size(115, 49);
             this.BtnModificar.TabIndex = 36;
             this.BtnModificar.Text = "MODIFICAR";
             this.BtnModificar.UseVisualStyleBackColor = false;
@@ -261,9 +268,10 @@ namespace DocumentsManager.Formularios
             this.BtnNuevo.BackColor = System.Drawing.Color.SteelBlue;
             this.BtnNuevo.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BtnNuevo.ForeColor = System.Drawing.Color.Black;
-            this.BtnNuevo.Location = new System.Drawing.Point(26, 656);
+            this.BtnNuevo.Location = new System.Drawing.Point(20, 533);
+            this.BtnNuevo.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.BtnNuevo.Name = "BtnNuevo";
-            this.BtnNuevo.Size = new System.Drawing.Size(140, 60);
+            this.BtnNuevo.Size = new System.Drawing.Size(105, 49);
             this.BtnNuevo.TabIndex = 35;
             this.BtnNuevo.Text = "NUEVO";
             this.BtnNuevo.UseVisualStyleBackColor = false;
@@ -271,10 +279,10 @@ namespace DocumentsManager.Formularios
             // 
             // FrmMantenimientoAreas
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.ClientSize = new System.Drawing.Size(1312, 721);
+            this.ClientSize = new System.Drawing.Size(984, 586);
             this.Controls.Add(this.BtnCancelar);
             this.Controls.Add(this.BtnGrabar);
             this.Controls.Add(this.BtnEliminar);
@@ -283,7 +291,7 @@ namespace DocumentsManager.Formularios
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.DgvAreas);
-            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "FrmMantenimientoAreas";
             this.Text = "FrmMantenimientoAreas";
             this.Load += new System.EventHandler(this.FrmMantenimientoAreas_Load);
