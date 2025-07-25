@@ -1,4 +1,5 @@
-﻿using DocumentsManager.Clases;
+﻿using Castle.Components.DictionaryAdapter.Xml;
+using DocumentsManager.Clases;
 using DocumentsManager.Properties;
 //using DocumentsManager.Reportes;
 using Microsoft.VisualBasic.Devices;
@@ -19,14 +20,19 @@ namespace DocumentsManager.Formularios
     public partial class FrmMantenimientoDocumentos : Form
     {
         private static readonly string rutaArchivo = Settings.Default.RutaDocumentoDigitalizado;
-        public string nombreArchivo = null;
+        //public string nombreArchivo = null;
         public string opcion = null;
         public string folder = null;
         public string chek = null;
         public string nodHH = null;
         public string nodHHnew = null;
+        public string nodHHnewNombre = null;
         public string archExt = null;
         public string extension = null;
+        public string nomArch = null;
+        public string oldName = null;
+        public string newName = null;
+
 
         readonly ClsQueryDocumentos sql = new ClsQueryDocumentos();
         public DataSet dsNodos = null;
@@ -34,6 +40,8 @@ namespace DocumentsManager.Formularios
         public FrmMantenimientoDocumentos()
         {
             InitializeComponent();
+
+            CmbFiltroEstado.SelectedIndex = 1;
 
         }
 
@@ -52,10 +60,13 @@ namespace DocumentsManager.Formularios
                 Text = "Ver",
                 UseColumnTextForButtonValue = true
             };
+
             DgvDocumentos.Columns.Add(botonVerFoto);
             //--
 
-            DgvDocumentos.DataSource = sql.MostrarDatos();
+            //Carga los documentos de la BBDD a la grilla
+            //DgvDocumentos.DataSource = sql.MostrarDatos();
+
             dsNodos = sql.CargarNodosCarpetas();
             CrearNodosDelPadre(0, null);
             CrearNodosPapa(0, null);
@@ -66,13 +77,14 @@ namespace DocumentsManager.Formularios
             BtnEliminar.Visible = false;
             BtnGrabar.Visible = false;
             BtnCancelar.Visible = false;
-
+            BtnReemplazarDocumento.Visible = false;
             //BtnVisualizar.Enabled = false;
             BtnCargarDocumento.Enabled = false;
 
             //DtpFechaDocumento.Value = Convert.ToDateTime("1900/01/01");
             DtpFechaDocumento.Value = Convert.ToDateTime(DateTime.Today);
             CmbEstado.SelectedIndex = 0;
+
         }
 
         private void DgvDocumentos_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -99,6 +111,7 @@ namespace DocumentsManager.Formularios
                     else
                         CmbEstado.SelectedIndex = 1;
                     nodHH = Convert.ToString(fila.Cells[8].Value);
+                    nodHHnew = Convert.ToString(fila.Cells[8].Value);
                     TxtExtencion.Text = Convert.ToString(fila.Cells[9].Value);
                     archExt = TxtExtencion.Text.Trim();
                     TvwCarpetas.ExpandAll();
@@ -117,21 +130,23 @@ namespace DocumentsManager.Formularios
                     //BtnVisualizar.Enabled = true;
                     BtnModificar.Visible = true;
                     BtnEliminar.Visible = true;
+                    BtnReemplazarDocumento.Visible = true;
 
-                    nombreArchivo = null;
+                    //nombreArchivo = null;
 
-                    var _Files = from file in new DirectoryInfo(rutaArchivo).GetFiles()
-                                 where file.Name.Equals(Convert.ToString(fila.Cells[5].Value) + archExt)
-                                 select file;
+                    //var _Files = from file in new DirectoryInfo(rutaArchivo).GetFiles()
+                    //             where file.Name.Equals(Convert.ToString(fila.Cells[5].Value) + archExt)
+                    //             select file;
 
-                    if (_Files.Count() == 0)
-                    {
-                        nombreArchivo = null;
-                    }
-                    else
-                    {
-                        nombreArchivo += Convert.ToString(fila.Cells[5].Value) + archExt;
-                    }
+                    //if (_Files.Count() == 0)
+                    //{
+                    //    nombreArchivo = null;
+                    //}
+                    //else
+                    //{
+                    //    nombreArchivo += Convert.ToString(fila.Cells[5].Value) + archExt;
+                    //}
+
                     //Cambio 2020-10-01
                     if (e.ColumnIndex != -1)
                     {
@@ -166,7 +181,7 @@ namespace DocumentsManager.Formularios
 
         private void TxtNombre_KeyPress(object sender, KeyPressEventArgs e)
         {
-            ClsObtenerConexion.ValidarCaracteres(e);
+            //ClsObtenerConexion.ValidarCaracteres(e);
         }
 
         private void TxtUbicacionFisica_KeyPress(object sender, KeyPressEventArgs e)
@@ -183,6 +198,7 @@ namespace DocumentsManager.Formularios
             //BtnGrabar.Visible = true;
             BtnCancelar.Visible = true;
             BtnModificar.Visible = false;
+            BtnReemplazarDocumento.Visible = false;
             //BtnReportes.Visible = false;
 
             DtpFechaDocumento.Enabled = true;
@@ -219,6 +235,7 @@ namespace DocumentsManager.Formularios
                 BtnGrabar.Visible = true;
                 BtnCancelar.Visible = true;
                 BtnModificar.Visible = false;
+                BtnReemplazarDocumento.Visible = false;
                 //BtnReportes.Visible = false;
 
                 DtpFechaDocumento.Enabled = true;
@@ -264,7 +281,7 @@ namespace DocumentsManager.Formularios
 
                         sql.LimpiarCampos(this, groupBox1);
                         CmbEstado.SelectedIndex = 0;
-                        DtpFechaDocumento.Value = Convert.ToDateTime("1900/01/01");
+                        DtpFechaDocumento.Value = Convert.ToDateTime(DateTime.Today);
                         BtnFiltroBuscar.PerformClick();
 
                     }
@@ -282,11 +299,6 @@ namespace DocumentsManager.Formularios
 
         private void BtnGrabar_Click(object sender, EventArgs e)
         {
-            if(nodHHnew != null)
-            {
-
-            }
-
             Computer myComputer = new Computer();
             if (opcion == "add")
             {
@@ -317,7 +329,29 @@ namespace DocumentsManager.Formularios
                     TxtArchivo.Text = archivo;
                     DgvDocumentos.DataSource = sql.MostrarDatos();
                     MessageBox.Show("Datos Insertados OK...", "Inserción", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    //Validar que el archivo NO exista en la carpeta DIGITALIZADOS para poder crearlo 
+                    var _Files = from file in new DirectoryInfo(rutaArchivo).GetFiles()
+                                    where file.Name.Equals(Convert.ToString(TxtArchivo.Text).Trim() + extension)
+                                    select file;
+
+                    if (_Files.Count() == 0)
+                    {
+                        myComputer.FileSystem.MoveFile(oldName, newName);
+                        myComputer.FileSystem.RenameFile(newName, archivo + extension);
+                        MessageBox.Show("El archivo se guardo OK...", "Creación Archivo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                    else
+                    {
+                        MessageBox.Show("El archivo [" + archivo + extension + "ya existe en la carpeta DIGITALIZADOS, revisar con el administrador del sistema", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
                 }
+                else
+                {
+                    MessageBox.Show("Error al Insertar datos...", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+                //cmbNivel1.Enabled = false;
+
             }
 
             if (opcion == "upd")
@@ -342,7 +376,10 @@ namespace DocumentsManager.Formularios
                                    nodHHnew))
                 {
                     DgvDocumentos.DataSource = sql.MostrarDatos();
-                    MessageBox.Show("Datos Modificados OK...", "Modificación", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    if (nodHH != nodHHnew)
+                        MessageBox.Show("Datos Modificados OK... y el documento se cambio de ubicacion a la carpeta: " + nodHHnewNombre, "Modificación", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    else
+                        MessageBox.Show("Datos Modificados OK...", "Modificación", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
                 else
                 {
@@ -355,6 +392,7 @@ namespace DocumentsManager.Formularios
             BtnGrabar.Visible = false;
             BtnCancelar.Visible = false;
             BtnModificar.Visible = false;
+            BtnReemplazarDocumento.Visible = false;
             //BtnReportes.Visible = true;
 
             DtpFechaDocumento.Enabled = false;
@@ -365,8 +403,20 @@ namespace DocumentsManager.Formularios
             TxtFiltroNombre.Enabled = true;
             TvwCarpetas.Enabled = false;
 
+            TxtId.Text = "";
+            TxtArchivo.Text = "";
+            DtpFechaDocumento.Value = Convert.ToDateTime(DateTime.Today);
+            TxtNombre.Text = "";
+            TxtReferencia.Text = "";
+            TxtUbicacionFisica.Text = "";
+            CmbEstado.SelectedIndex = 0;
+            TxtExtencion.Text = "";
             opcion = "";
             nodHHnew = null;
+            nomArch = null;
+            oldName = null;
+            newName = null;
+
 
         }
 
@@ -377,6 +427,7 @@ namespace DocumentsManager.Formularios
             BtnGrabar.Visible = false;
             BtnCancelar.Visible = false;
             BtnModificar.Visible = true;
+            BtnReemplazarDocumento.Visible = false;
             //BtnReportes.Visible = true;
 
             DtpFechaDocumento.Enabled = false;
@@ -396,7 +447,10 @@ namespace DocumentsManager.Formularios
 
             //Sirve para activar/desactivar el control TreeView de Carpetas en Mantenimiento
             opcion = "";
-
+            nodHHnew = null;
+            nomArch = null;
+            oldName = null;
+            newName = null;
         }
 
         private void BtnReportes_Click(object sender, EventArgs e)
@@ -426,10 +480,39 @@ namespace DocumentsManager.Formularios
         {
             TvwNodosCarpetas.HideSelection = true;
 
-            if (TxtFiltroNombre.Text != "")
-                DgvDocumentos.DataSource = sql.Buscar(TxtFiltroNombre.Text);
-            else
-                DgvDocumentos.DataSource = sql.MostrarDatos();
+            string filtroEstado = CmbFiltroEstado.SelectedIndex.ToString();
+            switch (Convert.ToString(filtroEstado))
+            {
+                case "0":
+                    filtroEstado = "<<< TODOS >>>";
+                    break;
+                case "1":
+                    filtroEstado = "ACTIVO";
+                    break;
+                case "2":
+                    filtroEstado = "INACTIVO";
+                    break;
+                    //case "3":
+                    //    filtroEstado = "BAJA";
+                    //    break;
+
+            }
+
+            //if (TxtFiltroNombre.Text != "")
+                DgvDocumentos.DataSource = sql.Buscar(TxtFiltroNombre.Text, filtroEstado);
+            //else
+            //DgvDocumentos.DataSource = sql.MostrarDatos();
+
+            //Resaltar de color rojo a los documentos INACTIVOS
+            foreach (DataGridViewRow r in DgvDocumentos.Rows)
+            {
+                string estado = Convert.ToString(r.Cells[7].Value).Trim();
+                if (estado == "INACTIVO")
+                {
+                    r.DefaultCellStyle.BackColor = Color.Red;
+                    r.DefaultCellStyle.ForeColor = Color.White;
+                }
+            }
         }
 
         //private void BtnVisualizar_Click(object sender, EventArgs e)
@@ -464,14 +547,21 @@ namespace DocumentsManager.Formularios
             {
                 RowFilter = dsNodos.Tables["Nodos"].Columns["carIdPadre"].ColumnName + " = " + indicePadre
             };
-            //Agregamos el TreeView los Nodos Hijos que se han obtenido
+            //Agregamos al TreeView los Nodos Hijos que se han obtenido
             foreach (DataRowView dataRowCurrent in dataViewHijos)
             {
                 TreeNode nuevoNodo = new TreeNode
                 {
-                    Text = dataRowCurrent["carNombre"].ToString().Trim(),
+                    //Text = "[" + (dataRowCurrent["carIdPadre"].ToString().Trim() + "|" +
+                    //       dataRowCurrent["carIdHijo"].ToString().Trim()).PadLeft(10, '_') + "]   " +
+
+                    //Corregido el 14-07-2025
+                    Text = "[" + dataRowCurrent["carIdPadre"].ToString().Trim() + "|" +
+                           dataRowCurrent["carIdHijo"].ToString().Trim().Trim() + "]   " +
+                           dataRowCurrent["carNombre"].ToString().Trim(),
                     Name = dataRowCurrent["carIdHijo"].ToString().Trim(),
                     Tag = dataRowCurrent["carIdHijo"].ToString().Trim()
+                    //----
                 };
 
                 //Si el parametro nodoPadre es nulo es porque es la primera llamada, son
@@ -500,14 +590,22 @@ namespace DocumentsManager.Formularios
             {
                 RowFilter = dsNodos.Tables["Nodos"].Columns["carIdPadre"].ColumnName + " = " + indicePadre
             };
-            //Agregamos el TreeView los Nodos Hijos que se han obtenido
+            //Agregamos al TreeView los Nodos Hijos que se han obtenido
             foreach (DataRowView dataRowCurrent in dataViewHijos)
             {
                 TreeNode nuevoNodo = new TreeNode
                 {
-                    Text = dataRowCurrent["carNombre"].ToString().Trim(),
+                    //Text = "[" + (dataRowCurrent["carIdPadre"].ToString().Trim() + "|" +
+                    //       dataRowCurrent["carIdHijo"].ToString().Trim()).PadLeft(10, '_') + "]   " +
+
+                    //Corregido el 14-07-2025
+                    Text = "[" + dataRowCurrent["carIdPadre"].ToString().Trim() + "|" +
+                           dataRowCurrent["carIdHijo"].ToString().Trim().Trim() + "]   " +
+                           dataRowCurrent["carNombre"].ToString().Trim(),
                     Name = dataRowCurrent["carIdHijo"].ToString().Trim(),
                     Tag = dataRowCurrent["carIdHijo"].ToString().Trim()
+                    //----
+
                 };
 
                 //Si el parametro nodoPadre es nulo es porque es la primera llamada, son
@@ -527,6 +625,7 @@ namespace DocumentsManager.Formularios
             if (opcion == "upd" || opcion == "add")
             {
                 nodHHnew = TvwCarpetas.SelectedNode.Name.Trim();
+                nodHHnewNombre = TvwCarpetas.SelectedNode.Text.Trim();
             }
             else
             {
@@ -550,9 +649,16 @@ namespace DocumentsManager.Formularios
             {
                 TreeNode nuevoNodo = new TreeNode
                 {
-                    Text = dataRowCurrent["carNombre"].ToString().Trim(),
+                    //Text = "[" + (dataRowCurrent["carIdPadre"].ToString().Trim() + "|" +
+                    //       dataRowCurrent["carIdHijo"].ToString().Trim()).PadLeft(10, '_') + "]   " +
+
+                    //Corregido el 14-07-2025
+                    Text = "[" + dataRowCurrent["carIdPadre"].ToString().Trim() + "|" +
+                           dataRowCurrent["carIdHijo"].ToString().Trim().Trim() + "]   " +
+                           dataRowCurrent["carNombre"].ToString().Trim(),
                     Name = dataRowCurrent["carIdHijo"].ToString().Trim(),
                     Tag = dataRowCurrent["carIdHijo"].ToString().Trim()
+                    //----
                 };
 
                 //Si el parametro nodoPadre es nulo es porque es la primera llamada, son
@@ -588,7 +694,7 @@ namespace DocumentsManager.Formularios
             nodHHnew = TvwCarpetasMasivo.SelectedNode.Name.Trim();
         }
 
-        private void BtnCargar_Click(object sender, EventArgs e)
+        private void BtnCargaMasiva_Click(object sender, EventArgs e)
         {
             if (nodHHnew != null)
             {
@@ -631,7 +737,6 @@ namespace DocumentsManager.Formularios
             {
                 MessageBox.Show("Primero seleccione la Carpeta Destino...", "Cargar", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-
         }
 
         private void BtnSubirBdd_Click(object sender, EventArgs e)
@@ -698,17 +803,20 @@ namespace DocumentsManager.Formularios
             var resultado = ofd.ShowDialog();
             if (resultado == DialogResult.OK)
             {
+                extension = ofd.FileName.Substring(ofd.FileName.IndexOf("."));
+                nomArch = ofd.SafeFileName;
+                oldName = ofd.FileName;
+                newName = rutaArchivo + nomArch;
+
                 BtnCargarDocumento.BackColor = Color.PaleGreen;
                 BtnCargarDocumento.Text = "Documento cargado...!";
-                extension = ofd.FileName.Substring(ofd.FileName.IndexOf("."));
                 BtnGrabar.Visible = true;
             }
             else
             {
                 BtnCargarDocumento.BackColor = Color.White;
             }
-
-         }
+        }
 
         private void TxtNombre_Validated(object sender, EventArgs e)
         {
@@ -716,6 +824,45 @@ namespace DocumentsManager.Formularios
             {
                 MessageBox.Show("Es necesario ingresar el nombre del documento...", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 TxtNombre.Focus();
+            }
+        }
+
+        private void BtnReemplazarDocumento_Click(object sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show("EL DOCUMENTO YA ESTA GUARDADO...! Desea reemplazarlo por otro ...?", "Advertencia", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
+            if (result == DialogResult.Yes)
+            {
+                //Validar que el archivo exista para poder reemplazar
+                Computer myComputer = new Computer();
+                var _Files = from file in new DirectoryInfo(rutaArchivo).GetFiles()
+                             where file.Name.Equals(Convert.ToString(TxtArchivo.Text).Trim() + archExt)
+                             select file;
+
+                if (_Files.Count() > 0)
+                {
+                    OpenFileDialog ofd = new OpenFileDialog
+                    {
+                        //Filter = "Archivos|*.pdf|Todos|*.*"
+                        Filter = "Archivos Todos(*.*)|*.*"
+                    };
+                    var resultado = ofd.ShowDialog();
+                    if (resultado == DialogResult.OK)
+                    {
+                        oldName = ofd.FileName;
+                        newName = rutaArchivo + TxtArchivo.Text.Trim() + TxtExtencion.Text.Trim();
+
+                        myComputer.FileSystem.DeleteFile(newName);
+                        myComputer.FileSystem.MoveFile(oldName, newName);
+                        //myComputer.FileSystem.RenameFile(newName, TxtArchivo.Text.Trim() + TxtExtencion.Text.Trim());
+
+                        MessageBox.Show("Documento reemplazado OK...", "Reemplazar Archivo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    }
+                    else
+                    {
+                        BtnCargarDocumento.BackColor = Color.White;
+                    }
+                }
             }
         }
     }

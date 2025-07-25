@@ -25,6 +25,7 @@ namespace DocumentsManager.Formularios
         public FrmMantenimientoActivosFijos()
         {
             InitializeComponent();
+
             CmbFiltroArea.DataSource = ClsQueryActivosFijos.CargarComboBoxAreas();
             CmbFiltroArea.DisplayMember = "areNombre";
             CmbFiltroArea.ValueMember = "areId";

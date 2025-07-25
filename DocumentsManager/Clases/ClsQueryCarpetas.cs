@@ -1,4 +1,5 @@
 ﻿using Npgsql;
+using System;
 using System.Data;
 
 namespace DocumentsManager.Clases
@@ -8,20 +9,13 @@ namespace DocumentsManager.Clases
         readonly NpgsqlConnection conexion = ClsObtenerConexion.Conexion();
         private DataSet ds;
 
-        public DataSet CargarNodosCarpetas(string opcion)
+        public DataSet CargarNodosCarpetas()
         {
             string cadenaSql = null;
             conexion.Open();
             cadenaSql += "SELECT \"carIdPadre\", \"carIdHijo\", \"carNombre\" ";
             cadenaSql += "FROM \"Carpetas\" ";
-            if (opcion == "add")
-            {
-                cadenaSql += "ORDER BY \"carIdPadre\", \"carIdHijo\", \"carNombre\" ";
-            }
-            else
-            {
-                cadenaSql += "ORDER BY \"carNombre\" ";
-            }
+            cadenaSql += "ORDER BY \"carNombre\" ";
             NpgsqlCommand cmd = new NpgsqlCommand(cadenaSql, conexion);
             NpgsqlDataAdapter da = new NpgsqlDataAdapter(cmd);
             ds = new DataSet();
@@ -106,6 +100,5 @@ namespace DocumentsManager.Clases
             conexion.Close();
             return secId;
         }
-
     }
 }

@@ -44,8 +44,15 @@
             this.BtnEliminar = new System.Windows.Forms.Button();
             this.BtnModificar = new System.Windows.Forms.Button();
             this.BtnNuevo = new System.Windows.Forms.Button();
+            this.tabControl1 = new System.Windows.Forms.TabControl();
+            this.tabPage1 = new System.Windows.Forms.TabPage();
+            this.tabPage2 = new System.Windows.Forms.TabPage();
+            this.TvwCarpetas = new System.Windows.Forms.TreeView();
             this.groupBox1.SuspendLayout();
             this.GbxCarpeta.SuspendLayout();
+            this.tabControl1.SuspendLayout();
+            this.tabPage1.SuspendLayout();
+            this.tabPage2.SuspendLayout();
             this.SuspendLayout();
             // 
             // groupBox1
@@ -71,11 +78,11 @@
             this.GbxCarpeta.Controls.Add(this.RbtRaiz);
             this.GbxCarpeta.Controls.Add(this.RbtRama);
             this.GbxCarpeta.Font = new System.Drawing.Font("Century Gothic", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.GbxCarpeta.Location = new System.Drawing.Point(404, 8);
+            this.GbxCarpeta.Location = new System.Drawing.Point(449, 8);
             this.GbxCarpeta.Margin = new System.Windows.Forms.Padding(2);
             this.GbxCarpeta.Name = "GbxCarpeta";
             this.GbxCarpeta.Padding = new System.Windows.Forms.Padding(2);
-            this.GbxCarpeta.Size = new System.Drawing.Size(141, 41);
+            this.GbxCarpeta.Size = new System.Drawing.Size(164, 41);
             this.GbxCarpeta.TabIndex = 8;
             this.GbxCarpeta.TabStop = false;
             this.GbxCarpeta.Text = "Tipo Carpeta";
@@ -99,7 +106,7 @@
             // 
             this.RbtRama.AutoSize = true;
             this.RbtRama.Font = new System.Drawing.Font("Century Gothic", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.RbtRama.Location = new System.Drawing.Point(66, 16);
+            this.RbtRama.Location = new System.Drawing.Point(88, 16);
             this.RbtRama.Margin = new System.Windows.Forms.Padding(2);
             this.RbtRama.Name = "RbtRama";
             this.RbtRama.Size = new System.Drawing.Size(69, 23);
@@ -138,7 +145,7 @@
             this.TxtNombre.Margin = new System.Windows.Forms.Padding(2);
             this.TxtNombre.MaxLength = 50;
             this.TxtNombre.Name = "TxtNombre";
-            this.TxtNombre.Size = new System.Drawing.Size(537, 24);
+            this.TxtNombre.Size = new System.Drawing.Size(521, 24);
             this.TxtNombre.TabIndex = 5;
             this.TxtNombre.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TxtNombre_KeyPress);
             // 
@@ -176,15 +183,16 @@
             // 
             // TvwNodosCarpetas
             // 
-            this.TvwNodosCarpetas.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(66)))), ((int)(((byte)(91)))));
+            this.TvwNodosCarpetas.BackColor = System.Drawing.Color.SkyBlue;
             this.TvwNodosCarpetas.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TvwNodosCarpetas.ForeColor = System.Drawing.Color.White;
-            this.TvwNodosCarpetas.Location = new System.Drawing.Point(10, 93);
+            this.TvwNodosCarpetas.ForeColor = System.Drawing.Color.Black;
+            this.TvwNodosCarpetas.Location = new System.Drawing.Point(5, 6);
             this.TvwNodosCarpetas.Margin = new System.Windows.Forms.Padding(2);
             this.TvwNodosCarpetas.Name = "TvwNodosCarpetas";
-            this.TvwNodosCarpetas.Size = new System.Drawing.Size(633, 431);
+            this.TvwNodosCarpetas.Size = new System.Drawing.Size(613, 388);
             this.TvwNodosCarpetas.TabIndex = 29;
             this.TvwNodosCarpetas.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.TvwNodosCarpetas_AfterSelect);
+            this.TvwNodosCarpetas.Click += new System.EventHandler(this.TvwNodosCarpetas_Click);
             // 
             // BtnCancelar
             // 
@@ -261,18 +269,63 @@
             this.BtnNuevo.UseVisualStyleBackColor = false;
             this.BtnNuevo.Click += new System.EventHandler(this.BtnNuevo_Click);
             // 
+            // tabControl1
+            // 
+            this.tabControl1.Controls.Add(this.tabPage1);
+            this.tabControl1.Controls.Add(this.tabPage2);
+            this.tabControl1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tabControl1.Location = new System.Drawing.Point(9, 95);
+            this.tabControl1.Name = "tabControl1";
+            this.tabControl1.SelectedIndex = 0;
+            this.tabControl1.Size = new System.Drawing.Size(634, 428);
+            this.tabControl1.TabIndex = 35;
+            // 
+            // tabPage1
+            // 
+            this.tabPage1.BackColor = System.Drawing.Color.Transparent;
+            this.tabPage1.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.tabPage1.Controls.Add(this.TvwNodosCarpetas);
+            this.tabPage1.Location = new System.Drawing.Point(4, 22);
+            this.tabPage1.Name = "tabPage1";
+            this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage1.Size = new System.Drawing.Size(626, 402);
+            this.tabPage1.TabIndex = 0;
+            // 
+            // tabPage2
+            // 
+            this.tabPage2.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
+            this.tabPage2.Controls.Add(this.TvwCarpetas);
+            this.tabPage2.Location = new System.Drawing.Point(4, 22);
+            this.tabPage2.Name = "tabPage2";
+            this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage2.Size = new System.Drawing.Size(626, 402);
+            this.tabPage2.TabIndex = 1;
+            this.tabPage2.UseVisualStyleBackColor = true;
+            // 
+            // TvwCarpetas
+            // 
+            this.TvwCarpetas.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(66)))), ((int)(((byte)(91)))));
+            this.TvwCarpetas.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.TvwCarpetas.ForeColor = System.Drawing.Color.White;
+            this.TvwCarpetas.Location = new System.Drawing.Point(5, 5);
+            this.TvwCarpetas.Margin = new System.Windows.Forms.Padding(2);
+            this.TvwCarpetas.Name = "TvwCarpetas";
+            this.TvwCarpetas.Size = new System.Drawing.Size(613, 390);
+            this.TvwCarpetas.TabIndex = 30;
+            this.TvwCarpetas.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.TvwCarpetas_AfterSelect);
+            // 
             // FrmMantenimientoCarpetas
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.ClientSize = new System.Drawing.Size(980, 582);
+            this.Controls.Add(this.tabControl1);
             this.Controls.Add(this.BtnCancelar);
             this.Controls.Add(this.BtnGrabar);
             this.Controls.Add(this.BtnEliminar);
             this.Controls.Add(this.BtnModificar);
             this.Controls.Add(this.BtnNuevo);
-            this.Controls.Add(this.TvwNodosCarpetas);
             this.Controls.Add(this.groupBox1);
             this.ForeColor = System.Drawing.Color.Black;
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D;
@@ -287,6 +340,9 @@
             this.groupBox1.PerformLayout();
             this.GbxCarpeta.ResumeLayout(false);
             this.GbxCarpeta.PerformLayout();
+            this.tabControl1.ResumeLayout(false);
+            this.tabPage1.ResumeLayout(false);
+            this.tabPage2.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -314,5 +370,9 @@
         private System.Windows.Forms.Button BtnEliminar;
         private System.Windows.Forms.Button BtnModificar;
         private System.Windows.Forms.Button BtnNuevo;
+        private System.Windows.Forms.TabControl tabControl1;
+        private System.Windows.Forms.TabPage tabPage1;
+        private System.Windows.Forms.TabPage tabPage2;
+        private System.Windows.Forms.TreeView TvwCarpetas;
     }
 }

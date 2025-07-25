@@ -1,7 +1,8 @@
-﻿using System.Data;
+﻿using Npgsql;
 using System;
+using System.Data;
+using System.Drawing;
 using System.Windows.Forms;
-using Npgsql;
 
 namespace DocumentsManager.Clases
 {
@@ -40,15 +41,25 @@ namespace DocumentsManager.Clases
             return ds.Tables["tabla"];
         }
 
-        public DataTable Buscar(string nombre)
+        public DataTable Buscar(string nombre, string filtroEstado)
         {
             conexion.Open();
             string cadenaSql = ConsultaSql();
-            if (nombre != "")
-               cadenaSql += "WHERE \"docNombre\" ILIKE '%{0}%' OR \"docReferencia\" ILIKE '%{0}%'";
+            if (nombre != "" && filtroEstado != "<<< TODOS >>>")
+               cadenaSql += "WHERE (\"docNombre\" ILIKE '%{0}%' OR \"docReferencia\" ILIKE '%{0}%') AND \"docEstado\" ILIKE '{1}%' ";
+            else
+            {
+                if (nombre == "" && filtroEstado != "<<< TODOS >>>")
+                    cadenaSql += "WHERE \"docEstado\" ILIKE '%{1}%' ";
+                else
+                { 
+                    if (nombre != "" && filtroEstado == "<<< TODOS >>>")
+                        cadenaSql += "WHERE (\"docNombre\" ILIKE '%{0}%' OR \"docReferencia\" ILIKE '%{0}%') ";
+                }
+            }
 
             cadenaSql += "ORDER BY \"docNombre\"";
-            NpgsqlCommand cmd = new NpgsqlCommand(string.Format(cadenaSql, nombre), conexion);
+            NpgsqlCommand cmd = new NpgsqlCommand(string.Format(cadenaSql, nombre, filtroEstado), conexion);
             NpgsqlDataAdapter da = new NpgsqlDataAdapter(cmd);
             ds = new DataSet();
             da.Fill(ds, "tabla");
@@ -212,8 +223,9 @@ namespace DocumentsManager.Clases
 
         public DataSet CargarNodosCarpetas()
         {
-            string cadenaSql = null;
             conexion.Open();
+
+            string cadenaSql = null;
             cadenaSql += "SELECT \"carIdPadre\", \"carIdHijo\", \"carNombre\" ";
             cadenaSql += "FROM \"Carpetas\" ";
             cadenaSql += "ORDER BY \"carNombre\"";
@@ -229,7 +241,7 @@ namespace DocumentsManager.Clases
         {
             conexion.Open();
             string cadenaSql = ConsultaSql();
-            cadenaSql += "WHERE \"carIdHijo\" = '{0}'";
+            cadenaSql += "WHERE \"carIdHijo\" = '{0}' ";
             cadenaSql += "ORDER BY \"docNombre\"";
             NpgsqlCommand cmd = new NpgsqlCommand(string.Format(cadenaSql, nh), conexion);
             NpgsqlDataAdapter da = new NpgsqlDataAdapter(cmd);
